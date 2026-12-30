@@ -47,10 +47,18 @@ only what you share yourself leaves the app. See the
 
 ## How it works
 
-```
-Share from any app ──▶ capture time ──▶ day in the month ──▶ best second ──▶ month video
-  (Android intent)     (metadata,       (one clip per        (motion          (Media3
-                        file name)       recorded day)        analysis)        Transformer)
+```mermaid
+flowchart LR
+    share["📤 Share from any app<br/>Android share intent"]
+    time["🕒 Capture time<br/>metadata or file name"]
+    day["📅 Day in the month<br/>one clip per recorded day"]
+    second["🎯 Best second<br/>motion analysis"]
+    video["🎬 Month video<br/>Media3 Transformer, HEVC"]
+    edit["✋ Day editor<br/>pick, frame, borrow"]
+
+    share --> time --> day --> second --> video
+    edit -. adjusts .-> day
+    edit -. adjusts .-> second
 ```
 
 | Layer | Where | What it does |
