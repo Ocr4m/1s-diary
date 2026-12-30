@@ -1,0 +1,14 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  exclude:
+    - build/**
+    - android/**
+
+formatter:
+  page_width: 100
+
+linter:
+  rules:
+    # The team guidelines require UPPER_SNAKE_CASE constants.
+    constant_identifier_names: false

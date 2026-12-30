@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- A shade deeper than SEED_COLOR in lib/app/theme.dart, so the white mark stands out. -->
+    <color name="ic_launcher_background">#D96A3F</color>
+</resources>

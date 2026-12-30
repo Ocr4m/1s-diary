@@ -1,0 +1,566 @@
+{
+  "@@locale": "en",
+  "appTitle": "1s Diary",
+  "@appTitle": {
+    "description": "The app's name, shown in the app bar and the task switcher."
+  },
+  "homeTitleAfterMark": "Diary",
+  "@homeTitleAfterMark": {
+    "description": "The home title after the app icon, which stands for \"1s\": together they read as the app's name, so it stays \"Diary\" in every language."
+  },
+  "homeNewMonth": "New month",
+  "homeLoadError": "Couldn't load your months.",
+  "homeAskForChildTitle": "Who is the diary for?",
+  "homeAskForChildMessage": "Add a child to start their one-second-a-day diary.",
+  "homeAddChild": "Add a child",
+  "homeFirstMonthTitle": "Start your first month",
+  "homeFirstMonthHint": "Select photos and videos in your Gallery, Google Photos or WhatsApp and share them to 1s Diary.",
+  "homeMonthOptionsTooltip": "Month options",
+  "homeRemoveMonth": "Remove month",
+  "homeMonthRemoved": "{month} removed",
+  "@homeMonthRemoved": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "homeMenuTooltip": "More",
+  "pillDone": "Done",
+  "pillShared": "Shared ✓",
+  "pillSharedSpoken": "Shared",
+  "homeFilledCountSemantics": "{filled} of {total} days filled",
+  "@homeFilledCountSemantics": {
+    "placeholders": {
+      "filled": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "pillRendered": "Rendered",
+  "pillReadyToRender": "Ready to render",
+  "pillDaysOpen": "{count, plural, one{{count} day open} other{{count} days open}}",
+  "@pillDaysOpen": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pillAllFilled": "All filled",
+  "homeFinish": "Finish · frees {size}",
+  "@homeFinish": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "homeFreesTotal": "frees {total}",
+  "@homeFreesTotal": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "commonCancel": "Cancel",
+  "newMonthDialogMessage": "Every child gets this month. You add their photos and videos next.",
+  "newMonthStarted": "{month} · started",
+  "@newMonthStarted": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "newMonthStart": "Start month",
+  "actionFailed": "That didn't work. Please try again.",
+  "commonRetry": "Retry",
+  "commonDone": "Done",
+  "commonSave": "Save",
+  "commonAdd": "Add",
+  "commonDiscard": "Discard",
+  "commonUndo": "Undo",
+  "commonOk": "OK",
+  "commonName": "Name",
+  "statusDraft": "Draft",
+  "statusRendered": "Rendered",
+  "statusExported": "Exported",
+  "statusDone": "Done",
+  "kindVideo": "Video",
+  "kindMotionPhoto": "Motion photo",
+  "kindPhoto": "Photo",
+  "dayStatusVideo": "video",
+  "dayStatusMotionPhoto": "motion photo",
+  "dayStatusPhoto": "photo",
+  "dayStatusBorrowed": "borrowed",
+  "dayStatusEmpty": "empty",
+  "daySemantics": "{day}, {status}{spares, plural, =0{} other{, {spares} spare}}",
+  "@daySemantics": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      },
+      "status": {
+        "type": "String"
+      },
+      "spares": {
+        "type": "int"
+      }
+    }
+  },
+  "monthTitleFallback": "Month",
+  "monthLoadError": "Couldn't load this month.",
+  "monthActionsTooltip": "Month actions",
+  "monthAddMore": "Add more items",
+  "monthMarkDone": "Mark done",
+  "monthDoneTitle": "This month is done",
+  "monthDoneEmptyMessage": "It has no photos or videos.",
+  "monthEmptyTitle": "No photos or videos yet",
+  "monthEmptyMessage": "Share this month's photos and videos from your Gallery, Google Photos or WhatsApp.",
+  "monthAddPhotos": "Add photos & videos",
+  "monthAddPhotosFor": "Add photos & videos for {name}",
+  "@monthAddPhotosFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "monthFilled": "{filled}/{total} filled",
+  "@monthFilled": {
+    "placeholders": {
+      "filled": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "monthPreviewVideo": "Preview video",
+  "monthCreateVideo": "Create video",
+  "monthWatchVideo": "Watch video",
+  "monthAllDaysFilled": "All days filled",
+  "monthDaysOpenLine": "{open, plural, =0{Nothing open} one{{open} day still open} other{{open} days still open}}{toCome, plural, =0{} other{ · {toCome} to come}}",
+  "@monthDaysOpenLine": {
+    "placeholders": {
+      "open": {
+        "type": "int"
+      },
+      "toCome": {
+        "type": "int"
+      }
+    }
+  },
+  "dayPhaseOpen": "open",
+  "dayPhaseLeftEmpty": "left empty",
+  "dayPhaseToCome": "to come",
+  "daySemanticsToday": "{label}, today",
+  "@daySemanticsToday": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "monthMarkDoneTitle": "Mark {month} as done?",
+  "@monthMarkDoneTitle": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "monthMarkDoneMessage": "This frees {storage} on this phone by deleting the month's downloaded photos and videos. The month can't be edited afterwards.",
+  "@monthMarkDoneMessage": {
+    "placeholders": {
+      "storage": {
+        "type": "String"
+      }
+    }
+  },
+  "monthMarkDoneWithVideoMessage": "This frees {storage} on this phone by deleting the month's downloaded photos and videos and its rendered video. The month can't be edited afterwards.",
+  "@monthMarkDoneWithVideoMessage": {
+    "placeholders": {
+      "storage": {
+        "type": "String"
+      }
+    }
+  },
+  "monthVideoNotExported": "Its video has not been exported yet: use \"Save to phone\" first to keep it.",
+  "monthVideoNotRendered": "Its video has not been rendered yet.",
+  "monthDiscarded": "{month} discarded",
+  "@monthDiscarded": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "monthDiscardTitle": "Discard {month}?",
+  "@monthDiscardTitle": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "monthDiscardMessage": "This deletes the month's plan and its downloaded files ({storage}). The originals in your other apps stay untouched.",
+  "@monthDiscardMessage": {
+    "placeholders": {
+      "storage": {
+        "type": "String"
+      }
+    }
+  },
+  "borrowTitle": "Borrow for {day}",
+  "@borrowTitle": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "borrowNone": "There are no items from other days.",
+  "borrowNearest": "Nearest days first.",
+  "borrowUsedOn": "used on {day}",
+  "@borrowUsedOn": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "borrowDaysAway": "{days, plural, one{1 day away} other{{days} days away}}",
+  "@borrowDaysAway": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "childrenTitle": "Children",
+  "childrenEmptyTitle": "No children yet",
+  "childrenEmptyMessage": "Add a child to start their diary.",
+  "childrenLoadError": "Couldn't load the children.",
+  "childrenAdd": "Add child",
+  "childrenRename": "Rename child",
+  "shareHint": "Select items in your Gallery, Google Photos or WhatsApp and share them to 1s Diary.",
+  "openGooglePhotos": "Open Google Photos",
+  "googlePhotosMissing": "Google Photos isn't installed.",
+  "dayEmpty": "No photo or video this day – borrow one",
+  "dayEmptyDone": "No photo or video this day",
+  "dayLoadError": "Couldn't load this day.",
+  "dayMonthDoneSnack": "This month is done and can no longer be changed",
+  "daySaveFailed": "Couldn't save",
+  "dayDiscardChangeTitle": "Discard unsaved change?",
+  "dayDiscardChangeMessage": "The last change couldn't be saved.",
+  "dayStay": "Stay",
+  "dayStaysEmpty": "It stays empty until you choose an item.",
+  "dayBorrow": "Borrow…",
+  "dayBorrowedFrom": "borrowed from {day}",
+  "@dayBorrowedFrom": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "dayChosenSecond": "Chosen second",
+  "dayCropPosition": "Crop position",
+  "dayDragToFrame": "Drag to frame",
+  "dayBarPrevious": "Previous day: {day}",
+  "@dayBarPrevious": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "dayBarNext": "Next day: {day}",
+  "@dayBarNext": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "dayOtherItems": "Clips from this day",
+  "dayNoOtherItems": "Nothing else was captured on this day.",
+  "dayChosenForThisDay": "In the video",
+  "dayNotUsed": "Not used",
+  "daySendToEmptyDay": "Send to empty day",
+  "dayAlreadyUsedOn": "Already used on {day}",
+  "@dayAlreadyUsedOn": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "dayClear": "Clear day",
+  "dayCleared": "Day cleared",
+  "dayDoneNote": "Its days can no longer be changed.",
+  "daySendDialogTitle": "Send to an empty day",
+  "dateUncertain": "Date uncertain",
+  "daySemanticsDateUncertain": "{label}, date uncertain",
+  "@daySemanticsDateUncertain": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "dayDateUncertainExplanation": "This date may be the day the file was sent or saved, not the day it was taken.",
+  "dayDateIsRight": "Date is right",
+  "dayChangeDate": "Change date…",
+  "dayPickDateHelp": "When was this taken?",
+  "dayMovedTo": "Moved to {day}",
+  "@dayMovedTo": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "dayMoveTargetDone": "That month is done, so nothing can be moved into it.",
+  "dayDateChangeFailed": "Couldn't change the date. Please try again.",
+  "dayItemMenu": "More options",
+  "dayRemoveItem": "Remove",
+  "dayRemoved": "Removed",
+  "dayRemoveFailed": "Couldn't remove it. Please try again.",
+  "renderTitle": "Render",
+  "renderAgain": "Render again",
+  "renderWait": "Rendering… please wait",
+  "renderDoneMessage": "Its downloaded files were removed, so it can no longer be rendered.",
+  "renderRendering": "Rendering the video…",
+  "renderKeepOpen": "Keep the app open until the video is ready.",
+  "renderBackToEdit": "Back to edit",
+  "renderShare": "Share…",
+  "renderSaveToPhone": "Save to phone",
+  "renderPreviewFailed": "The preview cannot be played, but the video can still be shared.",
+  "renderMonthGone": "This month no longer exists.",
+  "renderNothing": "Nothing to render yet: no day of this month has a clip or photo.",
+  "renderFailed": "Rendering failed. Try again.",
+  "renderNoRoom": "Couldn't make room for the video. Free some space and try again.",
+  "renderUnrenderable": "This month can't be rendered: a video file is missing. Share the month's videos again.",
+  "renderShareFailed": "Couldn't open the share sheet. Please try again.",
+  "renderSaveFailed": "Couldn't save the video. Check that 1s Diary may access photos and videos, then try again.",
+  "renderSharedOn": "Shared on {date}",
+  "@renderSharedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "renderSavedOn": "Saved on {date}",
+  "@renderSavedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "renderSharedNoDate": "Shared ✓",
+  "renderFinish": "Finish {month} · frees {size}",
+  "@renderFinish": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "renderReady": "{month} is ready 🎉",
+  "@renderReady": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "renderPreviewReady": "Preview is ready 🎉",
+  "@renderPreviewReady": {
+    "description": "The ready moment after rendering a month that is not over yet: the video is only a preview."
+  },
+  "renderPause": "Pause",
+  "renderPlay": "Play",
+  "renderMute": "Mute",
+  "renderUnmute": "Unmute",
+  "renderScrub": "Position in the video",
+  "renderShared": "Shared",
+  "renderSaved": "Saved to your phone (album '{album}')",
+  "@renderSaved": {
+    "placeholders": {
+      "album": {
+        "type": "String"
+      }
+    }
+  },
+  "busyTitle": "Please wait",
+  "busyImporting": "1s Diary is busy importing. Share again when it's done.",
+  "busyRendering": "1s Diary is busy rendering. Share again when it's done.",
+  "receiveTitle": "Add to diary",
+  "receiveWait": "Adding the items… please wait",
+  "receiveChoose": "{count, plural, one{Add {count} item for} other{Add {count} items for}}",
+  "@receiveChoose": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "receiveWhoseDiary": "Whose diary is this? Add the child first.",
+  "receiveAdding": "Adding {done} of {total}…",
+  "@receiveAdding": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "receiveKeepOpen": "Keep the app open until this is done.",
+  "receiveAddedTo": "{count, plural, other{{count} added to {month}}}",
+  "@receiveAddedTo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "receiveReopened": "{month} was rendered — render it again",
+  "@receiveReopened": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "receiveSkippedDone": "{count, plural, other{{count} skipped: {month} is done}}",
+  "@receiveSkippedDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "receiveSkippedNoDate": "{count, plural, other{{count} skipped: no capture date}}",
+  "@receiveSkippedNoDate": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "receiveCouldNotAdd": "{count, plural, one{{count} could not be added} other{{count} could not be added}}",
+  "@receiveCouldNotAdd": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "receiveNothingNew": "Nothing new: these items are already in the diary.",
+  "receiveOpenMonth": "Open {month}",
+  "@receiveOpenMonth": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "receiveShareFailed": "Couldn't add the items. Please try again.",
+  "receiveLoadChildrenFailed": "Couldn't load the children. Please try again.",
+  "lowStorageTitle": "Low storage",
+  "lowStorageMessage": "There may not be enough space on the phone for these items.",
+  "lowStorageContinue": "Continue anyway",
+  "failureUnreadable": "Couldn't be read from the app it was shared from",
+  "failureUnanalyzable": "Couldn't be analyzed",
+  "failureUnsavable": "Couldn't be saved on the phone",
+  "failureUnsupported": "Unsupported file type",
+  "failureNoCaptureDate": "No capture date",
+  "settingsTitle": "Settings",
+  "settingsChildren": "Children",
+  "settingsLanguage": "Language",
+  "languageSystem": "Like the phone",
+  "languageGerman": "Deutsch",
+  "@languageGerman": {
+    "description": "Always in German, whatever the app's language."
+  },
+  "languageEnglish": "English",
+  "@languageEnglish": {
+    "description": "Always in English, whatever the app's language."
+  },
+  "settingsShowHintsAgain": "Show hints again",
+  "settingsShowHintsAgainSubtitle": "The tour and tips show once more",
+  "settingsStorage": "Storage",
+  "storageTotal": "{size} used on this phone",
+  "@storageTotal": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "storageFinish": "Finish",
+  "settingsAbout": "About & privacy",
+  "aboutTagline": "One second a day, one video a month.",
+  "aboutVersion": "Version {version}",
+  "@aboutVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutPrivacyPolicy": "Privacy policy",
+  "aboutLicenses": "Open-source licenses",
+  "privacyTitle": "Privacy policy",
+  "privacyStaysOnPhone": "Your photos and videos stay on this phone.",
+  "privacyNothingCollected": "Nothing is collected, sent or shared, except what you share yourself.",
+  "privacyNoInternet": "1s Diary has no internet access.",
+  "privacyUninstall": "Uninstalling the app deletes everything it stored. Videos you saved to your gallery or shared stay where you put them.",
+  "tourSkip": "Skip",
+  "tourNext": "Next",
+  "tourPage": "Page {page} of {count}",
+  "@tourPage": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tourWelcomeTitle": "Welcome to 1s Diary",
+  "tourWelcomeBody": "One second a day, one video a month – for each of your children.",
+  "tourShareTitle": "Share photos & videos in",
+  "tourShareBody": "In your Gallery, Google Photos or WhatsApp: select items → Share → 1s Diary.",
+  "tourChildTitle": "Pick the child",
+  "tourChildBody": "Every item goes on the day it was taken. You can fix a day in the calendar any time.",
+  "tourAddMyChildren": "Add my children",
+  "tourLetsGo": "Let's go",
+  "tipGotIt": "Got it",
+  "tipCalendar": "Tap a day to choose its second or borrow a clip. The small icon shows video, motion photo or photo; the arrow marks a borrowed clip; +1 counts spares.",
+  "tipDayEditor": "Drag the yellow box to pick the second. Swipe to go to the next day. Orange shows how loud it is.",
+  "tipReceive": "Pick the child these items are for.",
+  "tipUncertainDate": "This date is a guess, e.g. from WhatsApp. Tap it to confirm or change it."
+}

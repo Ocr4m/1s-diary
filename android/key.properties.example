@@ -1,0 +1,5 @@
+# Copy to android/key.properties (git-ignored) and fill in. Never commit the real file or keystore.
+storeFile=/Users/you/keys/1s-diary-upload.jks
+storePassword=CHANGE_ME
+keyAlias=upload
+keyPassword=CHANGE_ME

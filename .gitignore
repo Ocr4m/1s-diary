@@ -1,0 +1,30 @@
+.superpowers/
+
+# Flutter / Dart
+.dart_tool/
+.flutter-plugins-dependencies
+.flutter-plugins
+.packages
+.pub-cache/
+.pub/
+build/
+*.iml
+.idea/
+.DS_Store
+coverage/
+*.log
+*.class
+*.jar
+
+# Android
+android/.gradle/
+android/.kotlin/
+android/local.properties
+android/gradle-wrapper.jar
+android/app/debug/
+android/app/profile/
+android/app/release/
+android/**/GeneratedPluginRegistrant.*
+android/key.properties
+*.jks
+*.keystore

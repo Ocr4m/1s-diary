@@ -1,0 +1,87 @@
+# Publishing 1s Diary on Google Play
+
+A step-by-step checklist. The repo holds the material; the account work, hosting and uploads are
+yours.
+
+## 1. Before you start
+
+- [ ] **Name check.** "1s Diary" sits close to "One Second Diary" and to 1SE's "1 Second Everyday
+  Diary" in store search. You decided to keep it for now. If it causes trouble (confusion,
+  a complaint), the alternatives you considered are Kidlapse (recommended), Blinklings and Little
+  Seconds. The display name is cheap to change; the package ID `dev.kidsdiary.app` can never
+  change after publishing.
+- [ ] **Play Console account.** Register at https://play.google.com/console (one-time fee of
+  $25). Choose "personal" or "organization" honestly; the closed-test rule below applies to new
+  personal accounts.
+- [ ] **Identity verification.** Play asks for ID and an address (and a phone number). Do it
+  early; it can take days. The closed test's 14 days (step 6) are the long pole, so start it as
+  early as possible after verification.
+
+## 2. Privacy policy
+
+- [x] Contact address in `docs/privacy/index.html`: 1sdiary.app@gmail.com.
+- [ ] Host it with GitHub Pages from the public repo `Ocr4m/1s-diary` (repo Settings, Pages,
+  deploy from a branch, `main`, folder `/docs`). The page is then at
+  https://ocr4m.github.io/1s-diary/privacy/. Open it and check both languages show.
+- [x] `PRIVACY_POLICY_URL` in `lib/app/privacy.dart` points at that address, so the About page
+  links to it. Raise the version (step 3) and rebuild.
+
+## 3. Release build
+
+- [ ] Create the upload key and `android/key.properties` as described in `docs/setup.md`
+  ("Release signing"), and back up the keystore and passwords.
+- [ ] Install the Android SDK Command-line Tools (Android Studio, SDK Manager, SDK Tools) and accept
+  the licenses with `flutter doctor --android-licenses`; see `docs/setup.md`. Without them the build
+  writes the `.aab` but exits 1 with "failed to strip debug symbols", and the bundle lacks native
+  debug symbols. That does not block the upload.
+- [ ] Raise `version:` in `pubspec.yaml` for every upload.
+- [ ] Build: `flutter build appbundle --release`. The bundle is
+  `build/app/outputs/bundle/release/app-release.aab`.
+- [ ] Obfuscation mapping: see "Obfuscation" in `docs/setup.md` for what to upload with the bundle.
+
+## 4. Store listing (Play Console, Grow, Store presence)
+
+- [ ] Default language English; add German as a translation.
+- [ ] Title, short and full description from `docs/store/en.md` and `docs/store/de.md`. Limits:
+  title 30, short 80, full 4000 characters.
+- [ ] App icon: `docs/store/icon-512.png` (512 x 512, 32-bit PNG).
+- [ ] Feature graphic (1024 x 500): make it from the brief in `docs/store/en.md`.
+- [ ] Phone screenshots: take them from the list in `docs/store/en.md` (once with the phone in
+  English, once in German). Use sample content, not your children, unless you are happy to show
+  them publicly.
+- [ ] Privacy policy URL: the one from step 2.
+
+## 5. App content (Play Console, Policy)
+
+- [ ] **Content rating questionnaire.** The app has no violence, no user-to-user contact and no
+  purchases; answer truthfully.
+- [ ] **Data safety.** Use `docs/store/data-safety.md`.
+- [ ] Ads: none. Target audience: parents (adults), not children. Declare "not designed for
+  children", because the app is a tool for parents. Answer the other declarations (news app,
+  government, health and so on) with "No".
+- [ ] Pick "Free" for the price. A free app can't be changed to paid later.
+
+## 6. Testing track before production
+
+New **personal** developer accounts must run a **closed test with at least 12 testers opted in
+for 14 continuous days** before they can apply for production access. This was the rule when this
+list was written. **Re-check the current rule in the Play Console help** before you plan.
+
+- [ ] Create a closed testing track, add testers (email list or Google Group) and upload the AAB.
+- [ ] Testers must accept the invitation (opt in) and stay opted in. Get 12 or a few more.
+- [ ] After 14 continuous days, apply for production access in the Console, answer the questions,
+  and wait for Google's review.
+
+## 7. Production release
+
+- [ ] Create a production release, upload the same or a newer AAB, add release notes, and send it
+  for review.
+- [ ] Keep the keystore backup and `key.properties` safe; they are needed for every later update.
+
+## Regenerating the store icon
+
+`docs/store/icon.svg` is a hand translation of the adaptive launcher icon (foreground vector and
+background colour). If the launcher icon changes, edit the SVG and run `tool/make_store_icon.sh`.
+It needs `rsvg-convert` and `python3`, and writes `docs/store/icon-512.png` as a 512 x 512
+32-bit (RGBA) PNG, as Play wants. `rsvg-convert` alone writes RGB for an opaque image, so
+`tool/png_add_alpha.py` adds the alpha channel.
