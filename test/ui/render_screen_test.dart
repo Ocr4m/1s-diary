@@ -180,11 +180,8 @@ void main() {
       },
     );
 
-    // Ended before the render forgot the old one, so no undo can put back the month without it.
-    expect(
-      repository.callLog,
-      containsAllInOrder(<String>['release', 'clearRender', 'markRendered']),
-    );
+    // Ended before the new render is recorded, so no undo can put back the month without it.
+    expect(repository.callLog, containsAllInOrder(<String>['release', 'markRendered']));
     expect(container.read(undoWindowProvider), isFalse);
     expect(await container.read(undoWindowProvider.notifier).undo(), isFalse);
   });
@@ -203,7 +200,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(repository.rendered, <(int, String)>[(MONTH_ID, OUTPUT_PATH)]);
-    expect(files.prepared, <(String, String?)>[(OUTPUT_PATH, null)]);
+    expect(files.prepared, <String>[OUTPUT_PATH]);
     expect(files.published, <String>[OUTPUT_PATH]);
     final request = renderService.requests.single;
     expect(request.outputPath, PART_PATH);
@@ -363,7 +360,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(players.created.first.disposed, isTrue);
-    expect(files.prepared, <(String, String?)>[(OUTPUT_PATH, OLD_OUTPUT_PATH)]);
+    expect(files.deletedReplaced, <String>[OLD_OUTPUT_PATH]);
     expect(repository.rendered, <(int, String)>[(MONTH_ID, OUTPUT_PATH)]);
     expect(players.created.last.videoPath, OUTPUT_PATH);
   });
@@ -371,7 +368,7 @@ void main() {
   testWidgets('renderedMonthWhoseFileIsGoneRendersAgain', (tester) async {
     await pumpRender(tester, status: MonthStatus.rendered, outputPath: OLD_OUTPUT_PATH);
 
-    expect(files.prepared, <(String, String?)>[(OUTPUT_PATH, OLD_OUTPUT_PATH)]);
+    expect(files.deletedReplaced, <String>[OLD_OUTPUT_PATH]);
     expect(repository.rendered, <(int, String)>[(MONTH_ID, OUTPUT_PATH)]);
   });
 
@@ -468,7 +465,7 @@ void main() {
     expect(renderService.requests, isEmpty);
   });
 
-  testWidgets('renderForgetsTheOldRenderBeforeDeletingIt', (tester) async {
+  testWidgets('theOldVideoIsDeletedOnlyOnceTheNewOneIsRecorded', (tester) async {
     final log = <String>[];
     renderService.callLog = log;
     files
@@ -480,21 +477,69 @@ void main() {
     await tester.tap(find.byTooltip('Render again'));
     await tester.pumpAndSettle();
 
-    expect(log, <String>['clearRender', 'prepare', 'render', 'publish', 'markRendered']);
-    expect(files.prepared, <(String, String?)>[(OUTPUT_PATH, OLD_OUTPUT_PATH)]);
+    expect(log, <String>['prepare', 'render', 'publish', 'markRendered', 'deleteReplaced']);
+    expect(files.deletedReplaced, <String>[OLD_OUTPUT_PATH]);
   });
 
-  testWidgets('killedRenderLeavesNothingThatLooksRendered', (tester) async {
-    // A render killed before it finished: the month was cleared and only a partial file exists.
+  testWidgets('aFailedRenderKeepsTheOldVideoAndOffersToWatchIt', (tester) async {
     renderService = FakeRenderService(
       failures: const <RenderFailedException>[RenderFailedException('Render cancelled')],
     );
-    await pumpRender(tester, status: MonthStatus.exported, outputPath: OUTPUT_PATH);
+    files.existing.add(OLD_OUTPUT_PATH);
+    await pumpRender(tester, status: MonthStatus.exported, outputPath: OLD_OUTPUT_PATH);
+    await tester.tap(find.byTooltip('Render again'));
+    await tester.pumpAndSettle();
 
-    expect(repository.clearedRenders, <int>[MONTH_ID]);
+    expect(find.text(en.renderFailed), findsOneWidget);
+    expect(find.text(en.renderOldVideoKept), findsOneWidget);
+    expect(files.existing, contains(OLD_OUTPUT_PATH));
     expect(files.published, isEmpty);
     expect(repository.rendered, isEmpty);
-    expect(players.created, isEmpty);
+
+    await tester.tap(find.text(en.renderWatchOldVideo));
+    await tester.pumpAndSettle();
+
+    expect(players.created.last.videoPath, OLD_OUTPUT_PATH);
+    expect(find.text('Share…'), findsOneWidget);
+    expect(find.text(en.renderReady('October 2026')), findsNothing);
+  });
+
+  testWidgets('aFailedFirstRenderHasNoOldVideoToWatch', (tester) async {
+    renderService = FakeRenderService(
+      failures: const <RenderFailedException>[RenderFailedException('Render cancelled')],
+    );
+    await pumpRender(tester);
+
+    expect(find.text(en.renderFailed), findsOneWidget);
+    expect(find.text(en.renderWatchOldVideo), findsNothing);
+    expect(find.text(en.renderOldVideoKept), findsNothing);
+  });
+
+  testWidgets('aNewVideoOfTheSameNameIsNotDeletedAsTheOldOne', (tester) async {
+    files.existing.add(OUTPUT_PATH);
+    await pumpRender(tester, status: MonthStatus.rendered, outputPath: OUTPUT_PATH);
+    await tester.tap(find.byTooltip('Render again'));
+    await tester.pumpAndSettle();
+
+    expect(files.published, <String>[OUTPUT_PATH]);
+    expect(files.deletedReplaced, isEmpty);
+    expect(files.existing, contains(OUTPUT_PATH));
+  });
+
+  testWidgets('anOldVideoThatCannotBeDeletedDoesNotFailTheNewOne', (tester) async {
+    files
+      ..existing.add(OLD_OUTPUT_PATH)
+      ..deleteReplacedFailure = const FileSystemException('busy', OLD_OUTPUT_PATH);
+    await pumpRender(tester, status: MonthStatus.rendered, outputPath: OLD_OUTPUT_PATH);
+
+    final logged = await capturingDebugPrint(() async {
+      await tester.tap(find.byTooltip('Render again'));
+      await tester.pumpAndSettle();
+    });
+
+    expect(logged.single, contains('busy'));
+    expect(players.created.last.videoPath, OUTPUT_PATH);
+    expect(appChannel.backgroundWork, <String>['start:render', 'finish:true']);
   });
 
   testWidgets('partialRenderIsNeverOpenedAsTheRender', (tester) async {
@@ -531,12 +576,11 @@ void main() {
     expect(find.text('Retry'), findsNothing);
     expect(logged.single, contains('lost'));
     expect(renderService.requests, isEmpty);
-    expect(repository.clearedRenders, isEmpty);
   });
 
   testWidgets('monthDoneBeforeRenderingShowsDone', (tester) async {
     await pumpRender(tester, plan: twoDayPlan());
-    repository.clearRenderFailure = const MonthIsDoneException(MONTH_ID);
+    repository.renderOfOpenMonthFailure = const MonthIsDoneException(MONTH_ID);
 
     await tester.tap(find.byTooltip('Render again'));
     await tester.pumpAndSettle();

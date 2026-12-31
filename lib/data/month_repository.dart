@@ -448,17 +448,11 @@ class MonthRepository {
     }
   }
 
-  /// Forgets the month's render before a new one replaces it: back to draft, no output path.
-  /// Answers the old output path, whose file the caller deletes next. Recording this first means
-  /// a process killed mid-render leaves a draft, never a "rendered" month whose file is partial.
-  Future<String?> clearRender(int monthId) {
-    return _db.transaction(() async {
-      final month = await _openMonthRow(monthId);
-      await (_db.update(_db.months)..where((t) => t.id.equals(monthId))).write(
-        MonthsCompanion(status: Value(MonthStatus.draft.name), outputPath: const Value(null)),
-      );
-      return month.outputPath;
-    });
+  /// The path of the video an open month has now, or null; a done month can't be rendered. The
+  /// month keeps it until [markRendered] records the next one, so a render that fails or is
+  /// killed loses nothing.
+  Future<String?> renderOfOpenMonth(int monthId) async {
+    return (await _openMonthRow(monthId)).outputPath;
   }
 
   Future<void> markRendered(int monthId, String outputPath) {

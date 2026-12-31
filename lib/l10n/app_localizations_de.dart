@@ -528,6 +528,12 @@ class AppLocalizationsDe extends AppLocalizations {
       'Das Video konnte nicht erstellt werden. Öffne 1s Diary, um es noch einmal zu versuchen.';
 
   @override
+  String get renderOldVideoKept => 'Dein bisheriges Video ist noch da.';
+
+  @override
+  String get renderWatchOldVideo => 'Bisheriges Video ansehen';
+
+  @override
   String get renderBackToEdit => 'Zurück zum Bearbeiten';
 
   @override

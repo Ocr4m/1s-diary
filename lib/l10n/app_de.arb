@@ -158,6 +158,8 @@
   "workResultChannel": "Fertig",
   "renderNotificationDone": "Tippe, um es anzusehen.",
   "renderNotificationFailed": "Das Video konnte nicht erstellt werden. Öffne 1s Diary, um es noch einmal zu versuchen.",
+  "renderOldVideoKept": "Dein bisheriges Video ist noch da.",
+  "renderWatchOldVideo": "Bisheriges Video ansehen",
   "renderBackToEdit": "Zurück zum Bearbeiten",
   "renderShare": "Teilen…",
   "renderSaveToPhone": "Auf dem Gerät speichern",

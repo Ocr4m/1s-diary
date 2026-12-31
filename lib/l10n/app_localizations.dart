@@ -933,6 +933,18 @@ abstract class AppLocalizations {
   /// **'The video couldn\'t be made. Open 1s Diary to try again.'**
   String get renderNotificationFailed;
 
+  /// No description provided for @renderOldVideoKept.
+  ///
+  /// In en, this message translates to:
+  /// **'Your previous video is still there.'**
+  String get renderOldVideoKept;
+
+  /// No description provided for @renderWatchOldVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch previous video'**
+  String get renderWatchOldVideo;
+
   /// No description provided for @renderBackToEdit.
   ///
   /// In en, this message translates to:

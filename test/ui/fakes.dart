@@ -306,10 +306,9 @@ class FakeMonthRepository implements MonthRepository {
   Future<Set<String>> keysInMonth(int monthId) async => plans[monthId]?.items.keys.toSet() ?? {};
 
   final List<(int, String)> rendered = <(int, String)>[];
-  final List<int> clearedRenders = <int>[];
 
-  /// When set, [clearRender] fails with it.
-  Exception? clearRenderFailure;
+  /// When set, [renderOfOpenMonth] fails with it.
+  Exception? renderOfOpenMonthFailure;
 
   /// When set, [markRendered] fails with it.
   Exception? markRenderedFailure;
@@ -319,8 +318,8 @@ class FakeMonthRepository implements MonthRepository {
 
   /// Answers the summary's output path; a done month throws like the real repository.
   @override
-  Future<String?> clearRender(int monthId) async {
-    final failure = clearRenderFailure;
+  Future<String?> renderOfOpenMonth(int monthId) async {
+    final failure = renderOfOpenMonthFailure;
     if (failure != null) {
       throw failure;
     }
@@ -331,8 +330,6 @@ class FakeMonthRepository implements MonthRepository {
     if (summary?.status == MonthStatus.done) {
       throw MonthIsDoneException(monthId);
     }
-    clearedRenders.add(monthId);
-    callLog?.add('clearRender');
     return summary?.outputPath;
   }
 
@@ -859,7 +856,11 @@ class FakeRenderFiles implements RenderFiles {
   static const String RENDERS_ROOT = '/docs/renders';
 
   final Set<String> existing;
-  final List<(String, String?)> prepared = <(String, String?)>[];
+  final List<String> prepared = <String>[];
+  final List<String> deletedReplaced = <String>[];
+
+  /// When set, [deleteReplaced] fails with it.
+  FileSystemException? deleteReplacedFailure;
   final List<String> published = <String>[];
 
   /// When set, [prepare] fails with it.
@@ -884,17 +885,25 @@ class FakeRenderFiles implements RenderFiles {
   Future<bool> exists(String path) async => existing.contains(path);
 
   @override
-  Future<void> prepare(String outputPath, {String? previousPath}) async {
+  Future<void> prepare(String outputPath) async {
     final failure = prepareFailure;
     if (failure != null) {
       throw failure;
     }
-    prepared.add((outputPath, previousPath));
+    prepared.add(outputPath);
     callLog?.add('prepare');
-    existing
-      ..remove(outputPath)
-      ..remove(partPathFor(outputPath))
-      ..remove(previousPath);
+    existing.remove(partPathFor(outputPath));
+  }
+
+  @override
+  Future<void> deleteReplaced(String path) async {
+    final failure = deleteReplacedFailure;
+    if (failure != null) {
+      throw failure;
+    }
+    deletedReplaced.add(path);
+    callLog?.add('deleteReplaced');
+    existing.remove(path);
   }
 
   @override

@@ -44,26 +44,32 @@ void main() {
     expect(File(target).existsSync(), isFalse);
   });
 
-  test('prepareDeletesPreviousTargetAndPartialRenders', () async {
-    final previous = fileAt(files.pathFor(monthId, 'old name.mp4'));
+  test('prepareDeletesOnlyAPartialRenderAndKeepsTheOldVideo', () async {
     final target = fileAt(files.pathFor(monthId, 'month.mp4'));
     final partial = fileAt(files.partPathFor(target.path));
-    final otherMonth = fileAt(files.pathFor(8, 'month.mp4'));
 
-    await files.prepare(target.path, previousPath: previous.path);
+    await files.prepare(target.path);
 
-    expect(previous.existsSync(), isFalse);
-    expect(target.existsSync(), isFalse);
+    expect(target.existsSync(), isTrue);
     expect(partial.existsSync(), isFalse);
-    expect(otherMonth.existsSync(), isTrue);
   });
 
-  test('prepareIgnoresMissingPreviousRender', () async {
-    final target = files.pathFor(monthId, 'month.mp4');
+  test('publishReplacesAnOldVideoOfTheSameName', () async {
+    final target = fileAt(files.pathFor(monthId, 'month.mp4'));
+    File(files.partPathFor(target.path)).writeAsStringSync('new video');
 
-    await files.prepare(target, previousPath: files.pathFor(monthId, 'gone.mp4'));
+    await files.publish(target.path);
 
-    expect(Directory('${documents.path}/renders/7').existsSync(), isTrue);
+    expect(target.readAsStringSync(), 'new video');
+  });
+
+  test('deleteReplacedDeletesTheOldVideoAndIgnoresAMissingOne', () async {
+    final old = fileAt(files.pathFor(monthId, 'old name.mp4'));
+
+    await files.deleteReplaced(old.path);
+    await files.deleteReplaced(old.path);
+
+    expect(old.existsSync(), isFalse);
   });
 
   test('publishMovesThePartialRenderIntoPlace', () async {

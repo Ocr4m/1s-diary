@@ -491,27 +491,26 @@ void main() {
     expect(render.existsSync(), isFalse);
   });
 
-  test('clearRenderReturnsToDraftAndHandsBackTheOldPath', () async {
+  test('renderOfOpenMonthAnswersThePathAndChangesNothing', () async {
     final monthId = await newMonth('Mia');
     final childId = (await repository.children()).single.id;
     final render = await renderedFile(monthId);
     await repository.markExported(monthId, kind: ExportKind.share, at: exportedAt);
 
-    final previous = await repository.clearRender(monthId);
+    final current = await repository.renderOfOpenMonth(monthId);
 
-    // A process killed from here on leaves a draft, never a "rendered" month without its video.
+    // The old video stays the month's own until a new one is finished.
     final summary = (await repository.months(childId)).single;
-    expect(previous, render.path);
-    expect(summary.status, MonthStatus.draft);
-    expect(summary.outputPath, isNull);
-    expect(summary.exportCount, 1);
+    expect(current, render.path);
+    expect(summary.status, MonthStatus.exported);
+    expect(summary.outputPath, render.path);
   });
 
-  test('clearRenderOnDoneMonthThrows', () async {
+  test('renderOfOpenMonthOnDoneMonthThrows', () async {
     final monthId = await newMonth('Mia');
     await repository.markDone(monthId);
 
-    await expectLater(repository.clearRender(monthId), throwsA(isA<MonthIsDoneException>()));
+    await expectLater(repository.renderOfOpenMonth(monthId), throwsA(isA<MonthIsDoneException>()));
   });
 
   test('savePlanSurvivesAFailedRenderDeletion', () async {

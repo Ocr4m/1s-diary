@@ -227,6 +227,7 @@ class _RenderScreenState extends ConsumerState<RenderScreen> {
 
   Widget _failedBody() {
     final l10n = AppLocalizations.of(context);
+    final oldVideo = _outputPath;
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
@@ -238,8 +239,17 @@ class _RenderScreenState extends ConsumerState<RenderScreen> {
         const SizedBox(height: _GAP),
         Text(_message, textAlign: TextAlign.center),
         const SizedBox(height: _GAP),
+        if (oldVideo != null) ...<Widget>[
+          Text(l10n.renderOldVideoKept, textAlign: TextAlign.center),
+          const SizedBox(height: _GAP),
+        ],
         if (_canRetry)
           FilledButton(onPressed: () => unawaited(_render()), child: Text(l10n.commonRetry)),
+        if (oldVideo != null)
+          TextButton(
+            onPressed: () => _showPreview(oldVideo),
+            child: Text(l10n.renderWatchOldVideo),
+          ),
         TextButton(onPressed: _backToEdit, child: Text(l10n.renderBackToEdit)),
       ],
     );
@@ -473,7 +483,7 @@ class _RenderScreenState extends ConsumerState<RenderScreen> {
       _progress = 0;
       _showReady = false;
     });
-    // The player holds the old file open, and that file is about to be deleted.
+    // The player holds the old file open, and the new video will replace that file.
     await _closePlayer();
     if (!mounted) {
       return;
@@ -504,6 +514,7 @@ class _RenderScreenState extends ConsumerState<RenderScreen> {
   Future<bool> _renderTo(String outputPath, String locale) async {
     final files = ref.read(renderFilesProvider);
     final repository = ref.read(monthRepositoryProvider);
+    final String? previous;
     try {
       final plan = await repository.loadPlan(widget.monthId);
       if (plan.filledCount == 0) {
@@ -514,11 +525,10 @@ class _RenderScreenState extends ConsumerState<RenderScreen> {
       if (request == null) {
         return false;
       }
-      // Forget the old render before deleting it: a kill from here on leaves a draft.
-      final previous = await repository.clearRender(widget.monthId);
-      _outputPath = null;
-      _refreshMonthLists();
-      await files.prepare(outputPath, previousPath: previous);
+      // The old video stays the month's own until the new one is recorded: a render that fails
+      // or is killed loses nothing.
+      previous = await repository.renderOfOpenMonth(widget.monthId);
+      await files.prepare(outputPath);
       await ref.read(renderServiceProvider).render(request, onProgress: _onProgress);
       await files.publish(outputPath);
       await repository.markRendered(widget.monthId, outputPath);
@@ -539,6 +549,14 @@ class _RenderScreenState extends ConsumerState<RenderScreen> {
       debugPrint('Rendering month ${widget.monthId} failed: $error');
       _setFailed((l10n) => l10n.renderFailed, canRetry: true);
       return false;
+    }
+    if (previous != null && previous != outputPath) {
+      try {
+        await files.deleteReplaced(previous);
+      } on FileSystemException catch (error) {
+        // The new video is ready; the next app start sweeps the leftover away.
+        debugPrint('Deleting the old video $previous failed: ${error.message}');
+      }
     }
     _outputPath = outputPath;
     _refreshMonthLists();

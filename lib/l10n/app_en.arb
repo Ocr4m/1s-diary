@@ -344,6 +344,8 @@
   "workResultChannel": "Finished",
   "renderNotificationDone": "Tap to watch it.",
   "renderNotificationFailed": "The video couldn't be made. Open 1s Diary to try again.",
+  "renderOldVideoKept": "Your previous video is still there.",
+  "renderWatchOldVideo": "Watch previous video",
   "renderBackToEdit": "Back to edit",
   "renderShare": "Share…",
   "renderSaveToPhone": "Save to device",

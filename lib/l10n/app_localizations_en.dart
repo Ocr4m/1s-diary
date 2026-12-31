@@ -523,6 +523,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get renderNotificationFailed => 'The video couldn\'t be made. Open 1s Diary to try again.';
 
   @override
+  String get renderOldVideoKept => 'Your previous video is still there.';
+
+  @override
+  String get renderWatchOldVideo => 'Watch previous video';
+
+  @override
   String get renderBackToEdit => 'Back to edit';
 
   @override

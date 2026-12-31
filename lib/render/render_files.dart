@@ -26,21 +26,27 @@ class RenderFiles {
 
   Future<bool> exists(String path) => File(path).exists();
 
-  /// Creates the folder for [outputPath] and deletes earlier renders of the month: the file at
-  /// [outputPath], a partial one from an interrupted render, and the one at [previousPath], which
-  /// differs after a rename or locale change. Renders are large, so none may stay behind.
-  Future<void> prepare(String outputPath, {String? previousPath}) async {
+  /// Creates the folder for [outputPath] and deletes a partial render an interruption left. The
+  /// month's old video stays until the new one is finished.
+  Future<void> prepare(String outputPath) async {
     await Directory(p.dirname(outputPath)).create(recursive: true);
-    for (final path in <String>{outputPath, partPathFor(outputPath), ?previousPath}) {
-      try {
-        await File(path).delete();
-      } on PathNotFoundException {
-        // Nothing rendered there (any more).
-      }
+    await _deleteIfPresent(partPathFor(outputPath));
+  }
+
+  /// Deletes the old video at [path], which has another name than the new one after a rename or
+  /// locale change. Call only once the new one is recorded.
+  Future<void> deleteReplaced(String path) => _deleteIfPresent(path);
+
+  Future<void> _deleteIfPresent(String path) async {
+    try {
+      await File(path).delete();
+    } on PathNotFoundException {
+      // Nothing rendered there (any more).
     }
   }
 
-  /// Gives the finished partial render its real name; a rename within a folder is atomic.
+  /// Gives the finished partial render its real name, replacing an old video of that name; a
+  /// rename within a folder is atomic, so there is always one complete video.
   Future<void> publish(String outputPath) async {
     await File(partPathFor(outputPath)).rename(outputPath);
   }
