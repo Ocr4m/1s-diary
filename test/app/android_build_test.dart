@@ -24,6 +24,14 @@ void main() {
     expect(manifest, isNot(contains('WRITE_EXTERNAL_STORAGE')));
   });
 
+  test('buildStaysOffTheSettingsThatAndroidGradlePlugin10Removes', () {
+    final properties = File('android/gradle.properties').readAsStringSync();
+
+    // Flutter adds them back as false when they are missing, so they must be there as true.
+    expect(properties, contains('android.newDsl=true'));
+    expect(properties, contains('android.builtInKotlin=true'));
+  });
+
   test('keyFilesAreGitIgnored', () {
     final ignored = File('.gitignore').readAsLinesSync().map((l) => l.trim()).toList();
 
