@@ -219,7 +219,7 @@ class _RenderScreenState extends ConsumerState<RenderScreen> {
         const SizedBox(height: _GAP),
         Text('${(_progress * _PERCENT).round()}%'),
         const SizedBox(height: _GAP),
-        Text(l10n.renderKeepOpen, textAlign: TextAlign.center),
+        Text(l10n.renderOtherAppsMeanwhile, textAlign: TextAlign.center),
       ],
     );
   }
@@ -477,12 +477,17 @@ class _RenderScreenState extends ConsumerState<RenderScreen> {
     if (!mounted) {
       return;
     }
+    await _askForNotificationsOnce();
+    if (!mounted) {
+      return;
+    }
+    final notice = _noticeFor(AppLocalizations.of(context), summary);
     // Taken before the render so it can be released even after this screen is gone.
     final busy = ref.read(busyWorkProvider.notifier)..start(RENDERING_WORK);
     try {
       // An undo after the render would put back the month without its new video.
       await ref.read(undoWindowProvider.notifier).settle();
-      await _renderTo(outputPath, locale);
+      await _renderTo(outputPath, locale, notice);
     } finally {
       busy.finish();
       _hideWaitNote();
@@ -491,7 +496,7 @@ class _RenderScreenState extends ConsumerState<RenderScreen> {
 
   /// Writes the video under a partial name and records it only once it is complete, so neither
   /// the database nor the file name ever presents a truncated render as finished.
-  Future<void> _renderTo(String outputPath, String locale) async {
+  Future<void> _renderTo(String outputPath, String locale, RenderNotice notice) async {
     final files = ref.read(renderFilesProvider);
     final repository = ref.read(monthRepositoryProvider);
     try {
@@ -509,7 +514,9 @@ class _RenderScreenState extends ConsumerState<RenderScreen> {
       _outputPath = null;
       _refreshMonthLists();
       await files.prepare(outputPath, previousPath: previous);
-      await ref.read(renderServiceProvider).render(request, onProgress: _onProgress);
+      await ref
+          .read(renderServiceProvider)
+          .render(request, onProgress: _onProgress, notice: notice);
       await files.publish(outputPath);
       await repository.markRendered(widget.monthId, outputPath);
     } on RenderFailedException catch (error) {
@@ -539,6 +546,30 @@ class _RenderScreenState extends ConsumerState<RenderScreen> {
       hapticSuccess();
     }
     _showPreview(outputPath);
+  }
+
+  /// Asks once, at the first render, to show notifications: the render then shows its progress
+  /// and its end while the parent uses other apps. It runs whatever the answer.
+  Future<void> _askForNotificationsOnce() async {
+    final settings = ref.read(appSettingsProvider);
+    if (settings.notificationPermissionAsked) {
+      return;
+    }
+    await settings.setNotificationPermissionAsked();
+    await _appChannel.requestNotificationPermission();
+  }
+
+  /// What the notification says about this render, in the app's language.
+  RenderNotice _noticeFor(AppLocalizations l10n, MonthSummary summary) {
+    return RenderNotice(
+      progressChannelName: l10n.renderNotificationChannel,
+      resultChannelName: l10n.renderResultChannel,
+      title: _title(),
+      progressText: l10n.renderRendering,
+      doneTitle: l10n.renderReady(formatMonth(summary.year, summary.month, locale: _locale)),
+      doneText: l10n.renderNotificationDone,
+      failedText: l10n.renderNotificationFailed,
+    );
   }
 
   /// Null, with the reason shown, when the plan itself can't be rendered; retrying can't fix it.

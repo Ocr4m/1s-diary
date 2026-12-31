@@ -27,11 +27,16 @@ void main() {
     expect(manifest, contains('android:launchMode="singleTask"'));
   });
 
-  test('noForegroundServiceOrNotificationPermission', () {
+  test('onlyTheRenderRunsAsAForegroundServiceThatPlayCanReview', () {
     final manifest = File(MANIFEST).readAsStringSync();
 
-    expect(manifest, isNot(contains('FOREGROUND_SERVICE')));
-    expect(manifest, isNot(contains('POST_NOTIFICATIONS')));
+    // Each type needs its permission, and Play asks to justify both in the Console.
+    expect(RegExp('<service').allMatches(manifest), hasLength(1));
+    expect(manifest, contains('android:name=".render.RenderForegroundService"'));
+    expect(manifest, contains('android:foregroundServiceType="dataSync|mediaProcessing"'));
+    expect(manifest, contains('android.permission.FOREGROUND_SERVICE_DATA_SYNC'));
+    expect(manifest, contains('android.permission.FOREGROUND_SERVICE_MEDIA_PROCESSING'));
+    expect(manifest, contains('android.permission.POST_NOTIFICATIONS'));
     expect(manifest, isNot(contains('SystemForegroundService')));
   });
 

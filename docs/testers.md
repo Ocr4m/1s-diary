@@ -35,7 +35,8 @@ Group testers join) and `OPT_IN_LINK` (Play Console, Testing, Closed testing, Te
   schicken.
 - Prüfen, ob sie auf dem richtigen Tag landen. Ein Fragezeichen heißt: Datum nur geschätzt.
 - Einen Tag öffnen, die Sekunde verschieben, einen Clip für einen leeren Tag ausleihen.
-- Das Monatsvideo erstellen, ansehen, teilen oder auf dem Gerät speichern.
+- Das Monatsvideo erstellen, ansehen, teilen oder auf dem Gerät speichern. Während es entsteht,
+  kannst du andere Apps nutzen: Eine Benachrichtigung zeigt den Fortschritt.
 - Die Sprache in den Einstellungen umstellen.
 
 ### Feedback geben
@@ -75,7 +76,8 @@ Fotos oder Videos deiner Kinder nur, wenn es für ein Problem wirklich nötig is
 - Send photos and videos from Google Photos, the gallery or WhatsApp to 1s Diary with Share.
 - Check that they land on the right day. A question mark means the date is only a guess.
 - Open a day, move the second, borrow a clip for an empty day.
-- Create the month's video, watch it, share it or save it to the device.
+- Create the month's video, watch it, share it or save it to the device. While it's being made,
+  you can use other apps: a notification shows the progress.
 - Switch the language in Settings.
 
 ### Giving feedback

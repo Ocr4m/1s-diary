@@ -19,6 +19,11 @@ abstract class AppSettings {
 
   /// Shows the tour and every tip again.
   Future<void> resetHints();
+
+  /// Whether the app already asked to show notifications; it asks once, at the first render.
+  bool get notificationPermissionAsked;
+
+  Future<void> setNotificationPermissionAsked();
 }
 
 /// Keeps the settings in [SharedPreferences], read synchronously after one async load.
@@ -28,6 +33,7 @@ class SharedPreferencesAppSettings implements AppSettings {
   static const String _LANGUAGE_KEY = 'language';
   static const String _TOUR_SEEN_KEY = 'tourSeen';
   static const String _TIP_SEEN_PREFIX = 'tipSeen.';
+  static const String _NOTIFICATION_PERMISSION_ASKED_KEY = 'notificationPermissionAsked';
 
   final SharedPreferences _preferences;
 
@@ -58,6 +64,15 @@ class SharedPreferencesAppSettings implements AppSettings {
   @override
   Future<void> setTipSeen(String tipId) async {
     await _preferences.setBool('$_TIP_SEEN_PREFIX$tipId', true);
+  }
+
+  @override
+  bool get notificationPermissionAsked =>
+      _preferences.getBool(_NOTIFICATION_PERMISSION_ASKED_KEY) ?? false;
+
+  @override
+  Future<void> setNotificationPermissionAsked() async {
+    await _preferences.setBool(_NOTIFICATION_PERMISSION_ASKED_KEY, true);
   }
 
   @override

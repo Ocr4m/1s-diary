@@ -19,7 +19,11 @@ class MethodChannelRenderService implements RenderService {
   final EventChannel progressChannel;
 
   @override
-  Future<void> render(RenderRequest request, {void Function(double progress)? onProgress}) async {
+  Future<void> render(
+    RenderRequest request, {
+    void Function(double progress)? onProgress,
+    RenderNotice? notice,
+  }) async {
     StreamSubscription<dynamic>? progressSubscription;
     if (onProgress != null) {
       progressSubscription = progressChannel.receiveBroadcastStream().listen(
@@ -27,7 +31,10 @@ class MethodChannelRenderService implements RenderService {
       );
     }
     try {
-      await methodChannel.invokeMethod<void>(RENDER_METHOD, request.toMap());
+      await methodChannel.invokeMethod<void>(RENDER_METHOD, <String, Object?>{
+        ...request.toMap(),
+        if (notice != null) 'notice': notice.toMap(),
+      });
     } on PlatformException catch (error) {
       throw RenderFailedException(error.message ?? error.code);
     } finally {

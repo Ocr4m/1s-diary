@@ -60,6 +60,14 @@ Releases are built and signed by GitHub Actions; see `docs/releasing.md`.
 - [ ] Ads: none. Target audience: parents (adults), not children. Declare "not designed for
   children", because the app is a tool for parents. Answer the other declarations (news app,
   government, health and so on) with "No".
+- [ ] **Foreground service declaration** (App content, Foreground service permissions). The app
+  runs a foreground service only while it makes a month video, so the render goes on while the
+  parent uses other apps. Declare the types `mediaProcessing` (Android 15 and later) and
+  `dataSync` (older versions; Play lists it for local file processing). Describe it as: "The
+  user taps Create video; the app joins their own clips into the month's video on the device and
+  shows its progress in a notification. The service stops when the video is ready." Play asks for
+  a short video of this: record the screen while creating a video, leaving the app and watching
+  the notification, upload it unlisted to YouTube and paste the link.
 - [ ] Pick "Free" for the price. A free app can't be changed to paid later.
 
 ## 6. Testing track before production

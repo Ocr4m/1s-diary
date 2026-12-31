@@ -15,6 +15,7 @@ importing
 language
 tourSeen
 tipSeen.
+notificationPermissionAsked
 /home
 /children
 /settings

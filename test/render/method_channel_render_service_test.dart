@@ -49,6 +49,38 @@ void main() {
     expect(calls.single.arguments, REQUEST.toMap());
   });
 
+  test('sendsTheNotificationTextsWithTheRequest', () async {
+    const notice = RenderNotice(
+      progressChannelName: 'Making videos',
+      resultChannelName: 'Finished videos',
+      title: 'Mia · October 2026',
+      progressText: 'Rendering the video…',
+      doneTitle: 'October 2026 is ready',
+      doneText: 'Tap to watch it.',
+      failedText: 'The video could not be made.',
+    );
+    final calls = <MethodCall>[];
+    messenger().setMockMethodCallHandler(RENDER_CHANNEL, (call) async {
+      calls.add(call);
+      return null;
+    });
+
+    await const MethodChannelRenderService().render(REQUEST, notice: notice);
+
+    expect(calls.single.arguments, <String, Object?>{
+      ...REQUEST.toMap(),
+      'notice': <String, Object?>{
+        'progressChannelName': 'Making videos',
+        'resultChannelName': 'Finished videos',
+        'title': 'Mia · October 2026',
+        'progressText': 'Rendering the video…',
+        'doneTitle': 'October 2026 is ready',
+        'doneText': 'Tap to watch it.',
+        'failedText': 'The video could not be made.',
+      },
+    });
+  });
+
   test('platformErrorBecomesRenderFailed', () async {
     messenger().setMockMethodCallHandler(RENDER_CHANNEL, (call) async {
       throw PlatformException(code: 'RENDER_FAILED', message: 'encoder exploded');

@@ -512,7 +512,20 @@ class AppLocalizationsDe extends AppLocalizations {
   String get renderRendering => 'Das Video wird erstellt…';
 
   @override
-  String get renderKeepOpen => 'Lass die App offen, bis das Video fertig ist.';
+  String get renderOtherAppsMeanwhile => 'Du kannst inzwischen andere Apps nutzen.';
+
+  @override
+  String get renderNotificationChannel => 'Videos erstellen';
+
+  @override
+  String get renderResultChannel => 'Fertige Videos';
+
+  @override
+  String get renderNotificationDone => 'Tippe, um es anzusehen.';
+
+  @override
+  String get renderNotificationFailed =>
+      'Das Video konnte nicht erstellt werden. Öffne 1s Diary, um es noch einmal zu versuchen.';
 
   @override
   String get renderBackToEdit => 'Zurück zum Bearbeiten';

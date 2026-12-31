@@ -909,11 +909,35 @@ abstract class AppLocalizations {
   /// **'Rendering the video…'**
   String get renderRendering;
 
-  /// No description provided for @renderKeepOpen.
+  /// No description provided for @renderOtherAppsMeanwhile.
   ///
   /// In en, this message translates to:
-  /// **'Keep the app open until the video is ready.'**
-  String get renderKeepOpen;
+  /// **'You can use other apps meanwhile.'**
+  String get renderOtherAppsMeanwhile;
+
+  /// No description provided for @renderNotificationChannel.
+  ///
+  /// In en, this message translates to:
+  /// **'Making videos'**
+  String get renderNotificationChannel;
+
+  /// No description provided for @renderResultChannel.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished videos'**
+  String get renderResultChannel;
+
+  /// No description provided for @renderNotificationDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to watch it.'**
+  String get renderNotificationDone;
+
+  /// No description provided for @renderNotificationFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The video couldn\'t be made. Open 1s Diary to try again.'**
+  String get renderNotificationFailed;
 
   /// No description provided for @renderBackToEdit.
   ///

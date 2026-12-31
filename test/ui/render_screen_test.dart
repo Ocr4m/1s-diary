@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:app/app/app_channel.dart';
+import 'package:app/app/app_settings.dart';
 import 'package:app/app/providers.dart';
 import 'package:app/app/undo_window.dart';
 import 'package:app/data/month_repository.dart';
@@ -110,6 +111,7 @@ void main() {
     ExportKind? lastExportKind,
     MonthPlan? plan,
     DateTime? now,
+    AppSettings? settings,
     Future<void> Function(ProviderContainer container)? beforeOpening,
   }) async {
     repository = FakeMonthRepository(
@@ -137,6 +139,7 @@ void main() {
           appChannelProvider.overrideWithValue(appChannel),
           clockProvider.overrideWithValue(() => now ?? afterTheMonth),
         ],
+        settings: settings,
         home: Builder(
           builder: (context) => Scaffold(
             body: TextButton(
@@ -211,6 +214,42 @@ void main() {
     expect(button(tester, 'Share…').onPressed, isNotNull);
     expect(button(tester, 'Save to device').onPressed, isNotNull);
     expect(find.text('Back to edit'), findsOneWidget);
+  });
+
+  testWidgets('theRenderNotificationSaysWhatIsBeingMadeInTheAppsLanguage', (tester) async {
+    await pumpRender(tester);
+
+    final notice = renderService.notices.single!;
+    expect(notice.title, 'Mia · October 2026');
+    expect(notice.progressText, en.renderRendering);
+    expect(notice.doneTitle, en.renderReady('October 2026'));
+    expect(notice.doneText, en.renderNotificationDone);
+    expect(notice.failedText, en.renderNotificationFailed);
+    expect(notice.progressChannelName, en.renderNotificationChannel);
+    expect(notice.resultChannelName, en.renderResultChannel);
+  });
+
+  testWidgets('theFirstRenderAsksOnceToShowNotifications', (tester) async {
+    final settings = FakeAppSettings(hintsSeen: true);
+    await pumpRender(tester, settings: settings);
+
+    expect(appChannel.notificationPermissionRequests, 1);
+    expect(settings.notificationPermissionAsked, isTrue);
+
+    await tester.tap(find.byTooltip('Render again'));
+    await tester.pumpAndSettle();
+
+    expect(renderService.requests, hasLength(2));
+    expect(appChannel.notificationPermissionRequests, 1);
+  });
+
+  testWidgets('aDeclinedNotificationPermissionStillRenders', (tester) async {
+    appChannel = FakeAppChannel(notificationsAllowed: false);
+    await pumpRender(tester);
+
+    expect(appChannel.notificationPermissionRequests, 1);
+    expect(renderService.requests, hasLength(1));
+    expect(repository.rendered, <(int, String)>[(MONTH_ID, OUTPUT_PATH)]);
   });
 
   testWidgets('previewLoopsTheRenderWithSound', (tester) async {

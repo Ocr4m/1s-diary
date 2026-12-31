@@ -92,6 +92,57 @@ class RenderChannelTest {
   }
 
   @Test
+  fun watcherHearsTheNoticeTheProgressAndTheOutcome() {
+    val renderer = HoldingRenderer()
+    val watcher = RecordingWatcher()
+    val channel = RenderChannel(NoOpMessenger(), renderer, watcher = watcher)
+
+    channel.onMethodCall(renderCall(notice = RenderNoticeTest.NOTICE_MAP), RecordingResult())
+    renderer.reportProgress(HALF_DONE)
+    renderer.finish(null)
+    channel.onMethodCall(renderCall(notice = RenderNoticeTest.NOTICE_MAP), RecordingResult())
+    renderer.finish("ENCODING_FAILED: boom")
+
+    assertEquals(
+      listOf(
+        "started:Mia · October 2026",
+        "progress:$HALF_DONE",
+        "finished:true",
+        "started:Mia · October 2026",
+        "finished:false",
+      ),
+      watcher.events,
+    )
+  }
+
+  @Test
+  fun aRenderWithoutANoticeStillRendersAndIsWatched() {
+    val renderer = HoldingRenderer()
+    val watcher = RecordingWatcher()
+    val result = RecordingResult()
+
+    RenderChannel(NoOpMessenger(), renderer, watcher = watcher).onMethodCall(renderCall(), result)
+    renderer.finish(null)
+
+    assertEquals(listOf("success"), result.replies)
+    assertEquals(listOf("started:null", "finished:true"), watcher.events)
+  }
+
+  @Test
+  fun aMalformedNoticeIsRejectedWithoutRendering() {
+    val renderer = ScriptedRenderer()
+    val watcher = RecordingWatcher()
+    val result = RecordingResult()
+
+    RenderChannel(NoOpMessenger(), renderer, watcher = watcher)
+      .onMethodCall(renderCall(notice = RenderNoticeTest.NOTICE_MAP - "title"), result)
+
+    assertEquals(listOf("error:INVALID_REQUEST"), result.replies)
+    assertEquals(0, renderer.calls)
+    assertEquals(emptyList<String>(), watcher.events)
+  }
+
+  @Test
   fun rejectedRequestDoesNotReportRendering() {
     val states = mutableListOf<Boolean>()
     val channel = RenderChannel(NoOpMessenger(), ScriptedRenderer()) { states.add(it) }
@@ -101,7 +152,7 @@ class RenderChannelTest {
     assertEquals(emptyList<Boolean>(), states)
   }
 
-  private fun renderCall(): MethodCall {
+  private fun renderCall(notice: Map<String, Any>? = null): MethodCall {
     val segment = mapOf(
       "path" to "/media/clip.mp4",
       "isImage" to false,
@@ -118,7 +169,24 @@ class RenderChannelTest {
       "height" to 1920,
       "fps" to 30,
     )
-    return MethodCall("render", request)
+    return MethodCall("render", if (notice == null) request else request + ("notice" to notice))
+  }
+
+  /** Records what a [RenderWatcher] hears, as short strings. */
+  private class RecordingWatcher : RenderWatcher {
+    val events = mutableListOf<String>()
+
+    override fun started(notice: RenderNotice?) {
+      events.add("started:${notice?.title}")
+    }
+
+    override fun progressed(progress: Double) {
+      events.add("progress:$progress")
+    }
+
+    override fun finished(succeeded: Boolean) {
+      events.add("finished:$succeeded")
+    }
   }
 
   /** Runs one scripted behaviour per render call. */

@@ -30,6 +30,10 @@ abstract class AppChannel {
 
   /// The phone's maker, model and Android version, or null when they can't be read.
   Future<DeviceDetails?> deviceDetails();
+
+  /// Asks Android 13 and later to let the app show notifications; true when it may. Older
+  /// versions allow them without asking.
+  Future<bool> requestNotificationPermission();
 }
 
 /// Asks `MainActivity` to change window settings and to start other apps.
@@ -115,6 +119,19 @@ class MethodChannelAppChannel implements AppChannel {
     } on MissingPluginException catch (error) {
       debugPrint('The device details are not available: ${error.message}');
       return null;
+    }
+  }
+
+  @override
+  Future<bool> requestNotificationPermission() async {
+    try {
+      return await _channel.invokeMethod<bool>('requestNotificationPermission') ?? false;
+    } on PlatformException catch (error) {
+      debugPrint('Asking to show notifications failed: ${error.message}');
+      return false;
+    } on MissingPluginException catch (error) {
+      debugPrint('Asking to show notifications is not available: ${error.message}');
+      return false;
     }
   }
 }

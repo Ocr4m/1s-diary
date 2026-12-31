@@ -1,7 +1,9 @@
 package dev.kidsdiary.app
 
+import android.Manifest
 import android.content.ActivityNotFoundException
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -9,6 +11,7 @@ import android.view.WindowManager
 import dev.kidsdiary.app.analysis.AnalysisChannel
 import dev.kidsdiary.app.analysis.MediaAnalyzer
 import dev.kidsdiary.app.export.VideoShareOut
+import dev.kidsdiary.app.render.BackgroundRender
 import dev.kidsdiary.app.render.MonthRenderer
 import dev.kidsdiary.app.render.RenderChannel
 import dev.kidsdiary.app.share.ContentResolverShareSource
@@ -29,6 +32,10 @@ class MainActivity : FlutterActivity() {
   private var appChannel: MethodChannel? = null
   private val screenOnHolds = ScreenOnHolds(::keepScreenOn)
   private val videoShareOut = VideoShareOut(this)
+  private val backgroundRender by lazy { BackgroundRender(applicationContext) }
+
+  // Answers Dart's request to show notifications once Android's permission dialog closes.
+  private var notificationPermissionResult: MethodChannel.Result? = null
 
   // One worker keeps at most one decoder busy with analysis, leaving codecs for playback.
   private var analysisWorker: ExecutorService? = null
@@ -39,9 +46,12 @@ class MainActivity : FlutterActivity() {
   override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
     super.configureFlutterEngine(flutterEngine)
     val messenger = flutterEngine.dartExecutor.binaryMessenger
-    renderChannel = RenderChannel(messenger, MonthRenderer(applicationContext)) { rendering ->
-      screenOnHolds.set(ScreenOnHolds.RENDER, rendering)
-    }.also { it.register() }
+    renderChannel = RenderChannel(
+      messenger,
+      MonthRenderer(applicationContext),
+      onRenderingChanged = { rendering -> screenOnHolds.set(ScreenOnHolds.RENDER, rendering) },
+      watcher = backgroundRender,
+    ).also { it.register() }
     val worker = Executors.newSingleThreadExecutor()
     analysisWorker = worker
     analysisChannel = AnalysisChannel(
@@ -113,9 +123,53 @@ class MainActivity : FlutterActivity() {
               result.success(null)
             }
           }
+          "requestNotificationPermission" -> requestNotificationPermission(result)
           else -> result.notImplemented()
         }
       }
+    }
+  }
+
+  override fun onStart() {
+    super.onStart()
+    backgroundRender.setAppVisible(true)
+  }
+
+  override fun onStop() {
+    backgroundRender.setAppVisible(false)
+    super.onStop()
+  }
+
+  // Android 13 and later ask before an app may show notifications; older versions allow them.
+  private fun requestNotificationPermission(result: MethodChannel.Result) {
+    val granted = Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
+      checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) ==
+      PackageManager.PERMISSION_GRANTED
+    if (granted) {
+      result.success(true)
+      return
+    }
+    if (notificationPermissionResult != null) {
+      result.error("BUSY", "The notification permission dialog is already open", null)
+      return
+    }
+    notificationPermissionResult = result
+    requestPermissions(
+      arrayOf(Manifest.permission.POST_NOTIFICATIONS),
+      NOTIFICATION_PERMISSION_REQUEST,
+    )
+  }
+
+  override fun onRequestPermissionsResult(
+    requestCode: Int,
+    permissions: Array<out String>,
+    grantResults: IntArray,
+  ) {
+    super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+    if (requestCode == NOTIFICATION_PERMISSION_REQUEST) {
+      val granted = grantResults.firstOrNull() == PackageManager.PERMISSION_GRANTED
+      notificationPermissionResult?.success(granted)
+      notificationPermissionResult = null
     }
   }
 
@@ -226,5 +280,7 @@ class MainActivity : FlutterActivity() {
     const val APP_CHANNEL = "kidsdiary/app"
 
     const val GOOGLE_PHOTOS_PACKAGE = "com.google.android.apps.photos"
+
+    const val NOTIFICATION_PERMISSION_REQUEST = 1001
   }
 }

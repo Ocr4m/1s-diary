@@ -546,6 +546,14 @@ class FakeAppSettings implements AppSettings {
   int resetHintsCalls = 0;
 
   @override
+  bool notificationPermissionAsked = false;
+
+  @override
+  Future<void> setNotificationPermissionAsked() async {
+    notificationPermissionAsked = true;
+  }
+
+  @override
   Future<void> setLanguage(LanguageChoice choice) async {
     language = choice;
   }
@@ -786,14 +794,22 @@ class FakeRenderService implements RenderService {
   final List<double> progress;
   final List<RenderFailedException> _failures;
   final List<RenderRequest> requests = <RenderRequest>[];
+
+  /// The notification texts each render came with, in the same order as [requests].
+  final List<RenderNotice?> notices = <RenderNotice?>[];
   Completer<void>? gate;
 
   /// Shared with other fakes to check the order of calls across them.
   List<String>? callLog;
 
   @override
-  Future<void> render(RenderRequest request, {void Function(double progress)? onProgress}) async {
+  Future<void> render(
+    RenderRequest request, {
+    void Function(double progress)? onProgress,
+    RenderNotice? notice,
+  }) async {
     requests.add(request);
+    notices.add(notice);
     callLog?.add('render');
     for (final value in progress) {
       onProgress?.call(value);
@@ -927,6 +943,7 @@ class FakeAppChannel implements AppChannel {
     this.googlePhotosInstalled = true,
     this.browserInstalled = true,
     this.emailAppInstalled = true,
+    this.notificationsAllowed = true,
     this.device = const DeviceDetails(
       manufacturer: 'Google',
       model: 'Pixel 10a',
@@ -943,6 +960,10 @@ class FakeAppChannel implements AppChannel {
 
   /// What every [sendEmail] answers; false acts as if no email app were installed.
   final bool emailAppInstalled;
+
+  /// What every [requestNotificationPermission] answers.
+  final bool notificationsAllowed;
+  int notificationPermissionRequests = 0;
 
   /// What [deviceDetails] answers.
   final DeviceDetails? device;
@@ -972,6 +993,12 @@ class FakeAppChannel implements AppChannel {
 
   @override
   Future<DeviceDetails?> deviceDetails() async => device;
+
+  @override
+  Future<bool> requestNotificationPermission() async {
+    notificationPermissionRequests++;
+    return notificationsAllowed;
+  }
 
   @override
   Future<void> setKeepScreenOn(bool on, {required String owner}) async {
