@@ -28,6 +28,9 @@ env:
   PLAY_RELEASE_STATUS: completed
   # SHA-256 of the upload certificate (public, not a secret): guards against a debug-signed bundle.
   UPLOAD_CERT_SHA256: 43:35:44:E1:44:D4:3C:E3:D9:81:D6:C5:10:93:D6:B3:02:17:2D:E5:2B:B7:C4:7A:52:CF:83:72:44:61:61:04
+  # The key's alias inside the keystore. Not a secret: as one, GitHub would mask the word
+  # "upload" everywhere in the logs.
+  UPLOAD_KEY_ALIAS: upload
   BUNDLE: build/app/outputs/bundle/release/app-release.aab
   MAPPING: build/app/outputs/mapping/release/mapping.txt
 
@@ -88,10 +91,9 @@ jobs:
         env:
           KEYSTORE_BASE64: ${{ secrets.UPLOAD_KEYSTORE_BASE64 }}
           KEYSTORE_PASSWORD: ${{ secrets.UPLOAD_KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.UPLOAD_KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.UPLOAD_KEY_PASSWORD }}
         run: |
-          for name in KEYSTORE_BASE64 KEYSTORE_PASSWORD KEY_ALIAS KEY_PASSWORD; do
+          for name in KEYSTORE_BASE64 KEYSTORE_PASSWORD KEY_PASSWORD; do
             if [ -z "$(printenv "$name")" ]; then
               echo "::error::The release environment has no secret for $name"
               exit 1
@@ -103,7 +105,7 @@ jobs:
           {
             echo "storeFile=$keystore"
             echo "storePassword=$KEYSTORE_PASSWORD"
-            echo "keyAlias=$KEY_ALIAS"
+            echo "keyAlias=$UPLOAD_KEY_ALIAS"
             echo "keyPassword=$KEY_PASSWORD"
           } > android/key.properties
 

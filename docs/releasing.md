@@ -52,9 +52,11 @@ Pull requests never see them.
 |---|---|
 | `UPLOAD_KEYSTORE_BASE64` | The upload keystore (`~/keys/1s-diary-upload.jks`), base64 encoded |
 | `UPLOAD_KEYSTORE_PASSWORD` | `storePassword` from `android/key.properties` |
-| `UPLOAD_KEY_ALIAS` | `keyAlias` from `android/key.properties` |
 | `UPLOAD_KEY_PASSWORD` | `keyPassword` from `android/key.properties` |
 | `PLAY_SERVICE_ACCOUNT_JSON` | JSON key of the service account with Play release access (optional) |
+
+The key's alias (`upload`) is not a secret and sits in the workflow as `UPLOAD_KEY_ALIAS`; as a
+secret, GitHub would mask the word "upload" all over the logs.
 
 The workflow checks that the bundle carries the upload certificate (SHA-256 in
 `UPLOAD_CERT_SHA256` in the workflow), so a missing or wrong key fails the run instead of
