@@ -36,18 +36,18 @@ der Eintrag als unsicher markiert. Du kannst ihn jederzeit auf den richtigen Tag
 EINFACH ZU BEDIENEN
 - Ein Kalender zeigt dir alle Tage des Monats auf einen Blick.
 - Im Tageseditor wählst du, welche Sekunde eines Clips du haben möchtest.
-- Das fertige Video eines Monats entsteht auf deinem Handy und ist bereit zum Ansehen und Teilen.
+- Das fertige Video eines Monats entsteht auf deinem Gerät und ist bereit zum Ansehen und Teilen.
 - Eine kurze Tour zeigt dir beim ersten Öffnen das Wichtigste.
 
-DEINE DATEN BLEIBEN AUF DEINEM HANDY
-Alles wird nur auf deinem Handy gespeichert. Es gibt kein Konto und keine Anmeldung. 1s Diary hat
+DEINE DATEN BLEIBEN AUF DEINEM GERÄT
+Alles wird nur auf deinem Gerät gespeichert. Es gibt kein Konto und keine Anmeldung. 1s Diary hat
 keine Internetberechtigung, funktioniert also komplett offline, und nichts wird irgendwohin
 gesendet. Wenn du die App deinstallierst, wird alles gelöscht, was sie gespeichert hat. Videos, die
 du in deiner Galerie gespeichert oder geteilt hast, bleiben dort, wo du sie abgelegt hast. Nur was
 du selbst teilst, verlässt die App.
 
 DEUTSCH UND ENGLISCH
-1s Diary folgt der Sprache deines Handys und spricht Deutsch und Englisch. In den Einstellungen
+1s Diary folgt der Sprache deines Geräts und spricht Deutsch und Englisch. In den Einstellungen
 kannst du die Sprache umstellen.
 
 Fang heute an. In einem Jahr hast du zwölf kurze Filme über das Jahr, in dem deine Kinder
@@ -55,7 +55,7 @@ gewachsen sind.
 
 ## Screenshots
 
-Handy-Screenshots, mindestens 2 und höchstens 8, in dieser Reihenfolge (App auf Deutsch):
+Smartphone-Screenshots, mindestens 2 und höchstens 8, in dieser Reihenfolge (App auf Deutsch):
 
 1. Start: die Liste der Monate.
 2. Kalender: ein Monat mit mehreren gefüllten Tagen, einer mit der Markierung „Datum unsicher“.

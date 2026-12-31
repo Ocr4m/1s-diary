@@ -36,17 +36,17 @@ can move it to the correct day at any time.
 SIMPLE TO USE
 - A calendar shows every day of the month at a glance.
 - The day editor lets you choose which second of a clip you want.
-- The finished video of a month is created on your phone, ready to watch and share.
+- The finished video of a month is created on your device, ready to watch and share.
 - A short tour shows you the essentials the first time you open the app.
 
-YOUR DATA STAYS ON YOUR PHONE
-Everything is stored on your phone, nothing else. There is no account and no sign-in. 1s Diary has
+YOUR DATA STAYS ON YOUR DEVICE
+Everything is stored on your device, nothing else. There is no account and no sign-in. 1s Diary has
 no internet permission, so it works fully offline and nothing is sent anywhere. Uninstalling the
 app deletes everything it stored. Videos you saved to your gallery or shared stay where you put
 them. Only what you share yourself leaves the app.
 
 ENGLISH AND GERMAN
-1s Diary follows your phone's language and speaks English and German. You can switch the language
+1s Diary follows your device's language and speaks English and German. You can switch the language
 in Settings.
 
 Start today. A year from now you will have twelve short films of the year your children grew up.

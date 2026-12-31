@@ -209,7 +209,7 @@ void main() {
       dateLabel(d(5), TEST_LOCALE),
     ]);
     expect(button(tester, 'Share…').onPressed, isNotNull);
-    expect(button(tester, 'Save to phone').onPressed, isNotNull);
+    expect(button(tester, 'Save to device').onPressed, isNotNull);
     expect(find.text('Back to edit'), findsOneWidget);
   });
 
@@ -248,11 +248,11 @@ void main() {
   testWidgets('saveShowsConfirmation', (tester) async {
     await pumpRender(tester);
 
-    await tester.tap(find.text('Save to phone'));
+    await tester.tap(find.text('Save to device'));
     await tester.pumpAndSettle();
 
     expect(exporter.saved, <(int, String)>[(MONTH_ID, OUTPUT_PATH)]);
-    expect(find.text("Saved to your phone (album '1s Diary')"), findsOneWidget);
+    expect(find.text("Saved to your device (album '1s Diary')"), findsOneWidget);
   });
 
   testWidgets('exportFailureShowsMessage', (tester) async {
@@ -262,14 +262,14 @@ void main() {
     await pumpRender(tester);
 
     final logged = await capturingDebugPrint(() async {
-      await tester.tap(find.text('Save to phone'));
+      await tester.tap(find.text('Save to device'));
       await tester.pumpAndSettle();
     });
 
     expect(find.text(en.renderSaveFailed), findsOneWidget);
     expect(find.textContaining('GalException'), findsNothing);
     expect(logged.single, contains('accessDenied'));
-    expect(button(tester, 'Save to phone').onPressed, isNotNull);
+    expect(button(tester, 'Save to device').onPressed, isNotNull);
   });
 
   testWidgets('renderFailureShowsMessage', (tester) async {
@@ -331,7 +331,7 @@ void main() {
     expect(find.text('This month is done'), findsOneWidget);
     expect(renderService.requests, isEmpty);
     expect(find.text('Share…'), findsNothing);
-    expect(find.text('Save to phone'), findsNothing);
+    expect(find.text('Save to device'), findsNothing);
     expect(find.byTooltip('Render again'), findsNothing);
   });
 
@@ -362,7 +362,7 @@ void main() {
     final afterRender = await callsAfterReading();
     expect(afterRender, greaterThan(whileRendering));
 
-    await tester.tap(find.text('Save to phone'));
+    await tester.tap(find.text('Save to device'));
     await tester.pumpAndSettle();
     expect(await callsAfterReading(), greaterThan(afterRender));
   });
@@ -555,11 +555,11 @@ void main() {
     exporter.failure = Exception('SqliteException: disk I/O error');
 
     final logged = await capturingDebugPrint(() async {
-      await tester.tap(find.text('Save to phone'));
+      await tester.tap(find.text('Save to device'));
       await tester.pumpAndSettle();
     });
 
-    expect(find.text("Saved to your phone (album '1s Diary')"), findsOneWidget);
+    expect(find.text("Saved to your device (album '1s Diary')"), findsOneWidget);
     expect(logged.single, contains('disk I/O error'));
   });
 

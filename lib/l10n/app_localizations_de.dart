@@ -278,17 +278,17 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String monthMarkDoneMessage(String storage) {
-    return 'Das gibt $storage auf diesem Handy frei, weil die heruntergeladenen Fotos und Videos des Monats gelöscht werden. Danach lässt sich der Monat nicht mehr bearbeiten.';
+    return 'Das gibt $storage auf diesem Gerät frei, weil die heruntergeladenen Fotos und Videos des Monats gelöscht werden. Danach lässt sich der Monat nicht mehr bearbeiten.';
   }
 
   @override
   String monthMarkDoneWithVideoMessage(String storage) {
-    return 'Das gibt $storage auf diesem Handy frei, weil die heruntergeladenen Fotos und Videos des Monats und sein erstelltes Video gelöscht werden. Danach lässt sich der Monat nicht mehr bearbeiten.';
+    return 'Das gibt $storage auf diesem Gerät frei, weil die heruntergeladenen Fotos und Videos des Monats und sein erstelltes Video gelöscht werden. Danach lässt sich der Monat nicht mehr bearbeiten.';
   }
 
   @override
   String get monthVideoNotExported =>
-      'Sein Video wurde noch nicht exportiert: Nutze zuerst „Auf dem Handy speichern“, um es zu behalten.';
+      'Sein Video wurde noch nicht exportiert: Nutze zuerst „Auf dem Gerät speichern“, um es zu behalten.';
 
   @override
   String get monthVideoNotRendered => 'Sein Video wurde noch nicht erstellt.';
@@ -521,7 +521,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get renderShare => 'Teilen…';
 
   @override
-  String get renderSaveToPhone => 'Auf dem Handy speichern';
+  String get renderSaveToPhone => 'Auf dem Gerät speichern';
 
   @override
   String get renderPreviewFailed =>
@@ -599,7 +599,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String renderSaved(String album) {
-    return 'Auf dem Handy gespeichert (Album „$album“)';
+    return 'Auf dem Gerät gespeichert (Album „$album“)';
   }
 
   @override
@@ -708,7 +708,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get lowStorageMessage =>
-      'Auf dem Handy ist vielleicht nicht genug Platz für diese Dateien.';
+      'Auf dem Gerät ist vielleicht nicht genug Platz für diese Dateien.';
 
   @override
   String get lowStorageContinue => 'Trotzdem fortfahren';
@@ -720,7 +720,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get failureUnanalyzable => 'Konnte nicht analysiert werden';
 
   @override
-  String get failureUnsavable => 'Konnte nicht auf dem Handy gespeichert werden';
+  String get failureUnsavable => 'Konnte nicht auf dem Gerät gespeichert werden';
 
   @override
   String get failureUnsupported => 'Dateityp wird nicht unterstützt';
@@ -738,7 +738,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get settingsLanguage => 'Sprache';
 
   @override
-  String get languageSystem => 'Wie das Handy';
+  String get languageSystem => 'Systemsprache';
 
   @override
   String get languageGerman => 'Deutsch';
@@ -757,7 +757,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String storageTotal(String size) {
-    return '$size auf diesem Handy belegt';
+    return '$size auf diesem Gerät belegt';
   }
 
   @override
@@ -784,7 +784,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get privacyTitle => 'Datenschutzerklärung';
 
   @override
-  String get privacyStaysOnPhone => 'Deine Fotos und Videos bleiben auf diesem Handy.';
+  String get privacyStaysOnPhone => 'Deine Fotos und Videos bleiben auf diesem Gerät.';
 
   @override
   String get privacyNothingCollected =>

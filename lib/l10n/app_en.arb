@@ -176,7 +176,7 @@
       }
     }
   },
-  "monthMarkDoneMessage": "This frees {storage} on this phone by deleting the month's downloaded photos and videos. The month can't be edited afterwards.",
+  "monthMarkDoneMessage": "This frees {storage} on this device by deleting the month's downloaded photos and videos. The month can't be edited afterwards.",
   "@monthMarkDoneMessage": {
     "placeholders": {
       "storage": {
@@ -184,7 +184,7 @@
       }
     }
   },
-  "monthMarkDoneWithVideoMessage": "This frees {storage} on this phone by deleting the month's downloaded photos and videos and its rendered video. The month can't be edited afterwards.",
+  "monthMarkDoneWithVideoMessage": "This frees {storage} on this device by deleting the month's downloaded photos and videos and its rendered video. The month can't be edited afterwards.",
   "@monthMarkDoneWithVideoMessage": {
     "placeholders": {
       "storage": {
@@ -192,7 +192,7 @@
       }
     }
   },
-  "monthVideoNotExported": "Its video has not been exported yet: use \"Save to phone\" first to keep it.",
+  "monthVideoNotExported": "Its video has not been exported yet: use \"Save to device\" first to keep it.",
   "monthVideoNotRendered": "Its video has not been rendered yet.",
   "monthDiscarded": "{month} discarded",
   "@monthDiscarded": {
@@ -342,7 +342,7 @@
   "renderKeepOpen": "Keep the app open until the video is ready.",
   "renderBackToEdit": "Back to edit",
   "renderShare": "Share…",
-  "renderSaveToPhone": "Save to phone",
+  "renderSaveToPhone": "Save to device",
   "renderPreviewFailed": "The preview cannot be played, but the video can still be shared.",
   "renderMonthGone": "This month no longer exists.",
   "renderNothing": "Nothing to render yet: no day of this month has a clip or photo.",
@@ -397,7 +397,7 @@
   "renderUnmute": "Unmute",
   "renderScrub": "Position in the video",
   "renderShared": "Shared",
-  "renderSaved": "Saved to your phone (album '{album}')",
+  "renderSaved": "Saved to your device (album '{album}')",
   "@renderSaved": {
     "placeholders": {
       "album": {
@@ -489,17 +489,17 @@
   "receiveShareFailed": "Couldn't add the items. Please try again.",
   "receiveLoadChildrenFailed": "Couldn't load the children. Please try again.",
   "lowStorageTitle": "Low storage",
-  "lowStorageMessage": "There may not be enough space on the phone for these items.",
+  "lowStorageMessage": "There may not be enough space on the device for these items.",
   "lowStorageContinue": "Continue anyway",
   "failureUnreadable": "Couldn't be read from the app it was shared from",
   "failureUnanalyzable": "Couldn't be analyzed",
-  "failureUnsavable": "Couldn't be saved on the phone",
+  "failureUnsavable": "Couldn't be saved on the device",
   "failureUnsupported": "Unsupported file type",
   "failureNoCaptureDate": "No capture date",
   "settingsTitle": "Settings",
   "settingsChildren": "Children",
   "settingsLanguage": "Language",
-  "languageSystem": "Like the phone",
+  "languageSystem": "System language",
   "languageGerman": "Deutsch",
   "@languageGerman": {
     "description": "Always in German, whatever the app's language."
@@ -511,7 +511,7 @@
   "settingsShowHintsAgain": "Show hints again",
   "settingsShowHintsAgainSubtitle": "The tour and tips show once more",
   "settingsStorage": "Storage",
-  "storageTotal": "{size} used on this phone",
+  "storageTotal": "{size} used on this device",
   "@storageTotal": {
     "placeholders": {
       "size": {
@@ -533,7 +533,7 @@
   "aboutPrivacyPolicy": "Privacy policy",
   "aboutLicenses": "Open-source licenses",
   "privacyTitle": "Privacy policy",
-  "privacyStaysOnPhone": "Your photos and videos stay on this phone.",
+  "privacyStaysOnPhone": "Your photos and videos stay on this device.",
   "privacyNothingCollected": "Nothing is collected, sent or shared, except what you share yourself.",
   "privacyNoInternet": "1s Diary has no internet access.",
   "privacyUninstall": "Uninstalling the app deletes everything it stored. Videos you saved to your gallery or shared stay where you put them.",

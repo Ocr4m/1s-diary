@@ -276,17 +276,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String monthMarkDoneMessage(String storage) {
-    return 'This frees $storage on this phone by deleting the month\'s downloaded photos and videos. The month can\'t be edited afterwards.';
+    return 'This frees $storage on this device by deleting the month\'s downloaded photos and videos. The month can\'t be edited afterwards.';
   }
 
   @override
   String monthMarkDoneWithVideoMessage(String storage) {
-    return 'This frees $storage on this phone by deleting the month\'s downloaded photos and videos and its rendered video. The month can\'t be edited afterwards.';
+    return 'This frees $storage on this device by deleting the month\'s downloaded photos and videos and its rendered video. The month can\'t be edited afterwards.';
   }
 
   @override
   String get monthVideoNotExported =>
-      'Its video has not been exported yet: use \"Save to phone\" first to keep it.';
+      'Its video has not been exported yet: use \"Save to device\" first to keep it.';
 
   @override
   String get monthVideoNotRendered => 'Its video has not been rendered yet.';
@@ -517,7 +517,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get renderShare => 'Share…';
 
   @override
-  String get renderSaveToPhone => 'Save to phone';
+  String get renderSaveToPhone => 'Save to device';
 
   @override
   String get renderPreviewFailed =>
@@ -592,7 +592,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String renderSaved(String album) {
-    return 'Saved to your phone (album \'$album\')';
+    return 'Saved to your device (album \'$album\')';
   }
 
   @override
@@ -696,7 +696,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get lowStorageTitle => 'Low storage';
 
   @override
-  String get lowStorageMessage => 'There may not be enough space on the phone for these items.';
+  String get lowStorageMessage => 'There may not be enough space on the device for these items.';
 
   @override
   String get lowStorageContinue => 'Continue anyway';
@@ -708,7 +708,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get failureUnanalyzable => 'Couldn\'t be analyzed';
 
   @override
-  String get failureUnsavable => 'Couldn\'t be saved on the phone';
+  String get failureUnsavable => 'Couldn\'t be saved on the device';
 
   @override
   String get failureUnsupported => 'Unsupported file type';
@@ -726,7 +726,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsLanguage => 'Language';
 
   @override
-  String get languageSystem => 'Like the phone';
+  String get languageSystem => 'System language';
 
   @override
   String get languageGerman => 'Deutsch';
@@ -745,7 +745,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String storageTotal(String size) {
-    return '$size used on this phone';
+    return '$size used on this device';
   }
 
   @override
@@ -772,7 +772,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get privacyTitle => 'Privacy policy';
 
   @override
-  String get privacyStaysOnPhone => 'Your photos and videos stay on this phone.';
+  String get privacyStaysOnPhone => 'Your photos and videos stay on this device.';
 
   @override
   String get privacyNothingCollected =>

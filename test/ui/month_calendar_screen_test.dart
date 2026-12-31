@@ -635,7 +635,7 @@ void main() {
 
     expect(text, contains('1.2 GB'));
     expect(text, contains('and its rendered video'));
-    expect(text, contains('Save to phone'));
+    expect(text, contains('Save to device'));
   });
 
   testWidgets('doneDialogForAnExportedMonthDoesNotNagAboutSaving', (tester) async {
@@ -645,7 +645,7 @@ void main() {
     );
 
     expect(text, contains('and its rendered video'));
-    expect(text, isNot(contains('Save to phone')));
+    expect(text, isNot(contains('Save to device')));
   });
 
   testWidgets('doneDialogForADraftSaysThereIsNoVideoYet', (tester) async {

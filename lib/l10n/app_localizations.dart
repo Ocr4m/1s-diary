@@ -522,19 +522,19 @@ abstract class AppLocalizations {
   /// No description provided for @monthMarkDoneMessage.
   ///
   /// In en, this message translates to:
-  /// **'This frees {storage} on this phone by deleting the month\'s downloaded photos and videos. The month can\'t be edited afterwards.'**
+  /// **'This frees {storage} on this device by deleting the month\'s downloaded photos and videos. The month can\'t be edited afterwards.'**
   String monthMarkDoneMessage(String storage);
 
   /// No description provided for @monthMarkDoneWithVideoMessage.
   ///
   /// In en, this message translates to:
-  /// **'This frees {storage} on this phone by deleting the month\'s downloaded photos and videos and its rendered video. The month can\'t be edited afterwards.'**
+  /// **'This frees {storage} on this device by deleting the month\'s downloaded photos and videos and its rendered video. The month can\'t be edited afterwards.'**
   String monthMarkDoneWithVideoMessage(String storage);
 
   /// No description provided for @monthVideoNotExported.
   ///
   /// In en, this message translates to:
-  /// **'Its video has not been exported yet: use \"Save to phone\" first to keep it.'**
+  /// **'Its video has not been exported yet: use \"Save to device\" first to keep it.'**
   String get monthVideoNotExported;
 
   /// No description provided for @monthVideoNotRendered.
@@ -930,7 +930,7 @@ abstract class AppLocalizations {
   /// No description provided for @renderSaveToPhone.
   ///
   /// In en, this message translates to:
-  /// **'Save to phone'**
+  /// **'Save to device'**
   String get renderSaveToPhone;
 
   /// No description provided for @renderPreviewFailed.
@@ -1056,7 +1056,7 @@ abstract class AppLocalizations {
   /// No description provided for @renderSaved.
   ///
   /// In en, this message translates to:
-  /// **'Saved to your phone (album \'{album}\')'**
+  /// **'Saved to your device (album \'{album}\')'**
   String renderSaved(String album);
 
   /// No description provided for @busyTitle.
@@ -1176,7 +1176,7 @@ abstract class AppLocalizations {
   /// No description provided for @lowStorageMessage.
   ///
   /// In en, this message translates to:
-  /// **'There may not be enough space on the phone for these items.'**
+  /// **'There may not be enough space on the device for these items.'**
   String get lowStorageMessage;
 
   /// No description provided for @lowStorageContinue.
@@ -1200,7 +1200,7 @@ abstract class AppLocalizations {
   /// No description provided for @failureUnsavable.
   ///
   /// In en, this message translates to:
-  /// **'Couldn\'t be saved on the phone'**
+  /// **'Couldn\'t be saved on the device'**
   String get failureUnsavable;
 
   /// No description provided for @failureUnsupported.
@@ -1236,7 +1236,7 @@ abstract class AppLocalizations {
   /// No description provided for @languageSystem.
   ///
   /// In en, this message translates to:
-  /// **'Like the phone'**
+  /// **'System language'**
   String get languageSystem;
 
   /// Always in German, whatever the app's language.
@@ -1272,7 +1272,7 @@ abstract class AppLocalizations {
   /// No description provided for @storageTotal.
   ///
   /// In en, this message translates to:
-  /// **'{size} used on this phone'**
+  /// **'{size} used on this device'**
   String storageTotal(String size);
 
   /// No description provided for @storageFinish.
@@ -1320,7 +1320,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacyStaysOnPhone.
   ///
   /// In en, this message translates to:
-  /// **'Your photos and videos stay on this phone.'**
+  /// **'Your photos and videos stay on this device.'**
   String get privacyStaysOnPhone;
 
   /// No description provided for @privacyNothingCollected.

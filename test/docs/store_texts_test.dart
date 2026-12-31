@@ -54,8 +54,8 @@ void main() {
     expect(html, contains('id="en"'));
     expect(html, contains('id="de"'));
     expect(html, contains('Datenschutzerklärung'));
-    expect(html, contains('Your photos and videos stay on this phone.'));
-    expect(html, contains('Deine Fotos und Videos bleiben auf diesem Handy.'));
+    expect(html, contains('Your photos and videos stay on this device.'));
+    expect(html, contains('Deine Fotos und Videos bleiben auf diesem Gerät.'));
     expect(html, contains('mailto:1sdiary.app@gmail.com'));
     expect(html, isNot(contains('CONTACT_EMAIL')));
     expect(html, contains('2026-11-06'));
