@@ -16,6 +16,12 @@
   <img src="https://img.shields.io/badge/internet%20permission-none-success" alt="No internet permission">
 </p>
 
+<p align="center">
+  <img src="docs/readme/demo.gif" alt="1s Diary demo: the home screen with two months, a month's calendar, picking the second of a clip in the day editor, and rendering and playing the month's video" width="300">
+  <br>
+  <sub>Demo clips from <a href="https://mixkit.co/">Mixkit</a> (Mixkit Free License).</sub>
+</p>
+
 ---
 
 1s Diary is an Android app that turns the small moments of your children's lives into one short
