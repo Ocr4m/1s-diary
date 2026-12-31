@@ -8,7 +8,7 @@ import 'package:app/domain/month_builder.dart';
 import 'package:app/domain/month_plan.dart';
 import 'package:app/import/media_store.dart';
 import 'package:app/ui/share_flow.dart';
-import 'package:drift/drift.dart' show OrderingTerm;
+import 'package:drift/drift.dart' show OrderingTerm, Value;
 import 'package:drift/native.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -358,6 +358,23 @@ void main() {
     expect(summary.lastExportAt!.isUtc, isTrue);
     expect(summary.lastExportKind, ExportKind.save);
     expect(summary.exportCount, 2);
+  });
+
+  test('unreadableExportFieldsLeaveTheMonthListWorking', () async {
+    final monthId = await newMonth('Mia');
+    final childId = (await repository.children()).single.id;
+    await repository.markRendered(monthId, '/out.mp4');
+    await repository.markExported(monthId, kind: ExportKind.share, at: exportedAt);
+    // A value this version doesn't know, as a newer version or a damaged row could leave.
+    await (db.update(db.months)..where((t) => t.id.equals(monthId))).write(
+      const MonthsCompanion(lastExportKind: Value('mail'), lastExportAt: Value('yesterday')),
+    );
+
+    final summary = (await repository.months(childId)).single;
+
+    expect(summary.lastExportKind, isNull);
+    expect(summary.lastExportAt, isNull);
+    expect(summary.exportCount, 1);
   });
 
   test('summaryListsFilledAndLeftEmptyDays', () async {

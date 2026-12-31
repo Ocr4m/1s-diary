@@ -46,9 +46,9 @@ yours.
   title 30, short 80, full 4000 characters.
 - [ ] App icon: `docs/store/icon-512.png` (512 x 512, 32-bit PNG).
 - [ ] Feature graphic (1024 x 500): make it from the brief in `docs/store/en.md`.
-- [ ] Phone screenshots: take them from the list in `docs/store/en.md` (once with the phone in
-  English, once in German). Use sample content, not your children, unless you are happy to show
-  them publicly.
+- [x] Phone screenshots: `docs/store/screenshots/en/` and `docs/store/screenshots/de/`, five each
+  in the order of the list in `docs/store/en.md`, 1080 x 2160 (Play allows at most 2:1). Made on
+  an emulator with free-licence Mixkit clips, no status or navigation bar.
 - [ ] Privacy policy URL: the one from step 2.
 
 ## 5. App content (Play Console, Policy)

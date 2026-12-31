@@ -779,8 +779,10 @@ class MonthRepository {
       storageBytes: bytes,
       exportCount: row.exportCount,
       outputPath: row.outputPath,
-      lastExportAt: lastExportAt == null ? null : DateTime.parse(lastExportAt),
-      lastExportKind: lastExportKind == null ? null : ExportKind.values.byName(lastExportKind),
+      // Unreadable values (a newer version's kind, a damaged row) read as "never exported"
+      // rather than making the whole month list fail to load.
+      lastExportAt: lastExportAt == null ? null : DateTime.tryParse(lastExportAt),
+      lastExportKind: lastExportKind == null ? null : ExportKind.values.asNameMap()[lastExportKind],
       filledDays: <int>{for (final slot in filled) slot.day},
       leftEmptyDays: <int>{for (final day in dismissed) day.day},
     );
