@@ -216,17 +216,28 @@ void main() {
     expect(find.text('Back to edit'), findsOneWidget);
   });
 
-  testWidgets('theRenderNotificationSaysWhatIsBeingMadeInTheAppsLanguage', (tester) async {
+  testWidgets('theRenderRunsAsBackgroundWorkThatSaysWhatIsBeingMade', (tester) async {
     await pumpRender(tester);
 
-    final notice = renderService.notices.single!;
+    expect(appChannel.backgroundWork, <String>['start:render', 'finish:true']);
+    expect(appChannel.backgroundProgress, <double>[0.5, 1]);
+    final notice = appChannel.workNotices.single;
     expect(notice.title, 'Mia · October 2026');
     expect(notice.progressText, en.renderRendering);
     expect(notice.doneTitle, en.renderReady('October 2026'));
     expect(notice.doneText, en.renderNotificationDone);
     expect(notice.failedText, en.renderNotificationFailed);
-    expect(notice.progressChannelName, en.renderNotificationChannel);
-    expect(notice.resultChannelName, en.renderResultChannel);
+    expect(notice.progressChannelName, en.workProgressChannel);
+    expect(notice.resultChannelName, en.workResultChannel);
+  });
+
+  testWidgets('aFailedRenderEndsItsBackgroundWorkAsFailed', (tester) async {
+    renderService = FakeRenderService(
+      failures: const <RenderFailedException>[RenderFailedException('boom')],
+    );
+    await pumpRender(tester);
+
+    expect(appChannel.backgroundWork, <String>['start:render', 'finish:false']);
   });
 
   testWidgets('theFirstRenderAsksOnceToShowNotifications', (tester) async {

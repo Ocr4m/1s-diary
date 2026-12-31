@@ -61,12 +61,14 @@ Releases are built and signed by GitHub Actions; see `docs/releasing.md`.
   children", because the app is a tool for parents. Answer the other declarations (news app,
   government, health and so on) with "No".
 - [ ] **Foreground service declaration** (App content, Foreground service permissions). The app
-  runs a foreground service only while it makes a month video, so the render goes on while the
-  parent uses other apps. Declare the types `mediaProcessing` (Android 15 and later) and
-  `dataSync` (older versions; Play lists it for local file processing). Describe it as: "The
-  user taps Create video; the app joins their own clips into the month's video on the device and
-  shows its progress in a notification. The service stops when the video is ready." Play asks for
-  a short video of this: record the screen while creating a video, leaving the app and watching
+  runs a foreground service only while it makes a month video or imports shared clips, so the job
+  goes on while the parent uses other apps. Declare `mediaProcessing` for the video (Android 15
+  and later) and `dataSync` for imports and for the video on older versions (Play lists it for
+  import and local file processing). Describe it as: "The user taps Create video, or shares
+  photos and videos to the app and picks a child. The app joins the clips into the month's video,
+  or copies and analyses the shared files, on the device and shows the progress in a
+  notification. The service stops when the job is done." Play asks for a short video of this:
+  record the screen while creating a video and while sharing clips, leaving the app and watching
   the notification, upload it unlisted to YouTube and paste the link.
 - [ ] Pick "Free" for the price. A free app can't be changed to paid later.
 

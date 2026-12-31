@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:app/app/app_channel.dart';
+import 'package:app/app/background_work.dart';
 import 'package:app/app/feedback.dart';
 import 'package:app/app/app_settings.dart';
 import 'package:app/app/providers.dart';
@@ -794,22 +795,14 @@ class FakeRenderService implements RenderService {
   final List<double> progress;
   final List<RenderFailedException> _failures;
   final List<RenderRequest> requests = <RenderRequest>[];
-
-  /// The notification texts each render came with, in the same order as [requests].
-  final List<RenderNotice?> notices = <RenderNotice?>[];
   Completer<void>? gate;
 
   /// Shared with other fakes to check the order of calls across them.
   List<String>? callLog;
 
   @override
-  Future<void> render(
-    RenderRequest request, {
-    void Function(double progress)? onProgress,
-    RenderNotice? notice,
-  }) async {
+  Future<void> render(RenderRequest request, {void Function(double progress)? onProgress}) async {
     requests.add(request);
-    notices.add(notice);
     callLog?.add('render');
     for (final value in progress) {
       onProgress?.call(value);
@@ -998,6 +991,27 @@ class FakeAppChannel implements AppChannel {
   Future<bool> requestNotificationPermission() async {
     notificationPermissionRequests++;
     return notificationsAllowed;
+  }
+
+  /// How background work started and ended, as `start:<kind>` and `finish:<succeeded>`.
+  final List<String> backgroundWork = <String>[];
+  final List<WorkNotice> workNotices = <WorkNotice>[];
+  final List<double> backgroundProgress = <double>[];
+
+  @override
+  Future<void> startBackgroundWork(WorkKind kind, WorkNotice notice) async {
+    backgroundWork.add('start:${kind.name}');
+    workNotices.add(notice);
+  }
+
+  @override
+  Future<void> reportBackgroundProgress(double progress) async {
+    backgroundProgress.add(progress);
+  }
+
+  @override
+  Future<void> finishBackgroundWork({required bool succeeded}) async {
+    backgroundWork.add('finish:$succeeded');
   }
 
   @override

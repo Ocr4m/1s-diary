@@ -1,10 +1,12 @@
-package dev.kidsdiary.app.render
+package dev.kidsdiary.app.work
+
+import dev.kidsdiary.app.render.ChannelArgs
 
 /**
- * The notification texts for one render, sent by Dart in the app's language. Validated from the
- * Dart `RenderNotice.toMap()` shape.
+ * The notification texts for one job, sent by Dart in the app's language. Validated from the
+ * Dart `WorkNotice.toMap()` shape.
  */
-data class RenderNotice(
+data class WorkNotice(
   val progressChannelName: String,
   val resultChannelName: String,
   val title: String,
@@ -15,8 +17,8 @@ data class RenderNotice(
 ) {
 
   companion object {
-    fun fromMap(map: Map<*, *>): RenderNotice {
-      return RenderNotice(
+    fun fromMap(map: Map<*, *>): WorkNotice {
+      return WorkNotice(
         progressChannelName = text(map, "progressChannelName"),
         resultChannelName = text(map, "resultChannelName"),
         title = text(map, "title"),

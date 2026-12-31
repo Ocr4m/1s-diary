@@ -909,23 +909,23 @@ abstract class AppLocalizations {
   /// **'Rendering the video…'**
   String get renderRendering;
 
-  /// No description provided for @renderOtherAppsMeanwhile.
+  /// No description provided for @otherAppsMeanwhile.
   ///
   /// In en, this message translates to:
   /// **'You can use other apps meanwhile.'**
-  String get renderOtherAppsMeanwhile;
+  String get otherAppsMeanwhile;
 
-  /// No description provided for @renderNotificationChannel.
+  /// No description provided for @workProgressChannel.
   ///
   /// In en, this message translates to:
-  /// **'Making videos'**
-  String get renderNotificationChannel;
+  /// **'In progress'**
+  String get workProgressChannel;
 
-  /// No description provided for @renderResultChannel.
+  /// No description provided for @workResultChannel.
   ///
   /// In en, this message translates to:
-  /// **'Finished videos'**
-  String get renderResultChannel;
+  /// **'Finished'**
+  String get workResultChannel;
 
   /// No description provided for @renderNotificationDone.
   ///
@@ -1131,11 +1131,29 @@ abstract class AppLocalizations {
   /// **'Adding {done} of {total}…'**
   String receiveAdding(int done, int total);
 
-  /// No description provided for @receiveKeepOpen.
+  /// No description provided for @importNotificationTitle.
   ///
   /// In en, this message translates to:
-  /// **'Keep the app open until this is done.'**
-  String get receiveKeepOpen;
+  /// **'{count, plural, one{{count} item for {name}} other{{count} items for {name}}}'**
+  String importNotificationTitle(int count, String name);
+
+  /// No description provided for @importNotificationProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Adding to the diary…'**
+  String get importNotificationProgress;
+
+  /// No description provided for @importNotificationDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to the diary'**
+  String get importNotificationDone;
+
+  /// No description provided for @importNotificationDoneText.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to see what was added.'**
+  String get importNotificationDoneText;
 
   /// No description provided for @receiveAddedTo.
   ///

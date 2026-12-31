@@ -18,8 +18,9 @@ The first public release.
   marked as uncertain.
 - A month calendar and a day editor to choose the second of each clip, borrow clips for empty
   days and undo changes.
-- The month video is made on the device, ready to watch, share or save to the gallery. It keeps
-  going while you use other apps, with a notification showing the progress.
+- The month video is made on the device, ready to watch, share or save to the gallery.
+- Making a video and adding shared clips keep going while you use other apps, with a
+  notification showing the progress.
 - Marking a month as done frees the space its downloaded clips use.
 - English and German, a short first-run tour and tips.
 - "Send feedback" in Settings opens the email app with the app version and device filled in.

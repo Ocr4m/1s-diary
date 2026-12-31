@@ -27,12 +27,12 @@ void main() {
     expect(manifest, contains('android:launchMode="singleTask"'));
   });
 
-  test('onlyTheRenderRunsAsAForegroundServiceThatPlayCanReview', () {
+  test('onlyRendersAndImportsRunAsAForegroundServiceThatPlayCanReview', () {
     final manifest = File(MANIFEST).readAsStringSync();
 
     // Each type needs its permission, and Play asks to justify both in the Console.
     expect(RegExp('<service').allMatches(manifest), hasLength(1));
-    expect(manifest, contains('android:name=".render.RenderForegroundService"'));
+    expect(manifest, contains('android:name=".work.WorkForegroundService"'));
     expect(manifest, contains('android:foregroundServiceType="dataSync|mediaProcessing"'));
     expect(manifest, contains('android.permission.FOREGROUND_SERVICE_DATA_SYNC'));
     expect(manifest, contains('android.permission.FOREGROUND_SERVICE_MEDIA_PROCESSING'));

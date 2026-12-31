@@ -11,13 +11,15 @@ import android.view.WindowManager
 import dev.kidsdiary.app.analysis.AnalysisChannel
 import dev.kidsdiary.app.analysis.MediaAnalyzer
 import dev.kidsdiary.app.export.VideoShareOut
-import dev.kidsdiary.app.render.BackgroundRender
 import dev.kidsdiary.app.render.MonthRenderer
 import dev.kidsdiary.app.render.RenderChannel
 import dev.kidsdiary.app.share.ContentResolverShareSource
 import dev.kidsdiary.app.share.ShareChannel
 import dev.kidsdiary.app.share.sharedUris
 import dev.kidsdiary.app.share.shouldTakeShare
+import dev.kidsdiary.app.work.BackgroundWork
+import dev.kidsdiary.app.work.WorkKind
+import dev.kidsdiary.app.work.WorkNotice
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
@@ -32,7 +34,7 @@ class MainActivity : FlutterActivity() {
   private var appChannel: MethodChannel? = null
   private val screenOnHolds = ScreenOnHolds(::keepScreenOn)
   private val videoShareOut = VideoShareOut(this)
-  private val backgroundRender by lazy { BackgroundRender(applicationContext) }
+  private val backgroundWork by lazy { BackgroundWork(applicationContext) }
 
   // Answers Dart's request to show notifications once Android's permission dialog closes.
   private var notificationPermissionResult: MethodChannel.Result? = null
@@ -46,12 +48,9 @@ class MainActivity : FlutterActivity() {
   override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
     super.configureFlutterEngine(flutterEngine)
     val messenger = flutterEngine.dartExecutor.binaryMessenger
-    renderChannel = RenderChannel(
-      messenger,
-      MonthRenderer(applicationContext),
-      onRenderingChanged = { rendering -> screenOnHolds.set(ScreenOnHolds.RENDER, rendering) },
-      watcher = backgroundRender,
-    ).also { it.register() }
+    renderChannel = RenderChannel(messenger, MonthRenderer(applicationContext)) { rendering ->
+      screenOnHolds.set(ScreenOnHolds.RENDER, rendering)
+    }.also { it.register() }
     val worker = Executors.newSingleThreadExecutor()
     analysisWorker = worker
     analysisChannel = AnalysisChannel(
@@ -124,6 +123,36 @@ class MainActivity : FlutterActivity() {
             }
           }
           "requestNotificationPermission" -> requestNotificationPermission(result)
+          "startBackgroundWork" -> {
+            val arguments = call.arguments as? Map<*, *>
+            try {
+              val kind = WorkKind.fromName(arguments?.get("kind") as? String ?: "")
+              val notice = arguments?.get("notice") as? Map<*, *>
+                ?: throw IllegalArgumentException("notice is missing")
+              backgroundWork.started(kind, WorkNotice.fromMap(notice))
+              result.success(null)
+            } catch (e: IllegalArgumentException) {
+              result.error("BAD_ARGUMENT", "startBackgroundWork: ${e.message}", null)
+            }
+          }
+          "reportBackgroundProgress" -> {
+            val progress = call.argument<Double>("progress")
+            if (progress == null) {
+              result.error("BAD_ARGUMENT", "reportBackgroundProgress needs progress", null)
+            } else {
+              backgroundWork.progressed(progress)
+              result.success(null)
+            }
+          }
+          "finishBackgroundWork" -> {
+            val succeeded = call.argument<Boolean>("succeeded")
+            if (succeeded == null) {
+              result.error("BAD_ARGUMENT", "finishBackgroundWork needs succeeded", null)
+            } else {
+              backgroundWork.finished(succeeded)
+              result.success(null)
+            }
+          }
           else -> result.notImplemented()
         }
       }
@@ -132,11 +161,11 @@ class MainActivity : FlutterActivity() {
 
   override fun onStart() {
     super.onStart()
-    backgroundRender.setAppVisible(true)
+    backgroundWork.setAppVisible(true)
   }
 
   override fun onStop() {
-    backgroundRender.setAppVisible(false)
+    backgroundWork.setAppVisible(false)
     super.onStop()
   }
 
@@ -264,6 +293,8 @@ class MainActivity : FlutterActivity() {
     appChannel = null
     renderChannel?.unregister()
     renderChannel = null
+    // Dart can no longer finish its job; the engine took it along.
+    backgroundWork.abandon()
     analysisChannel?.unregister()
     analysisChannel = null
     analysisWorker?.shutdownNow()

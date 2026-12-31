@@ -512,13 +512,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get renderRendering => 'Das Video wird erstellt…';
 
   @override
-  String get renderOtherAppsMeanwhile => 'Du kannst inzwischen andere Apps nutzen.';
+  String get otherAppsMeanwhile => 'Du kannst inzwischen andere Apps nutzen.';
 
   @override
-  String get renderNotificationChannel => 'Videos erstellen';
+  String get workProgressChannel => 'Läuft gerade';
 
   @override
-  String get renderResultChannel => 'Fertige Videos';
+  String get workResultChannel => 'Fertig';
 
   @override
   String get renderNotificationDone => 'Tippe, um es anzusehen.';
@@ -652,7 +652,24 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get receiveKeepOpen => 'Lass die App offen, bis das fertig ist.';
+  String importNotificationTitle(int count, String name) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Dateien für $name',
+      one: '$count Datei für $name',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get importNotificationProgress => 'Wird zum Tagebuch hinzugefügt…';
+
+  @override
+  String get importNotificationDone => 'Zum Tagebuch hinzugefügt';
+
+  @override
+  String get importNotificationDoneText => 'Tippe, um zu sehen, was dazugekommen ist.';
 
   @override
   String receiveAddedTo(int count, String month) {

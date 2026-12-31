@@ -40,11 +40,12 @@
                 <data android:mimeType="video/*"/>
             </intent-filter>
         </activity>
-        <!-- Runs only while a month renders, so the render goes on while the parent uses other
-             apps. Android 15 and later run it as media processing, older versions as data sync,
-             whose uses include local file processing. -->
+        <!-- Runs only while a month renders or a share is imported, so the job goes on while
+             the parent uses other apps. A render runs as media processing on Android 15 and
+             later; imports, and renders before 15, run as data sync, whose uses include import
+             and local file processing. -->
         <service
-            android:name=".render.RenderForegroundService"
+            android:name=".work.WorkForegroundService"
             android:exported="false"
             android:foregroundServiceType="dataSync|mediaProcessing" />
         <!-- Serves the monthly video being shared out, and nothing else (res/xml). -->
@@ -67,7 +68,7 @@
             android:name="flutterEmbedding"
             android:value="2" />
     </application>
-    <!-- The render's progress and result notifications; Android 13 and later ask first. -->
+    <!-- Progress and result notifications of renders and imports; Android 13+ asks first. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC"/>

@@ -1,17 +1,17 @@
-package dev.kidsdiary.app.render
+package dev.kidsdiary.app.work
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertThrows
 import org.junit.Test
 
-class RenderNoticeTest {
+class WorkNoticeTest {
 
   @Test
   fun fromMapReadsEveryText() {
-    val notice = RenderNotice.fromMap(NOTICE_MAP)
+    val notice = WorkNotice.fromMap(NOTICE_MAP)
 
     assertEquals(
-      RenderNotice(
+      WorkNotice(
         progressChannelName = "Making videos",
         resultChannelName = "Finished videos",
         title = "Mia · October 2026",
@@ -27,14 +27,14 @@ class RenderNoticeTest {
   @Test
   fun aMissingTextIsRejected() {
     assertThrows(IllegalArgumentException::class.java) {
-      RenderNotice.fromMap(NOTICE_MAP - "doneTitle")
+      WorkNotice.fromMap(NOTICE_MAP - "doneTitle")
     }
   }
 
   @Test
   fun aBlankTitleIsRejected() {
     assertThrows(IllegalArgumentException::class.java) {
-      RenderNotice.fromMap(NOTICE_MAP + ("title" to " "))
+      WorkNotice.fromMap(NOTICE_MAP + ("title" to " "))
     }
   }
 

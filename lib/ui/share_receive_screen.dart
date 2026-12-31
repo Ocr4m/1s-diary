@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:app/app/app_channel.dart';
+import 'package:app/app/background_work.dart';
 import 'package:app/app/providers.dart';
 import 'package:app/app/routes.dart';
 import 'package:app/app/theme.dart';
@@ -184,7 +185,7 @@ class _ShareReceiveScreenState extends ConsumerState<ShareReceiveScreen> {
           ),
         ),
         const SizedBox(height: _GAP),
-        Text(l10n.receiveKeepOpen, textAlign: TextAlign.center),
+        Text(l10n.otherAppsMeanwhile, textAlign: TextAlign.center),
       ],
     );
   }
@@ -400,8 +401,17 @@ class _ShareReceiveScreenState extends ConsumerState<ShareReceiveScreen> {
       _child = child;
       _phase = _Phase.importing;
     });
+    var succeeded = false;
     try {
       busy.start(IMPORTING_WORK);
+      await askForNotificationsOnce(ref.read(appSettingsProvider), appChannel);
+      if (!mounted) {
+        return;
+      }
+      await appChannel.startBackgroundWork(
+        WorkKind.import,
+        _noticeFor(AppLocalizations.of(context), child),
+      );
       // Before the copy: a release afterwards could delete a file the share brings back, and an
       // undo afterwards would put back the months without the shared items.
       await ref.read(undoWindowProvider.notifier).settle();
@@ -410,6 +420,9 @@ class _ShareReceiveScreenState extends ConsumerState<ShareReceiveScreen> {
       ImportProgress? last;
       await for (final progress in importer.import(widget.uris)) {
         last = progress;
+        if (progress.total > 0) {
+          unawaited(appChannel.reportBackgroundProgress(progress.done / progress.total));
+        }
         if (mounted) {
           setState(() => _progress = progress);
         }
@@ -424,6 +437,7 @@ class _ShareReceiveScreenState extends ConsumerState<ShareReceiveScreen> {
             )
           : await saveShare(repository, child.id, imported, deviceOffsetAt);
       _refreshMonthLists(child);
+      succeeded = true;
       if (mounted) {
         setState(() {
           _result = result;
@@ -446,7 +460,21 @@ class _ShareReceiveScreenState extends ConsumerState<ShareReceiveScreen> {
       // First, so a failing window call can't keep the app busy.
       busy.finish();
       await appChannel.setKeepScreenOn(false, owner: SCREEN_OWNER_SHARE_RECEIVE);
+      await appChannel.finishBackgroundWork(succeeded: succeeded);
     }
+  }
+
+  /// What the notification says about this import, in the app's language.
+  WorkNotice _noticeFor(AppLocalizations l10n, Child child) {
+    return WorkNotice(
+      progressChannelName: l10n.workProgressChannel,
+      resultChannelName: l10n.workResultChannel,
+      title: l10n.importNotificationTitle(widget.uris.length, child.name),
+      progressText: l10n.importNotificationProgress,
+      doneTitle: l10n.importNotificationDone,
+      doneText: l10n.importNotificationDoneText,
+      failedText: l10n.receiveShareFailed,
+    );
   }
 
   /// Home and the calendar show the new items and statuses.
