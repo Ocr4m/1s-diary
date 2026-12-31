@@ -45,7 +45,8 @@ yours.
 - [ ] Title, short and full description from `docs/store/en.md` and `docs/store/de.md`. Limits:
   title 30, short 80, full 4000 characters.
 - [ ] App icon: `docs/store/icon-512.png` (512 x 512, 32-bit PNG).
-- [ ] Feature graphic (1024 x 500): make it from the brief in `docs/store/en.md`.
+- [x] Feature graphic (1024 x 500): `docs/store/feature-graphic-en.png` and `-de.png`, made from
+  the brief in `docs/store/en.md` (German line: "Eine Sekunde am Tag.").
 - [x] Phone screenshots: `docs/store/screenshots/en/` and `docs/store/screenshots/de/`, five each
   in the order of the list in `docs/store/en.md`, 1080 x 2160 (Play allows at most 2:1). Made on
   an emulator with free-licence Mixkit clips, no status or navigation bar.
@@ -85,3 +86,8 @@ background colour). If the launcher icon changes, edit the SVG and run `tool/mak
 It needs `rsvg-convert` and `python3`, and writes `docs/store/icon-512.png` as a 512 x 512
 32-bit (RGBA) PNG, as Play wants. `rsvg-convert` alone writes RGB for an opaque image, so
 `tool/png_add_alpha.py` adds the alpha channel.
+
+The feature graphics come from `docs/store/feature-graphic-en.svg` and `-de.svg`; after editing
+one, run `tool/make_feature_graphic.sh`. It renders the text in Roboto Medium from Flutter's
+bundled fonts, so it needs `flutter` on the PATH and `rsvg-convert`. The text positions in the
+SVGs were measured for these exact lines, so re-centre them if the wording changes.
