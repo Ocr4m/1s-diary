@@ -127,7 +127,7 @@ class MainActivity : FlutterActivity() {
     }
   }
 
-  @Suppress("DEPRECATION") // The typed getParcelableExtra overloads need API 33; minSdk is 29.
+  @Suppress("DEPRECATION") // The typed getParcelableExtra overloads need API 33; minSdk is 30.
   private fun sharedUrisOf(intent: Intent?): List<String> {
     intent ?: return emptyList()
     val single = intent.getParcelableExtra<Uri>(Intent.EXTRA_STREAM)

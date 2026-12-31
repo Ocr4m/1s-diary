@@ -14,8 +14,14 @@ void main() {
     }
     expect(gradle, contains('create("release")'));
     expect(gradle, contains('signingConfigs.getByName("debug")'));
-    expect(gradle, contains('minSdk = 29'));
+    expect(gradle, contains('minSdk = 30'));
     expect(File('android/key.properties.example').existsSync(), isTrue);
+  });
+
+  test('androidElevenNeedsNoStoragePermissionToSaveVideos', () {
+    final manifest = File('android/app/src/main/AndroidManifest.xml').readAsStringSync();
+
+    expect(manifest, isNot(contains('WRITE_EXTERNAL_STORAGE')));
   });
 
   test('keyFilesAreGitIgnored', () {

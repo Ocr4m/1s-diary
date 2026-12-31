@@ -1,0 +1,24 @@
+# Changelog
+
+All notable changes to 1s Diary. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
+[Semantic Versioning](https://semver.org/). The release workflow publishes the section of the
+tagged version as the GitHub release notes; the short Play Store notes are in
+`docs/store/whatsnew/`.
+
+## [1.0.0] - Unreleased
+
+The first public release.
+
+### Added
+
+- A diary for each child: one second a day, joined into one video every month.
+- Bring in photos and videos from any app with Share (gallery, Google Photos, WhatsApp, ...).
+- Capture dates are read automatically; guessed dates, for example from WhatsApp file names, are
+  marked as uncertain.
+- A month calendar and a day editor to choose the second of each clip, borrow clips for empty
+  days and undo changes.
+- The month video is made on the device, ready to watch, share or save to the gallery.
+- Marking a month as done frees the space its downloaded clips use.
+- English and German, a short first-run tour and tips.
+- Works fully offline: no account, no internet permission, no ads, no tracking.

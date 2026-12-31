@@ -64,8 +64,9 @@ The Play Store needs a build signed with an upload key. The key stays outside th
    the NDK is installed; what is missing is the Android SDK Command-line Tools (Android Studio,
    SDK Manager, SDK Tools) and accepted licenses (`flutter doctor --android-licenses`). Install
    both for a clean exit and a bundle that includes native debug symbols.
-5. Raise `version:` in `pubspec.yaml` (`x.y.z+code`) for every upload. Play rejects a version code
-   it has already seen.
+5. Raise `version:` in `pubspec.yaml` (`x.y.z+code`, code = x * 10000 + y * 100 + z) for every
+   upload. Play rejects a version code it has already seen. Store releases are built by the
+   release workflow, not locally; see `docs/releasing.md`. A local bundle is only for checking.
 
 ### Why the personal phone stays on debug-signed builds
 
@@ -101,4 +102,7 @@ native debug symbols / Dart symbols in Play Console, and R8's `mapping.txt` from
 Checked on 2026-11-06 against developer.android.com/google/play/requirements/target-sdk: from
 31 August 2026, new apps and updates must target API 36 or higher (extension possible to
 1 November 2026). Flutter 3.47.9 sets `flutter.targetSdkVersion` to 36, so the app meets it.
-Re-check when upgrading Flutter or when Google announces the next level. `minSdk` stays 29.
+Re-check when upgrading Flutter or when Google announces the next level.
+
+`minSdk` is 30 (Android 11), chosen on 2026-12-31: about 88% of active devices in Google's
+October 2026 figures, and Android 10 needed an extra storage permission to save videos.

@@ -28,16 +28,16 @@ yours.
 
 ## 3. Release build
 
-- [ ] Create the upload key and `android/key.properties` as described in `docs/setup.md`
+Releases are built and signed by GitHub Actions; see `docs/releasing.md`.
+
+- [x] Create the upload key and `android/key.properties` as described in `docs/setup.md`
   ("Release signing"), and back up the keystore and passwords.
-- [ ] Install the Android SDK Command-line Tools (Android Studio, SDK Manager, SDK Tools) and accept
-  the licenses with `flutter doctor --android-licenses`; see `docs/setup.md`. Without them the build
-  writes the `.aab` but exits 1 with "failed to strip debug symbols", and the bundle lacks native
-  debug symbols. That does not block the upload.
-- [ ] Raise `version:` in `pubspec.yaml` for every upload.
-- [ ] Build: `flutter build appbundle --release`. The bundle is
-  `build/app/outputs/bundle/release/app-release.aab`.
-- [ ] Obfuscation mapping: see "Obfuscation" in `docs/setup.md` for what to upload with the bundle.
+- [x] Release workflow, version scheme (`1.0.0+10000`), `CHANGELOG.md` and Play notes in
+  `docs/store/whatsnew/`.
+- [ ] Put the upload key into the GitHub "release" environment (secrets in `docs/releasing.md`)
+  and check it with a dry run.
+- [ ] Tag `v1.0.0` and take the bundle from the run's artifacts for the first, manual upload.
+- [ ] After that, add `PLAY_SERVICE_ACCOUNT_JSON` so later releases upload by themselves.
 
 ## 4. Store listing (Play Console, Grow, Store presence)
 

@@ -32,7 +32,7 @@ void main() {
   });
 
   test('noLeftoverFlutterLauncherBitmaps', () {
-    // minSdk 29 always uses the adaptive icon; the template's bitmaps showed the Flutter logo.
+    // minSdk 30 always uses the adaptive icon; the template's bitmaps showed the Flutter logo.
     for (final density in <String>['mdpi', 'hdpi', 'xhdpi', 'xxhdpi', 'xxxhdpi']) {
       expect(File('$RES/mipmap-$density/ic_launcher.png').existsSync(), isFalse, reason: density);
     }

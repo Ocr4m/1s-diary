@@ -25,9 +25,9 @@ android {
 
     defaultConfig {
         applicationId = "dev.kidsdiary.app"
-        // You can update the following values to match your application needs.
-        // For more information, see: https://flutter.dev/to/review-gradle-config.
-        minSdk = 29
+        // Android 11: about 88% of active devices (Oct 2026). Dropping Android 10 removed its
+        // storage permission for saving to the gallery and its old storage model (docs/setup.md).
+        minSdk = 30
         targetSdk = flutter.targetSdkVersion
         // Uses the version code from pubspec.yaml. When using split APKs, 1000 * ABI_VERSION
         // is added automatically by Flutter. (https://developer.android.com/studio/build/configure-apk-splits#configure-APK-versions)

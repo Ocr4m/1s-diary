@@ -1,8 +1,5 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
-    <!-- gal saves videos into the "1s Diary" album; Android 10 still needs this to do so. -->
-    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"
-        android:maxSdkVersion="29" />
     <!-- No backup: the downloaded media and renders exceed the backup quota, and restoring
          only the database would leave months pointing at files that are not there. -->
     <application
