@@ -4,7 +4,7 @@ import 'package:app/domain/month_plan.dart';
 import 'package:app/main.dart';
 import 'package:app/ui/day_status_colors.dart';
 import 'package:app/ui/home_screen.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 

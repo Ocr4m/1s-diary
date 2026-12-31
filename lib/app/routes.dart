@@ -8,7 +8,7 @@ import 'package:app/ui/settings_screen.dart';
 import 'package:app/ui/start_screen.dart';
 import 'package:app/ui/storage_screen.dart';
 import 'package:app/ui/tour_screen.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Start: cleans up, then replaces itself with the home screen.
 const String START_ROUTE = '/';

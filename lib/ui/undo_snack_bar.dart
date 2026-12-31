@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:app/app/undo_window.dart';
 import 'package:app/l10n/app_localizations.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Shows [message] about the action [UndoWindow] just performed, with an Undo for as long as

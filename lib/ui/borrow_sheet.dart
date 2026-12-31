@@ -7,7 +7,7 @@ import 'package:app/domain/month_plan.dart';
 import 'package:app/l10n/app_localizations.dart';
 import 'package:app/ui/formatting.dart';
 import 'package:app/ui/motion.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 const double THUMBNAIL_SIZE = 56;
 

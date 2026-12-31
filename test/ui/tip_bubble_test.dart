@@ -4,7 +4,7 @@ import 'package:app/domain/media_item.dart';
 import 'package:app/domain/month_plan.dart';
 import 'package:app/ui/day_editor_screen.dart';
 import 'package:app/ui/tip_bubble.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../domain/fixtures.dart';

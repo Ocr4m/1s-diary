@@ -5,7 +5,7 @@ import 'package:app/app/routes.dart';
 import 'package:app/data/month_repository.dart';
 import 'package:app/ui/app_mark.dart';
 import 'package:app/ui/share_flow.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Shown while the app starts: removes unused media, then replaces itself with the first-use

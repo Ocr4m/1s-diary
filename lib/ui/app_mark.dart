@@ -1,5 +1,5 @@
 import 'package:app/app/theme.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The launcher icon's background, `ic_launcher_background` in the Android resources.
 const Color APP_MARK_BACKGROUND = Color(0xFFD96A3F);

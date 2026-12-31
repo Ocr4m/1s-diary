@@ -18,7 +18,7 @@ import 'package:app/ui/month_strip.dart';
 import 'package:app/ui/share_hint_sheet.dart';
 import 'package:app/ui/states.dart';
 import 'package:app/ui/undo_snack_bar.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// How far back "New month" offers months, besides the current one.

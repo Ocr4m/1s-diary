@@ -14,7 +14,7 @@ import 'package:app/share/share_importer.dart' as share;
 import 'package:app/share/share_source.dart';
 import 'package:app/ui/share_flow.dart';
 import 'package:app/ui/share_receive_screen.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 

@@ -1,6 +1,6 @@
 import 'package:app/app/theme.dart';
 import 'package:app/l10n/app_localizations.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 const double _ILLUSTRATION_ICON_SIZE = 48;
 

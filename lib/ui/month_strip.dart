@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:app/app/theme.dart';
 import 'package:app/domain/month_progress.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Stills are decoded this wide: a cell is far smaller, and a month holds up to 31 of them.
 const int STRIP_DECODE_WIDTH = 96;

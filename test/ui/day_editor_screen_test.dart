@@ -18,7 +18,7 @@ import 'package:app/ui/filmstrip_window.dart';
 import 'package:app/ui/share_flow.dart';
 import 'package:app/ui/tip_bubble.dart';
 import 'package:drift/native.dart' show SqliteException;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';

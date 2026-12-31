@@ -1,7 +1,7 @@
 import 'package:app/app/theme.dart';
 import 'package:app/domain/month_progress.dart';
 import 'package:app/l10n/app_localizations.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// One child's month in a word: where it stands, so the card needs no numbers to be read.
 ///

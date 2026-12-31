@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The one colour both themes grow from: a warm apricot that feels homely rather than techy.
 const Color SEED_COLOR = Color(0xFFE8825A);

@@ -72,10 +72,10 @@ flutter {
 }
 
 dependencies {
-    implementation("androidx.media3:media3-transformer:1.11.1")
-    implementation("androidx.media3:media3-effect:1.11.1")
-    implementation("androidx.media3:media3-common:1.11.1")
+    implementation("androidx.media3:media3-transformer:1.11.2")
+    implementation("androidx.media3:media3-effect:1.11.2")
+    implementation("androidx.media3:media3-common:1.11.2")
     // FileProvider for sharing the monthly video; the version the build already resolves.
-    implementation("androidx.core:core:1.16.0")
+    implementation("androidx.core:core:1.18.0")
     testImplementation("junit:junit:4.13.2")
 }

@@ -7,7 +7,7 @@ import 'package:app/domain/month_plan.dart';
 import 'package:app/domain/month_progress.dart';
 import 'package:app/ui/day_status_colors.dart';
 import 'package:app/ui/day_tile.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 const double TILE_SIZE = 56;

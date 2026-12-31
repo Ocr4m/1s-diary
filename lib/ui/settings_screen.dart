@@ -10,7 +10,7 @@ import 'package:app/l10n/app_localizations.dart';
 import 'package:app/ui/app_mark.dart';
 import 'package:app/ui/formatting.dart';
 import 'package:app/ui/storage_screen.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:package_info_plus/package_info_plus.dart';

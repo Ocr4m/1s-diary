@@ -2,7 +2,7 @@ import 'package:app/app/providers.dart';
 import 'package:app/app/theme.dart';
 import 'package:app/l10n/app_localizations.dart';
 import 'package:app/ui/motion.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Shows the hint sheet: items only arrive by sharing from the Gallery, Google Photos or

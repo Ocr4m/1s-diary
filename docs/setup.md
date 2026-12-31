@@ -101,7 +101,7 @@ native debug symbols / Dart symbols in Play Console, and R8's `mapping.txt` from
 
 Checked on 2026-11-06 against developer.android.com/google/play/requirements/target-sdk: from
 31 August 2026, new apps and updates must target API 36 or higher (extension possible to
-1 November 2026). Flutter 3.47.9 sets `flutter.targetSdkVersion` to 36, so the app meets it.
+1 November 2026). Flutter 3.50.4 sets `flutter.targetSdkVersion` to 36, so the app meets it.
 Re-check when upgrading Flutter or when Google announces the next level.
 
 `minSdk` is 30 (Android 11), chosen on 2026-12-31: about 88% of active devices in Google's

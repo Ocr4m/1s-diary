@@ -3,7 +3,7 @@ import 'package:app/app/theme.dart';
 import 'package:app/data/month_repository.dart';
 import 'package:app/l10n/app_localizations.dart';
 import 'package:app/ui/states.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Long enough for any first name, short enough for titles and exported file names.

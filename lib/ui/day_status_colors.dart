@@ -1,6 +1,6 @@
 import 'package:app/domain/month_plan.dart';
 import 'package:app/l10n/app_localizations.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Tile colours per day status. Each pair keeps text readable in its own brightness.
 class DayStatusColors {

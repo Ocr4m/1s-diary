@@ -7,7 +7,7 @@ import 'package:app/domain/month_progress.dart';
 import 'package:app/l10n/app_localizations.dart';
 import 'package:app/ui/clip_preview.dart';
 import 'package:app/ui/day_status_colors.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 const double _TILE_RADIUS = RADIUS_S;
 const double _DASH_LENGTH = 4;

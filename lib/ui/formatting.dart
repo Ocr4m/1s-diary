@@ -2,7 +2,7 @@ import 'package:app/data/month_repository.dart';
 import 'package:app/domain/local_date.dart';
 import 'package:app/domain/media_item.dart';
 import 'package:app/l10n/app_localizations.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 
 const int BYTES_PER_MB = 1024 * 1024;

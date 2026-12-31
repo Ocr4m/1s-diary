@@ -11,7 +11,7 @@
 <p align="center">
   <a href="https://github.com/Ocr4m/1s-diary/actions/workflows/ci.yml"><img src="https://github.com/Ocr4m/1s-diary/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-blue" alt="License: GPL-3.0"></a>
-  <img src="https://img.shields.io/badge/Flutter-3.47-02569B?logo=flutter&logoColor=white" alt="Flutter 3.47">
+  <img src="https://img.shields.io/badge/Flutter-3.50-02569B?logo=flutter&logoColor=white" alt="Flutter 3.50">
   <img src="https://img.shields.io/badge/Android-11%2B-3DDC84?logo=android&logoColor=white" alt="Android 11+">
   <img src="https://img.shields.io/badge/internet%20permission-none-success" alt="No internet permission">
 </p>
@@ -80,7 +80,7 @@ State management uses [Riverpod](https://riverpod.dev/); texts use Flutter's `ge
 
 ## Getting started
 
-Requirements: Flutter 3.47 (stable), the Android SDK, and an Android 11+ device or emulator.
+Requirements: Flutter 3.50 (stable), the Android SDK, and an Android 11+ device or emulator.
 
 ```bash
 git clone https://github.com/Ocr4m/1s-diary.git

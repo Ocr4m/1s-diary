@@ -69,7 +69,7 @@ class PlatformVideoSharer implements VideoSharer {
       await _requireExisting(video);
       // From Android 11 (our minSdk) writing into an album needs no permission, so this passes
       // at once; it stays as a guard in case a device or a gal update decides otherwise.
-      if (!await Gal.hasAccess(toAlbum: true) && !await Gal.requestAccess(toAlbum: true)) {
+      if (!await Gal.hasPermission(toAlbum: true) && !await Gal.requestPermission(toAlbum: true)) {
         throw const ExportFailedException(
           'Saving to the gallery needs permission to access photos and videos',
         );

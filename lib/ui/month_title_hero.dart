@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Links a month's title on the home card with the calendar's large title; per calendar month,
 /// so it matches whichever child's calendar opens.

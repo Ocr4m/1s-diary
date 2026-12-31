@@ -10,7 +10,7 @@ import 'package:app/ui/finish_month.dart';
 import 'package:app/ui/formatting.dart';
 import 'package:app/ui/month_state_pill.dart';
 import 'package:app/ui/states.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// What the months hold on this phone: done months keep no media, so they are left out of the

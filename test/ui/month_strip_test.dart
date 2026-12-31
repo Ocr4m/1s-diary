@@ -1,6 +1,6 @@
 import 'package:app/domain/month_progress.dart';
 import 'package:app/ui/month_strip.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 List<StripCell> cellsUpTo(int last, {DayPhase phase = DayPhase.open}) {

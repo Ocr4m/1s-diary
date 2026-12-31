@@ -14,7 +14,7 @@ import 'package:app/render/render_service.dart';
 import 'package:app/ui/formatting.dart';
 import 'package:app/ui/render_controls.dart';
 import 'package:app/ui/render_screen.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -307,7 +307,7 @@ void main() {
 
   testWidgets('exportFailureShowsMessage', (tester) async {
     exporter.failure = const ExportFailedException(
-      'Could not save to the gallery (accessDenied): GalException: denied',
+      'Could not save to the gallery (permissionDenied): GalException: denied',
     );
     await pumpRender(tester);
 
@@ -318,7 +318,7 @@ void main() {
 
     expect(find.text(en.renderSaveFailed), findsOneWidget);
     expect(find.textContaining('GalException'), findsNothing);
-    expect(logged.single, contains('accessDenied'));
+    expect(logged.single, contains('permissionDenied'));
     expect(button(tester, 'Save to device').onPressed, isNotNull);
   });
 
