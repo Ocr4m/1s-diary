@@ -1,0 +1,40 @@
+name: Bug report
+description: Something in 1s Diary doesn't work as it should.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time. Issues here are public: please don't attach photos or videos
+        of your children. If you'd rather write privately, use "Send feedback" in the app's
+        settings or email 1sdiary.app@gmail.com.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: If you can make it happen again, how?
+      placeholder: |
+        1. Open February
+        2. Tap day 12
+        3. ...
+  - type: input
+    id: version
+    attributes:
+      label: App version
+      description: Settings, About & privacy shows it, for example "1.0.0 (10000)".
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Phone and Android version
+      placeholder: Pixel 10a, Android 17
+    validations:
+      required: true

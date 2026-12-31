@@ -1,3 +1,4 @@
+import 'package:app/app/feedback.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
@@ -22,6 +23,13 @@ abstract class AppChannel {
   /// Opens an https [url] in the phone's browser; false when the URL isn't https or no app can
   /// open it. The app itself has no internet access.
   Future<bool> openUrl(String url);
+
+  /// Opens the parent's email app with [email] filled in, ready to send; false when no email app
+  /// is installed. The app itself sends nothing.
+  Future<bool> sendEmail(FeedbackEmail email);
+
+  /// The phone's maker, model and Android version, or null when they can't be read.
+  Future<DeviceDetails?> deviceDetails();
 }
 
 /// Asks `MainActivity` to change window settings and to start other apps.
@@ -67,6 +75,46 @@ class MethodChannelAppChannel implements AppChannel {
     } on MissingPluginException catch (error) {
       debugPrint('Opening a link is not available: ${error.message}');
       return false;
+    }
+  }
+
+  @override
+  Future<bool> sendEmail(FeedbackEmail email) async {
+    try {
+      return await _channel.invokeMethod<bool>('sendEmail', <String, Object?>{
+            'to': email.to,
+            'subject': email.subject,
+            'body': email.body,
+          }) ??
+          false;
+    } on PlatformException catch (error) {
+      debugPrint('Opening the email app failed: ${error.message}');
+      return false;
+    } on MissingPluginException catch (error) {
+      debugPrint('Opening the email app is not available: ${error.message}');
+      return false;
+    }
+  }
+
+  @override
+  Future<DeviceDetails?> deviceDetails() async {
+    try {
+      final details = await _channel.invokeMapMethod<String, Object?>('deviceDetails');
+      if (details == null) {
+        return null;
+      }
+      return DeviceDetails(
+        manufacturer: details['manufacturer'] as String? ?? '',
+        model: details['model'] as String? ?? '',
+        androidRelease: details['release'] as String? ?? '',
+        sdkInt: details['sdk'] as int? ?? 0,
+      );
+    } on PlatformException catch (error) {
+      debugPrint('Reading the device details failed: ${error.message}');
+      return null;
+    } on MissingPluginException catch (error) {
+      debugPrint('The device details are not available: ${error.message}');
+      return null;
     }
   }
 }

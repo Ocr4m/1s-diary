@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:app/app/app_settings.dart';
+import 'package:app/app/feedback.dart';
 import 'package:app/app/privacy.dart';
 import 'package:app/app/providers.dart';
 import 'package:app/app/routes.dart';
@@ -10,6 +11,7 @@ import 'package:app/ui/app_mark.dart';
 import 'package:app/ui/formatting.dart';
 import 'package:app/ui/storage_screen.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
@@ -82,6 +84,12 @@ class SettingsScreen extends ConsumerWidget {
                   onTap: () => Navigator.of(context).pushNamed(STORAGE_ROUTE),
                 ),
                 ListTile(
+                  leading: const Icon(Icons.mail_outline),
+                  title: Text(l10n.settingsFeedback),
+                  subtitle: Text(l10n.settingsFeedbackSubtitle),
+                  onTap: () => unawaited(_sendFeedback(context, ref)),
+                ),
+                ListTile(
                   leading: const Icon(Icons.info_outline),
                   title: Text(l10n.settingsAbout),
                   trailing: const Icon(Icons.chevron_right),
@@ -105,6 +113,33 @@ class SettingsScreen extends ConsumerWidget {
     if (chosen != null && chosen != current) {
       await ref.read(languageChoiceProvider.notifier).choose(chosen);
     }
+  }
+
+  /// Opens the email app with a feedback email; without one, shows the address to copy.
+  Future<void> _sendFeedback(BuildContext context, WidgetRef ref) async {
+    final l10n = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final channel = ref.read(appChannelProvider);
+    final info = await ref
+        .read(packageInfoProvider.future)
+        .then<PackageInfo?>((info) => info, onError: (Object _) => null);
+    final email = feedbackEmail(
+      l10n,
+      version: info == null ? null : versionLabel(info),
+      device: await channel.deviceDetails(),
+    );
+    if (await channel.sendEmail(email)) {
+      return;
+    }
+    messenger.showSnackBar(
+      SnackBar(
+        content: Text(l10n.feedbackNoEmailApp(FEEDBACK_EMAIL)),
+        action: SnackBarAction(
+          label: l10n.feedbackCopyAddress,
+          onPressed: () => unawaited(Clipboard.setData(const ClipboardData(text: FEEDBACK_EMAIL))),
+        ),
+      ),
+    );
   }
 
   /// Clears the tour and every tip, then shows the tour right away: on the next start existing

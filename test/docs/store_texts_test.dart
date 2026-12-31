@@ -57,6 +57,9 @@ void main() {
     expect(html, contains('Your photos and videos stay on this device.'));
     expect(html, contains('Deine Fotos und Videos bleiben auf diesem Gerät.'));
     expect(html, contains('mailto:1sdiary.app@gmail.com'));
+    // "Send feedback" fills in these details; the policy says so in both languages.
+    expect(html, contains('the app version, the Android version and the device model'));
+    expect(html, contains('die App-Version, die Android-Version und das Gerätemodell'));
     expect(html, isNot(contains('CONTACT_EMAIL')));
     expect(html, contains('2026-11-06'));
     expect(html, isNot(contains('<script')));

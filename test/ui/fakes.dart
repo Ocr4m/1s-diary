@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:app/app/app_channel.dart';
+import 'package:app/app/feedback.dart';
 import 'package:app/app/app_settings.dart';
 import 'package:app/app/providers.dart';
 import 'package:app/app/routes.dart';
@@ -920,15 +921,32 @@ Future<List<String>> capturingDebugPrint(Future<void> Function() body) async {
   return logged;
 }
 
-/// Records the keep-screen-on calls in order and the Google Photos launches.
+/// Records the keep-screen-on calls in order, the Google Photos launches, links and emails.
 class FakeAppChannel implements AppChannel {
-  FakeAppChannel({this.googlePhotosInstalled = true, this.browserInstalled = true});
+  FakeAppChannel({
+    this.googlePhotosInstalled = true,
+    this.browserInstalled = true,
+    this.emailAppInstalled = true,
+    this.device = const DeviceDetails(
+      manufacturer: 'Google',
+      model: 'Pixel 10a',
+      androidRelease: '17',
+      sdkInt: 37,
+    ),
+  });
 
   /// What every [openGooglePhotos] answers; false acts as if Google Photos were missing.
   final bool googlePhotosInstalled;
 
   /// What every [openUrl] answers; false acts as if no browser could open it.
   final bool browserInstalled;
+
+  /// What every [sendEmail] answers; false acts as if no email app were installed.
+  final bool emailAppInstalled;
+
+  /// What [deviceDetails] answers.
+  final DeviceDetails? device;
+  final List<FeedbackEmail> sentEmails = <FeedbackEmail>[];
   final List<bool> keepScreenOn = <bool>[];
   final List<String> keepScreenOnOwners = <String>[];
   final List<String> openedUrls = <String>[];
@@ -945,6 +963,15 @@ class FakeAppChannel implements AppChannel {
     openedUrls.add(url);
     return browserInstalled;
   }
+
+  @override
+  Future<bool> sendEmail(FeedbackEmail email) async {
+    sentEmails.add(email);
+    return emailAppInstalled;
+  }
+
+  @override
+  Future<DeviceDetails?> deviceDetails() async => device;
 
   @override
   Future<void> setKeepScreenOn(bool on, {required String owner}) async {

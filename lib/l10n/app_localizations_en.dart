@@ -744,6 +744,33 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsStorage => 'Storage';
 
   @override
+  String get settingsFeedback => 'Send feedback';
+
+  @override
+  String get settingsFeedbackSubtitle => 'Ideas, problems or questions, by email';
+
+  @override
+  String get feedbackEmailSubject => 'Feedback on 1s Diary';
+
+  @override
+  String feedbackEmailBody(String details) {
+    return '\n\n\n---\nWrite above the line. These details help with problems; you can delete them:\n$details';
+  }
+
+  @override
+  String feedbackAndroidVersion(String release, String sdk) {
+    return 'Android $release (API $sdk)';
+  }
+
+  @override
+  String feedbackNoEmailApp(String address) {
+    return 'No email app found. Write to $address.';
+  }
+
+  @override
+  String get feedbackCopyAddress => 'Copy address';
+
+  @override
   String storageTotal(String size) {
     return '$size used on this device';
   }

@@ -1269,6 +1269,48 @@ abstract class AppLocalizations {
   /// **'Storage'**
   String get settingsStorage;
 
+  /// No description provided for @settingsFeedback.
+  ///
+  /// In en, this message translates to:
+  /// **'Send feedback'**
+  String get settingsFeedback;
+
+  /// No description provided for @settingsFeedbackSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ideas, problems or questions, by email'**
+  String get settingsFeedbackSubtitle;
+
+  /// No description provided for @feedbackEmailSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'Feedback on 1s Diary'**
+  String get feedbackEmailSubject;
+
+  /// No description provided for @feedbackEmailBody.
+  ///
+  /// In en, this message translates to:
+  /// **'\n\n\n---\nWrite above the line. These details help with problems; you can delete them:\n{details}'**
+  String feedbackEmailBody(String details);
+
+  /// No description provided for @feedbackAndroidVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Android {release} (API {sdk})'**
+  String feedbackAndroidVersion(String release, String sdk);
+
+  /// No description provided for @feedbackNoEmailApp.
+  ///
+  /// In en, this message translates to:
+  /// **'No email app found. Write to {address}.'**
+  String feedbackNoEmailApp(String address);
+
+  /// No description provided for @feedbackCopyAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy address'**
+  String get feedbackCopyAddress;
+
   /// No description provided for @storageTotal.
   ///
   /// In en, this message translates to:

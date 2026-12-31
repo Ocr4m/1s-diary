@@ -9,6 +9,7 @@ import 'package:app/ui/children_screen.dart';
 import 'package:app/ui/settings_screen.dart';
 import 'package:app/ui/tour_screen.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -164,6 +165,47 @@ void main() {
     expect(settings.tourSeen, isTrue);
     expect(find.byType(SettingsScreen), findsOneWidget);
     expect(settings.isTipSeen('calendarV2'), isFalse);
+  });
+
+  testWidgets('sendFeedbackOpensTheEmailAppWithTheDetails', (tester) async {
+    await pumpScreen(tester, const SettingsScreen());
+
+    await tapText(tester, en.settingsFeedback);
+
+    expect(appChannel.sentEmails, hasLength(1));
+    final email = appChannel.sentEmails.single;
+    expect(email.to, '1sdiary.app@gmail.com');
+    expect(email.subject, en.feedbackEmailSubject);
+    expect(email.body, contains('1s Diary 1.2.3 (45)'));
+    expect(email.body, contains('Android 17 (API 37)'));
+    expect(email.body, contains('Google Pixel 10a'));
+    expect(find.byType(SnackBar), findsNothing);
+  });
+
+  testWidgets('withoutAnEmailAppTheAddressCanBeCopied', (tester) async {
+    appChannel = FakeAppChannel(emailAppInstalled: false);
+    String? copied;
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, (
+      call,
+    ) async {
+      if (call.method == 'Clipboard.setData') {
+        copied = (call.arguments as Map<Object?, Object?>)['text'] as String?;
+      }
+      return null;
+    });
+    addTearDown(
+      () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        SystemChannels.platform,
+        null,
+      ),
+    );
+    await pumpScreen(tester, const SettingsScreen());
+
+    await tapText(tester, en.settingsFeedback);
+
+    expect(find.text(en.feedbackNoEmailApp('1sdiary.app@gmail.com')), findsOneWidget);
+    await tapText(tester, en.feedbackCopyAddress);
+    expect(copied, '1sdiary.app@gmail.com');
   });
 
   testWidgets('aboutShowsVersionAndOpensLicenses', (tester) async {

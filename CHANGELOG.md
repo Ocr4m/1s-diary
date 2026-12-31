@@ -21,4 +21,6 @@ The first public release.
 - The month video is made on the device, ready to watch, share or save to the gallery.
 - Marking a month as done frees the space its downloaded clips use.
 - English and German, a short first-run tour and tips.
+- "Send feedback" in Settings opens the email app with the app version and device filled in.
 - Works fully offline: no account, no internet permission, no ads, no tracking.
+- Needs Android 11 or newer.

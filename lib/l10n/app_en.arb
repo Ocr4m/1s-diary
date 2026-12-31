@@ -511,6 +511,37 @@
   "settingsShowHintsAgain": "Show hints again",
   "settingsShowHintsAgainSubtitle": "The tour and tips show once more",
   "settingsStorage": "Storage",
+  "settingsFeedback": "Send feedback",
+  "settingsFeedbackSubtitle": "Ideas, problems or questions, by email",
+  "feedbackEmailSubject": "Feedback on 1s Diary",
+  "feedbackEmailBody": "\n\n\n---\nWrite above the line. These details help with problems; you can delete them:\n{details}",
+  "@feedbackEmailBody": {
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "feedbackAndroidVersion": "Android {release} (API {sdk})",
+  "@feedbackAndroidVersion": {
+    "placeholders": {
+      "release": {
+        "type": "String"
+      },
+      "sdk": {
+        "type": "String"
+      }
+    }
+  },
+  "feedbackNoEmailApp": "No email app found. Write to {address}.",
+  "@feedbackNoEmailApp": {
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "feedbackCopyAddress": "Copy address",
   "storageTotal": "{size} used on this device",
   "@storageTotal": {
     "placeholders": {

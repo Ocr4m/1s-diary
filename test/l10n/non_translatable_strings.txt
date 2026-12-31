@@ -42,3 +42,6 @@ month-$year-$month
 
 # The published privacy policy's address; a URL, not text for the screen.
 https://ocr4m.github.io/1s-diary/privacy/
+
+# The feedback address (lib/app/feedback.dart); the same in every language.
+1sdiary.app@gmail.com

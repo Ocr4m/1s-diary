@@ -3,6 +3,7 @@ package dev.kidsdiary.app
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.view.WindowManager
 import dev.kidsdiary.app.analysis.AnalysisChannel
@@ -61,6 +62,24 @@ class MainActivity : FlutterActivity() {
       channel.setMethodCallHandler { call, result ->
         when (call.method) {
           "openGooglePhotos" -> result.success(openGooglePhotos())
+          "sendEmail" -> {
+            val to = call.argument<String>("to")
+            val subject = call.argument<String>("subject")
+            val body = call.argument<String>("body")
+            if (to == null || subject == null || body == null) {
+              result.error("BAD_ARGUMENT", "sendEmail needs to, subject and body", null)
+            } else {
+              result.success(sendEmail(to, subject, body))
+            }
+          }
+          "deviceDetails" -> result.success(
+            mapOf(
+              "manufacturer" to Build.MANUFACTURER,
+              "model" to Build.MODEL,
+              "release" to Build.VERSION.RELEASE,
+              "sdk" to Build.VERSION.SDK_INT,
+            ),
+          )
           "openUrl" -> {
             val url = call.argument<String>("url")
             if (url == null) {
@@ -153,6 +172,21 @@ class MainActivity : FlutterActivity() {
       return false
     }
     val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url)).addCategory(Intent.CATEGORY_BROWSABLE)
+    return try {
+      startActivity(intent)
+      true
+    } catch (error: ActivityNotFoundException) {
+      false
+    }
+  }
+
+  // Feedback: the parent's email app opens with everything filled in and sends it only if they
+  // do. ACTION_SENDTO with a mailto: URI offers email apps only. False when there is none.
+  private fun sendEmail(to: String, subject: String, body: String): Boolean {
+    val intent = Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:"))
+      .putExtra(Intent.EXTRA_EMAIL, arrayOf(to))
+      .putExtra(Intent.EXTRA_SUBJECT, subject)
+      .putExtra(Intent.EXTRA_TEXT, body)
     return try {
       startActivity(intent)
       true
