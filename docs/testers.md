@@ -17,7 +17,8 @@ accounts on that list. The test is open in Germany, Austria and Switzerland.
 >
 > Bevor sie öffentlich in den Play Store darf, verlangt Google, dass mindestens 12 Personen sie
 > 14 Tage lang testen. Machst du mit? Du brauchst nur ein Gerät mit Android 11 oder neuer. Das
-> Einrichten dauert etwa fünf Minuten.
+> Einrichten dauert etwa fünf Minuten. Danach muss die App nur 14 Tage installiert bleiben. Du
+> musst sie nicht benutzen, darfst das aber natürlich gern.
 >
 > Wenn ja, schick mir bitte die Gmail-Adresse, mit der du im Play Store angemeldet bist. Ich
 > nutze sie nur für den Test. Danach bekommst du den Link von mir.
@@ -30,8 +31,8 @@ accounts on that list. The test is open in Germany, Austria and Switzerland.
 > https://play.google.com/apps/testing/dev.kidsdiary.app
 > 2. Installiere die App über den Play-Store-Link auf derselben Seite. Wichtig: mit dem
 > Google-Konto, das du mir geschickt hast.
-> 3. Bleib bitte mindestens 14 Tage dabei, also nicht deinstallieren und den Test nicht
-> verlassen. Am meisten hilft es, wenn du die App ab und zu wirklich benutzt.
+> 3. Ganz wichtig: Bleib bitte mindestens 14 Tage dabei, also die App nicht deinstallieren und den
+> Test nicht verlassen. Du musst sie in der Zeit nicht benutzen, darfst das aber natürlich gern.
 >
 > Wenn etwas nicht klappt oder unklar ist, schreib mir einfach. Oder in der App: Einstellungen,
 > „Feedback senden“.
@@ -67,7 +68,8 @@ Fotos oder Videos deiner Kinder nur, wenn es für ein Problem wirklich nötig is
 >
 > Before it may go public on the Play Store, Google asks for at least 12 people to test it for 14
 > days. Would you like to join? You only need a device with Android 11 or newer. Setting it up
-> takes about five minutes.
+> takes about five minutes. After that, the app only has to stay installed for 14 days. You don't
+> have to use it, but of course feel free to.
 >
 > If so, please send me the Gmail address you use in the Play Store. I only use it for the test.
 > Then I'll send you the link.
@@ -80,8 +82,8 @@ Fotos oder Videos deiner Kinder nur, wenn es für ein Problem wirklich nötig is
 > https://play.google.com/apps/testing/dev.kidsdiary.app
 > 2. Install the app from the Play Store link on the same page. Important: with the Google
 > account you sent me.
-> 3. Please stay in for at least 14 days: don't uninstall the app or leave the test. It helps most
-> if you really use the app now and then.
+> 3. Very important: please stay in for at least 14 days, so don't uninstall the app or leave the
+> test. You don't have to use it during that time, but of course feel free to.
 >
 > If something doesn't work or isn't clear, just write to me. Or in the app: Settings, "Send
 > feedback".
