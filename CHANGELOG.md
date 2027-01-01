@@ -6,6 +6,17 @@ All notable changes to 1s Diary. The format follows
 tagged version as the GitHub release notes; the short Play Store notes are in
 `docs/store/whatsnew/`.
 
+## [1.0.1] - 2027-01-01
+
+### Changed
+
+- Keep the app open while it makes a video or adds shared clips; the screen stays on meanwhile.
+
+### Removed
+
+- Making videos and adding clips in the background, with its notifications. The app no longer
+  asks to show notifications and needs no background permissions.
+
 ## [1.0.0] - 2027-01-01
 
 The first public release.

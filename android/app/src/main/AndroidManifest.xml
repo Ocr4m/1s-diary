@@ -40,14 +40,6 @@
                 <data android:mimeType="video/*"/>
             </intent-filter>
         </activity>
-        <!-- Runs only while a month renders or a share is imported, so the job goes on while
-             the parent uses other apps. A render runs as media processing on Android 15 and
-             later; imports, and renders before 15, run as data sync, whose uses include import
-             and local file processing. -->
-        <service
-            android:name=".work.WorkForegroundService"
-            android:exported="false"
-            android:foregroundServiceType="dataSync|mediaProcessing" />
         <!-- Serves the monthly video being shared out, and nothing else (res/xml). -->
         <provider
             android:name="androidx.core.content.FileProvider"
@@ -68,11 +60,6 @@
             android:name="flutterEmbedding"
             android:value="2" />
     </application>
-    <!-- Progress and result notifications of renders and imports; Android 13+ asks first. -->
-    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC"/>
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROCESSING"/>
     <!-- Required to query activities that can process text, see:
          https://developer.android.com/training/package-visibility and
          https://developer.android.com/reference/android/content/Intent#ACTION_PROCESS_TEXT.

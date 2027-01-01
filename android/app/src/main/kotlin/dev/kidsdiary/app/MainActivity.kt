@@ -1,9 +1,7 @@
 package dev.kidsdiary.app
 
-import android.Manifest
 import android.content.ActivityNotFoundException
 import android.content.Intent
-import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -17,9 +15,6 @@ import dev.kidsdiary.app.share.ContentResolverShareSource
 import dev.kidsdiary.app.share.ShareChannel
 import dev.kidsdiary.app.share.sharedUris
 import dev.kidsdiary.app.share.shouldTakeShare
-import dev.kidsdiary.app.work.BackgroundWork
-import dev.kidsdiary.app.work.WorkKind
-import dev.kidsdiary.app.work.WorkNotice
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
@@ -34,10 +29,6 @@ class MainActivity : FlutterActivity() {
   private var appChannel: MethodChannel? = null
   private val screenOnHolds = ScreenOnHolds(::keepScreenOn)
   private val videoShareOut = VideoShareOut(this)
-  private val backgroundWork by lazy { BackgroundWork(applicationContext) }
-
-  // Answers Dart's request to show notifications once Android's permission dialog closes.
-  private var notificationPermissionResult: MethodChannel.Result? = null
 
   // One worker keeps at most one decoder busy with analysis, leaving codecs for playback.
   private var analysisWorker: ExecutorService? = null
@@ -122,83 +113,9 @@ class MainActivity : FlutterActivity() {
               result.success(null)
             }
           }
-          "requestNotificationPermission" -> requestNotificationPermission(result)
-          "startBackgroundWork" -> {
-            val arguments = call.arguments as? Map<*, *>
-            try {
-              val kind = WorkKind.fromName(arguments?.get("kind") as? String ?: "")
-              val notice = arguments?.get("notice") as? Map<*, *>
-                ?: throw IllegalArgumentException("notice is missing")
-              backgroundWork.started(kind, WorkNotice.fromMap(notice))
-              result.success(null)
-            } catch (e: IllegalArgumentException) {
-              result.error("BAD_ARGUMENT", "startBackgroundWork: ${e.message}", null)
-            }
-          }
-          "reportBackgroundProgress" -> {
-            val progress = call.argument<Double>("progress")
-            if (progress == null) {
-              result.error("BAD_ARGUMENT", "reportBackgroundProgress needs progress", null)
-            } else {
-              backgroundWork.progressed(progress)
-              result.success(null)
-            }
-          }
-          "finishBackgroundWork" -> {
-            val succeeded = call.argument<Boolean>("succeeded")
-            if (succeeded == null) {
-              result.error("BAD_ARGUMENT", "finishBackgroundWork needs succeeded", null)
-            } else {
-              backgroundWork.finished(succeeded)
-              result.success(null)
-            }
-          }
           else -> result.notImplemented()
         }
       }
-    }
-  }
-
-  override fun onStart() {
-    super.onStart()
-    backgroundWork.setAppVisible(true)
-  }
-
-  override fun onStop() {
-    backgroundWork.setAppVisible(false)
-    super.onStop()
-  }
-
-  // Android 13 and later ask before an app may show notifications; older versions allow them.
-  private fun requestNotificationPermission(result: MethodChannel.Result) {
-    val granted = Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
-      checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) ==
-      PackageManager.PERMISSION_GRANTED
-    if (granted) {
-      result.success(true)
-      return
-    }
-    if (notificationPermissionResult != null) {
-      result.error("BUSY", "The notification permission dialog is already open", null)
-      return
-    }
-    notificationPermissionResult = result
-    requestPermissions(
-      arrayOf(Manifest.permission.POST_NOTIFICATIONS),
-      NOTIFICATION_PERMISSION_REQUEST,
-    )
-  }
-
-  override fun onRequestPermissionsResult(
-    requestCode: Int,
-    permissions: Array<out String>,
-    grantResults: IntArray,
-  ) {
-    super.onRequestPermissionsResult(requestCode, permissions, grantResults)
-    if (requestCode == NOTIFICATION_PERMISSION_REQUEST) {
-      val granted = grantResults.firstOrNull() == PackageManager.PERMISSION_GRANTED
-      notificationPermissionResult?.success(granted)
-      notificationPermissionResult = null
     }
   }
 
@@ -293,8 +210,6 @@ class MainActivity : FlutterActivity() {
     appChannel = null
     renderChannel?.unregister()
     renderChannel = null
-    // Dart can no longer finish its job; the engine took it along.
-    backgroundWork.abandon()
     analysisChannel?.unregister()
     analysisChannel = null
     analysisWorker?.shutdownNow()
@@ -311,7 +226,5 @@ class MainActivity : FlutterActivity() {
     const val APP_CHANNEL = "kidsdiary/app"
 
     const val GOOGLE_PHOTOS_PACKAGE = "com.google.android.apps.photos"
-
-    const val NOTIFICATION_PERMISSION_REQUEST = 1001
   }
 }

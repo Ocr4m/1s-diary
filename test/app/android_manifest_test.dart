@@ -27,17 +27,13 @@ void main() {
     expect(manifest, contains('android:launchMode="singleTask"'));
   });
 
-  test('onlyRendersAndImportsRunAsAForegroundServiceThatPlayCanReview', () {
+  test('noForegroundServiceOrNotificationPermission', () {
     final manifest = File(MANIFEST).readAsStringSync();
 
-    // Each type needs its permission, and Play asks to justify both in the Console.
-    expect(RegExp('<service').allMatches(manifest), hasLength(1));
-    expect(manifest, contains('android:name=".work.WorkForegroundService"'));
-    expect(manifest, contains('android:foregroundServiceType="dataSync|mediaProcessing"'));
-    expect(manifest, contains('android.permission.FOREGROUND_SERVICE_DATA_SYNC'));
-    expect(manifest, contains('android.permission.FOREGROUND_SERVICE_MEDIA_PROCESSING'));
-    expect(manifest, contains('android.permission.POST_NOTIFICATIONS'));
-    expect(manifest, isNot(contains('SystemForegroundService')));
+    // Play asks for a declaration and a video for each foreground service type.
+    expect(manifest, isNot(contains('<service')));
+    expect(manifest, isNot(contains('FOREGROUND_SERVICE')));
+    expect(manifest, isNot(contains('POST_NOTIFICATIONS')));
   });
 
   test('googlePhotosIsQueryableForTheAddHint', () {

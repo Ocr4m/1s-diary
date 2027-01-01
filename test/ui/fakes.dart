@@ -2,7 +2,6 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:app/app/app_channel.dart';
-import 'package:app/app/background_work.dart';
 import 'package:app/app/feedback.dart';
 import 'package:app/app/app_settings.dart';
 import 'package:app/app/providers.dart';
@@ -544,14 +543,6 @@ class FakeAppSettings implements AppSettings {
   int resetHintsCalls = 0;
 
   @override
-  bool notificationPermissionAsked = false;
-
-  @override
-  Future<void> setNotificationPermissionAsked() async {
-    notificationPermissionAsked = true;
-  }
-
-  @override
   Future<void> setLanguage(LanguageChoice choice) async {
     language = choice;
   }
@@ -945,7 +936,6 @@ class FakeAppChannel implements AppChannel {
     this.googlePhotosInstalled = true,
     this.browserInstalled = true,
     this.emailAppInstalled = true,
-    this.notificationsAllowed = true,
     this.device = const DeviceDetails(
       manufacturer: 'Google',
       model: 'Pixel 10a',
@@ -962,10 +952,6 @@ class FakeAppChannel implements AppChannel {
 
   /// What every [sendEmail] answers; false acts as if no email app were installed.
   final bool emailAppInstalled;
-
-  /// What every [requestNotificationPermission] answers.
-  final bool notificationsAllowed;
-  int notificationPermissionRequests = 0;
 
   /// What [deviceDetails] answers.
   final DeviceDetails? device;
@@ -995,33 +981,6 @@ class FakeAppChannel implements AppChannel {
 
   @override
   Future<DeviceDetails?> deviceDetails() async => device;
-
-  @override
-  Future<bool> requestNotificationPermission() async {
-    notificationPermissionRequests++;
-    return notificationsAllowed;
-  }
-
-  /// How background work started and ended, as `start:<kind>` and `finish:<succeeded>`.
-  final List<String> backgroundWork = <String>[];
-  final List<WorkNotice> workNotices = <WorkNotice>[];
-  final List<double> backgroundProgress = <double>[];
-
-  @override
-  Future<void> startBackgroundWork(WorkKind kind, WorkNotice notice) async {
-    backgroundWork.add('start:${kind.name}');
-    workNotices.add(notice);
-  }
-
-  @override
-  Future<void> reportBackgroundProgress(double progress) async {
-    backgroundProgress.add(progress);
-  }
-
-  @override
-  Future<void> finishBackgroundWork({required bool succeeded}) async {
-    backgroundWork.add('finish:$succeeded');
-  }
 
   @override
   Future<void> setKeepScreenOn(bool on, {required String owner}) async {
@@ -1065,6 +1024,9 @@ class FakeShareImporter implements ShareImporter {
 
   /// When set, thrown after [progress] was reported, like a bug inside the import.
   final Object? error;
+
+  /// When set, every import waits for it after reporting [progress].
+  Completer<void>? gate;
   final List<List<Uri>> imports = <List<Uri>>[];
 
   @override
@@ -1073,6 +1035,7 @@ class FakeShareImporter implements ShareImporter {
     for (final event in progress) {
       yield event;
     }
+    await gate?.future;
     final failure = error;
     if (failure != null) {
       throw failure;

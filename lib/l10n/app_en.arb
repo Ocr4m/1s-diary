@@ -339,11 +339,7 @@
   "renderWait": "Rendering… please wait",
   "renderDoneMessage": "Its downloaded files were removed, so it can no longer be rendered.",
   "renderRendering": "Rendering the video…",
-  "otherAppsMeanwhile": "You can use other apps meanwhile.",
-  "workProgressChannel": "In progress",
-  "workResultChannel": "Finished",
-  "renderNotificationDone": "Tap to watch it.",
-  "renderNotificationFailed": "The video couldn't be made. Open 1s Diary to try again.",
+  "renderKeepOpen": "Keep the app open until the video is ready.",
   "renderOldVideoKept": "Your previous video is still there.",
   "renderWatchOldVideo": "Watch previous video",
   "renderBackToEdit": "Back to edit",
@@ -436,20 +432,7 @@
       }
     }
   },
-  "importNotificationTitle": "{count, plural, one{{count} item for {name}} other{{count} items for {name}}}",
-  "@importNotificationTitle": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "importNotificationProgress": "Adding to the diary…",
-  "importNotificationDone": "Added to the diary",
-  "importNotificationDoneText": "Tap to see what was added.",
+  "receiveKeepOpen": "Keep the app open until this is done.",
   "receiveAddedTo": "{count, plural, other{{count} added to {month}}}",
   "@receiveAddedTo": {
     "placeholders": {

@@ -195,6 +195,7 @@ void main() {
     expect(bar.value, 1);
     expect(repository.rendered, isEmpty);
     expect(find.text('Share…'), findsNothing);
+    expect(find.text('Keep the app open until the video is ready.'), findsOneWidget);
 
     renderService.gate!.complete();
     await tester.pumpAndSettle();
@@ -211,53 +212,6 @@ void main() {
     expect(button(tester, 'Share…').onPressed, isNotNull);
     expect(button(tester, 'Save to device').onPressed, isNotNull);
     expect(find.text('Back to edit'), findsOneWidget);
-  });
-
-  testWidgets('theRenderRunsAsBackgroundWorkThatSaysWhatIsBeingMade', (tester) async {
-    await pumpRender(tester);
-
-    expect(appChannel.backgroundWork, <String>['start:render', 'finish:true']);
-    expect(appChannel.backgroundProgress, <double>[0.5, 1]);
-    final notice = appChannel.workNotices.single;
-    expect(notice.title, 'Mia · October 2026');
-    expect(notice.progressText, en.renderRendering);
-    expect(notice.doneTitle, en.renderReady('October 2026'));
-    expect(notice.doneText, en.renderNotificationDone);
-    expect(notice.failedText, en.renderNotificationFailed);
-    expect(notice.progressChannelName, en.workProgressChannel);
-    expect(notice.resultChannelName, en.workResultChannel);
-  });
-
-  testWidgets('aFailedRenderEndsItsBackgroundWorkAsFailed', (tester) async {
-    renderService = FakeRenderService(
-      failures: const <RenderFailedException>[RenderFailedException('boom')],
-    );
-    await pumpRender(tester);
-
-    expect(appChannel.backgroundWork, <String>['start:render', 'finish:false']);
-  });
-
-  testWidgets('theFirstRenderAsksOnceToShowNotifications', (tester) async {
-    final settings = FakeAppSettings(hintsSeen: true);
-    await pumpRender(tester, settings: settings);
-
-    expect(appChannel.notificationPermissionRequests, 1);
-    expect(settings.notificationPermissionAsked, isTrue);
-
-    await tester.tap(find.byTooltip('Render again'));
-    await tester.pumpAndSettle();
-
-    expect(renderService.requests, hasLength(2));
-    expect(appChannel.notificationPermissionRequests, 1);
-  });
-
-  testWidgets('aDeclinedNotificationPermissionStillRenders', (tester) async {
-    appChannel = FakeAppChannel(notificationsAllowed: false);
-    await pumpRender(tester);
-
-    expect(appChannel.notificationPermissionRequests, 1);
-    expect(renderService.requests, hasLength(1));
-    expect(repository.rendered, <(int, String)>[(MONTH_ID, OUTPUT_PATH)]);
   });
 
   testWidgets('previewLoopsTheRenderWithSound', (tester) async {
@@ -539,7 +493,6 @@ void main() {
 
     expect(logged.single, contains('busy'));
     expect(players.created.last.videoPath, OUTPUT_PATH);
-    expect(appChannel.backgroundWork, <String>['start:render', 'finish:true']);
   });
 
   testWidgets('partialRenderIsNeverOpenedAsTheRender', (tester) async {

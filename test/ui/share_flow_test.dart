@@ -613,6 +613,22 @@ void main() {
       expect(find.text('scan.jpg'), findsOneWidget);
     });
 
+    testWidgets('theImportAsksToKeepTheAppOpenUntilItIsDone', (tester) async {
+      final importer = FakeShareImporter(<share.ImportProgress>[progressWith(threeItems)])
+        ..gate = Completer<void>();
+      await start(tester, progressWith(threeItems), importer: importer);
+      await receive(tester);
+      await tester.tap(find.text('Mia'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Keep the app open until this is done.'), findsOneWidget);
+
+      importer.gate!.complete();
+      await tester.pumpAndSettle();
+
+      expect(find.text('Keep the app open until this is done.'), findsNothing);
+    });
+
     testWidgets('screenStaysAwakeWhileCopying', (tester) async {
       await start(tester, progressWith(threeItems));
       await receive(tester);
@@ -706,66 +722,6 @@ void main() {
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
       expect(find.byType(ShareReceiveScreen), findsNothing);
-    });
-
-    testWidgets('theImportRunsAsBackgroundWorkThatSaysWhatIsBeingAdded', (tester) async {
-      await start(
-        tester,
-        progressWith(threeItems),
-        events: <share.ImportProgress>[
-          share.ImportProgress(done: 1, total: 3, imported: threeItems.sublist(0, 1), failed: []),
-          progressWith(threeItems),
-        ],
-      );
-      await receive(tester);
-      await tester.tap(find.text('Mia'));
-      await tester.pumpAndSettle();
-
-      expect(appChannel.backgroundWork, <String>['start:import', 'finish:true']);
-      expect(appChannel.backgroundProgress, <double>[1 / 3, 1]);
-      final notice = appChannel.workNotices.single;
-      expect(notice.title, en.importNotificationTitle(3, 'Mia'));
-      expect(notice.progressText, en.importNotificationProgress);
-      expect(notice.doneTitle, en.importNotificationDone);
-      expect(notice.doneText, en.importNotificationDoneText);
-      expect(notice.failedText, en.receiveShareFailed);
-      expect(notice.progressChannelName, en.workProgressChannel);
-      expect(notice.resultChannelName, en.workResultChannel);
-      expect(find.text(en.otherAppsMeanwhile), findsNothing);
-    });
-
-    testWidgets('aFailedImportEndsItsBackgroundWorkAsFailed', (tester) async {
-      final importer = FakeShareImporter(<share.ImportProgress>[
-        progressWith(const <MediaItem>[]),
-      ], error: StateError('bug in the import'));
-      await start(tester, progressWith(threeItems), importer: importer);
-      await receive(tester);
-      await tester.tap(find.text('Mia'));
-      await tester.pumpAndSettle();
-
-      expect(appChannel.backgroundWork, <String>['start:import', 'finish:false']);
-    });
-
-    testWidgets('theFirstImportAsksOnceToShowNotifications', (tester) async {
-      final settings = FakeAppSettings(hintsSeen: true);
-      await start(tester, progressWith(threeItems), settings: settings);
-      await receive(tester);
-      await tester.tap(find.text('Mia'));
-      await tester.pumpAndSettle();
-
-      expect(appChannel.notificationPermissionRequests, 1);
-      expect(settings.notificationPermissionAsked, isTrue);
-    });
-
-    testWidgets('anImportAfterTheQuestionWasAskedDoesNotAskAgain', (tester) async {
-      final settings = FakeAppSettings(hintsSeen: true)..notificationPermissionAsked = true;
-      await start(tester, progressWith(threeItems), settings: settings);
-      await receive(tester);
-      await tester.tap(find.text('Mia'));
-      await tester.pumpAndSettle();
-
-      expect(appChannel.notificationPermissionRequests, 0);
-      expect(appChannel.backgroundWork, <String>['start:import', 'finish:true']);
     });
 
     testWidgets('tappingAChildTwiceImportsOnce', (tester) async {

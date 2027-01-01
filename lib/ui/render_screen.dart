@@ -2,7 +2,6 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:app/app/app_channel.dart';
-import 'package:app/app/background_work.dart';
 import 'package:app/app/providers.dart';
 import 'package:app/app/theme.dart';
 import 'package:app/app/undo_window.dart';
@@ -220,7 +219,7 @@ class _RenderScreenState extends ConsumerState<RenderScreen> {
         const SizedBox(height: _GAP),
         Text('${(_progress * _PERCENT).round()}%'),
         const SizedBox(height: _GAP),
-        Text(l10n.otherAppsMeanwhile, textAlign: TextAlign.center),
+        Text(l10n.renderKeepOpen, textAlign: TextAlign.center),
       ],
     );
   }
@@ -488,30 +487,21 @@ class _RenderScreenState extends ConsumerState<RenderScreen> {
     if (!mounted) {
       return;
     }
-    await askForNotificationsOnce(ref.read(appSettingsProvider), _appChannel);
-    if (!mounted) {
-      return;
-    }
-    final notice = _noticeFor(AppLocalizations.of(context), summary);
     // Taken before the render so it can be released even after this screen is gone.
     final busy = ref.read(busyWorkProvider.notifier)..start(RENDERING_WORK);
-    var succeeded = false;
     try {
-      await _appChannel.startBackgroundWork(WorkKind.render, notice);
       // An undo after the render would put back the month without its new video.
       await ref.read(undoWindowProvider.notifier).settle();
-      succeeded = await _renderTo(outputPath, locale);
+      await _renderTo(outputPath, locale);
     } finally {
       busy.finish();
       _hideWaitNote();
-      await _appChannel.finishBackgroundWork(succeeded: succeeded);
     }
   }
 
   /// Writes the video under a partial name and records it only once it is complete, so neither
-  /// the database nor the file name ever presents a truncated render as finished. True when the
-  /// video is ready.
-  Future<bool> _renderTo(String outputPath, String locale) async {
+  /// the database nor the file name ever presents a truncated render as finished.
+  Future<void> _renderTo(String outputPath, String locale) async {
     final files = ref.read(renderFilesProvider);
     final repository = ref.read(monthRepositoryProvider);
     final String? previous;
@@ -519,11 +509,11 @@ class _RenderScreenState extends ConsumerState<RenderScreen> {
       final plan = await repository.loadPlan(widget.monthId);
       if (plan.filledCount == 0) {
         _setFailed((l10n) => l10n.renderNothing, canRetry: false);
-        return false;
+        return;
       }
       final request = _requestFor(plan, locale, files.partPathFor(outputPath));
       if (request == null) {
-        return false;
+        return;
       }
       // The old video stays the month's own until the new one is recorded: a render that fails
       // or is killed loses nothing.
@@ -535,20 +525,20 @@ class _RenderScreenState extends ConsumerState<RenderScreen> {
     } on RenderFailedException catch (error) {
       debugPrint('Rendering month ${widget.monthId} failed: ${error.message}');
       _setFailed((l10n) => l10n.renderFailed, canRetry: true);
-      return false;
+      return;
     } on MonthIsDoneException {
       _setPhase(_Phase.done);
-      return false;
+      return;
     } on FileSystemException catch (error) {
       debugPrint('Preparing the render file of month ${widget.monthId} failed: $error');
       _setFailed((l10n) => l10n.renderNoRoom, canRetry: true);
-      return false;
+      return;
     } on Exception catch (error) {
       // Broad on purpose, at this UI boundary only: loading the plan or recording the render can
       // fail in several drift exception types, and each must leave a retry, not a stuck spinner.
       debugPrint('Rendering month ${widget.monthId} failed: $error');
       _setFailed((l10n) => l10n.renderFailed, canRetry: true);
-      return false;
+      return;
     }
     if (previous != null && previous != outputPath) {
       try {
@@ -567,20 +557,6 @@ class _RenderScreenState extends ConsumerState<RenderScreen> {
       hapticSuccess();
     }
     _showPreview(outputPath);
-    return true;
-  }
-
-  /// What the notification says about this render, in the app's language.
-  WorkNotice _noticeFor(AppLocalizations l10n, MonthSummary summary) {
-    return WorkNotice(
-      progressChannelName: l10n.workProgressChannel,
-      resultChannelName: l10n.workResultChannel,
-      title: _title(),
-      progressText: l10n.renderRendering,
-      doneTitle: l10n.renderReady(formatMonth(summary.year, summary.month, locale: _locale)),
-      doneText: l10n.renderNotificationDone,
-      failedText: l10n.renderNotificationFailed,
-    );
   }
 
   /// Null, with the reason shown, when the plan itself can't be rendered; retrying can't fix it.
@@ -607,7 +583,6 @@ class _RenderScreenState extends ConsumerState<RenderScreen> {
   }
 
   void _onProgress(double progress) {
-    unawaited(_appChannel.reportBackgroundProgress(progress));
     if (mounted && _phase == _Phase.rendering) {
       setState(() => _progress = progress.clamp(0, 1));
     }
