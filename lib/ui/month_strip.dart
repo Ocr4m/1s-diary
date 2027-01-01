@@ -2,10 +2,12 @@ import 'dart:io';
 
 import 'package:app/app/theme.dart';
 import 'package:app/domain/month_progress.dart';
+import 'package:app/ui/day_tile.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Stills are decoded this wide: a cell is far smaller, and a month holds up to 31 of them.
-const int STRIP_DECODE_WIDTH = 96;
+/// Stills are decoded this high, just enough for a sharp cell: a month holds up to 31 of them.
+/// By height, since a cell is upright and filled: by width, landscape stills would be blurry.
+const int STRIP_DECODE_HEIGHT = 224;
 
 const double STRIP_CELL_WIDTH = 36;
 const double STRIP_CELL_HEIGHT = 48;
@@ -111,8 +113,9 @@ class _StripCellView extends StatelessWidget {
       return plain;
     }
     return Image(
-      image: ResizeImage(FileImage(File(path)), width: STRIP_DECODE_WIDTH),
+      image: ResizeImage(FileImage(File(path)), height: STRIP_DECODE_HEIGHT),
       fit: BoxFit.cover,
+      alignment: stillAlignment(cell.cropX),
       excludeFromSemantics: true,
       frameBuilder: (context, picture, frame, _) => frame == null ? plain : picture,
       errorBuilder: (context, error, stackTrace) => plain,

@@ -67,6 +67,18 @@ void main() {
     expect(find.byKey(stripCellKey(3)), findsOneWidget);
   });
 
+  testWidgets('aStillIsSharpAndFramedLikeTheVideo', (tester) async {
+    await pumpStrip(tester, const <StripCell>[
+      StripCell(day: 1, stillPath: '/missing/1.jpg', phase: DayPhase.filled, cropX: 1),
+    ]);
+
+    final image = tester.widget<Image>(find.byType(Image));
+    final resized = image.image as ResizeImage;
+    expect(resized.width, isNull);
+    expect(resized.height, STRIP_DECODE_HEIGHT);
+    expect(image.alignment, Alignment.centerRight);
+  });
+
   testWidgets('everyPhaseDrawsWithoutAStillFile', (tester) async {
     final cells = <StripCell>[
       const StripCell(day: 1, stillPath: null, phase: DayPhase.filled),

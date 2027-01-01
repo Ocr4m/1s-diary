@@ -60,6 +60,10 @@
             android:name="flutterEmbedding"
             android:value="2" />
     </application>
+    <!-- Media3 adds these for streaming and for playback with the screen off. The app does neither,
+         and without them it needs no permissions at all. -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" tools:node="remove"/>
+    <uses-permission android:name="android.permission.WAKE_LOCK" tools:node="remove"/>
     <!-- Required to query activities that can process text, see:
          https://developer.android.com/training/package-visibility and
          https://developer.android.com/reference/android/content/Intent#ACTION_PROCESS_TEXT.

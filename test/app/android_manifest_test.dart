@@ -36,6 +36,19 @@ void main() {
     expect(manifest, isNot(contains('POST_NOTIFICATIONS')));
   });
 
+  test('thePermissionsOfTheVideoLibraryAreRemoved', () {
+    final manifest = File(MANIFEST).readAsStringSync();
+
+    // Media3 asks for both, for streaming and for playback with the screen off; the app does
+    // neither, and the store page promises that it needs no permissions.
+    for (final name in <String>['ACCESS_NETWORK_STATE', 'WAKE_LOCK']) {
+      expect(
+        manifest,
+        contains('<uses-permission android:name="android.permission.$name" tools:node="remove"/>'),
+      );
+    }
+  });
+
   test('googlePhotosIsQueryableForTheAddHint', () {
     final manifest = File(MANIFEST).readAsStringSync();
 

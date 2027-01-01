@@ -12,7 +12,8 @@ import 'package:material_ui/material_ui.dart';
 const double THUMBNAIL_SIZE = 56;
 
 /// Thumbnails are decoded small: a borrow list may hold hundreds of them.
-const int THUMBNAIL_DECODE_PX = 168;
+/// By height, high enough that an upright still is also wide enough for the square.
+const int THUMBNAIL_DECODE_HEIGHT = 300;
 const double USED_OPACITY = 0.4;
 const double _THUMBNAIL_RADIUS = RADIUS_S;
 const double _KIND_ICON_SIZE = 18;
@@ -129,7 +130,10 @@ class ItemThumbnail extends StatelessWidget {
             fit: StackFit.expand,
             children: <Widget>[
               Image(
-                image: ResizeImage(FileImage(File(item.stillPath)), width: THUMBNAIL_DECODE_PX),
+                image: ResizeImage(
+                  FileImage(File(item.stillPath)),
+                  height: THUMBNAIL_DECODE_HEIGHT,
+                ),
                 fit: BoxFit.cover,
                 errorBuilder: (_, _, _) => ColoredBox(
                   color: colors.surfaceContainerHighest,

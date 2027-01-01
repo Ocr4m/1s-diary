@@ -104,7 +104,9 @@ void main() {
     final image = tester.widget<Image>(find.byKey(DAY_STILL_KEY));
     final resized = image.image as ResizeImage;
     expect((resized.imageProvider as FileImage).file.path, stillPath);
-    expect(resized.width, TILE_DECODE_WIDTH);
+    // By height: a landscape still decoded by width would be stretched to fill the upright tile.
+    expect(resized.width, isNull);
+    expect(resized.height, TILE_DECODE_HEIGHT);
     expect(image.fit, BoxFit.cover);
     expect(find.byType(RawImage), findsOneWidget);
     expect(find.byKey(DAY_STILL_LABEL_KEY), findsOneWidget);

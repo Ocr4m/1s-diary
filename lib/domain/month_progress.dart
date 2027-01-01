@@ -111,13 +111,15 @@ MonthPrimaryAction monthPrimaryAction({
   return monthOver ? MonthPrimaryAction.create : MonthPrimaryAction.preview;
 }
 
-/// One thumbnail of the month strip; [stillPath] is set only for filled days.
+/// One thumbnail of the month strip; [stillPath] and [cropX], the side of it the video keeps,
+/// are set only for filled days.
 class StripCell {
-  const StripCell({required this.day, required this.stillPath, required this.phase});
+  const StripCell({required this.day, required this.stillPath, required this.phase, this.cropX});
 
   final int day;
   final String? stillPath;
   final DayPhase phase;
+  final double? cropX;
 }
 
 List<StripCell> monthStrip(MonthPlan plan, LocalDate today) {
@@ -138,6 +140,7 @@ List<StripCell> monthStrip(MonthPlan plan, LocalDate today) {
         day: day.day,
         stillPath: slot == null ? null : plan.items[slot.itemKey]?.stillPath,
         phase: phase,
+        cropX: slot?.cropX,
       ),
     );
   }

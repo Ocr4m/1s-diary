@@ -34,8 +34,9 @@ const String DATE_UNCERTAIN_MARK = '?';
 /// What a day the parent left empty shows under its number.
 const String DAY_LEFT_EMPTY_MARK = '–';
 
-/// Stills are decoded about as wide as a tile is in pixels on a phone.
-const int TILE_DECODE_WIDTH = 160;
+/// Stills are decoded about as high as a tile is in pixels on a sharp screen. By height, since a
+/// tile is upright and filled: a landscape still decoded by width would be stretched and blurry.
+const int TILE_DECODE_HEIGHT = 320;
 
 const Key DAY_HERO_PICTURE_KEY = Key('day-hero-picture');
 
@@ -80,7 +81,7 @@ class _FlyingStill extends StatelessWidget {
     final alignment = stillAlignment(cropX);
     // The tile's small copy is decoded already; it stands in until the sharp one is.
     final small = Image(
-      image: ResizeImage(file, width: TILE_DECODE_WIDTH),
+      image: ResizeImage(file, height: TILE_DECODE_HEIGHT),
       fit: BoxFit.cover,
       alignment: alignment,
       excludeFromSemantics: true,
@@ -271,7 +272,7 @@ class DayTile extends StatelessWidget {
   Widget _still(String path, Widget plainLabel) {
     return Image(
       key: DAY_STILL_KEY,
-      image: ResizeImage(FileImage(File(path)), width: TILE_DECODE_WIDTH),
+      image: ResizeImage(FileImage(File(path)), height: TILE_DECODE_HEIGHT),
       fit: BoxFit.cover,
       alignment: stillAlignment(cropX),
       excludeFromSemantics: true,

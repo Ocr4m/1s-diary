@@ -103,7 +103,7 @@ void main() {
           day: LocalDate(2026, 11, 1),
           itemKey: photo.key,
           startMs: 0,
-          cropX: CENTER_CROP_X,
+          cropX: 0.8,
           origin: SlotOrigin.own,
         ),
       },
@@ -114,6 +114,8 @@ void main() {
 
     expect(cells.map((cell) => cell.day), [for (var day = 1; day <= 9; day++) day]);
     expect(cells.first.stillPath, photo.stillPath);
+    expect(cells.first.cropX, 0.8);
+    expect(cells[1].cropX, isNull);
     expect(cells.first.phase, DayPhase.filled);
     expect(cells[2].phase, DayPhase.leftEmpty);
     expect(cells[2].stillPath, isNull);
