@@ -3,9 +3,8 @@
 A guide for the people who test 1s Diary before it is public. Each language has an invitation
 to send, the steps to join, what to try and how to give feedback.
 
-Fill in the two links once the closed test exists in Play Console: `GROUP_LINK` (the Google
-Group testers join) and `OPT_IN_LINK` (Play Console, Testing, Closed testing, Testers,
-"Join on the web").
+Before sending the joining steps, add the person's Google account to the tester email list in Play
+Console (Testing, Closed testing, Testers); the link only works for accounts on that list.
 
 ## Deutsch
 
@@ -22,8 +21,10 @@ Group testers join) and `OPT_IN_LINK` (Play Console, Testing, Closed testing, Te
 
 ### Mitmachen
 
-1. Tritt mit deinem Google-Konto der Gruppe bei: GROUP_LINK
-2. Öffne den Test-Link und tippe auf „Tester werden“: OPT_IN_LINK
+1. Schick mir die Gmail-Adresse, die du im Play Store auf deinem Gerät nutzt, und warte kurz, bis
+   ich dich eingetragen habe.
+2. Öffne den Test-Link und tippe auf „Tester werden“:
+   https://play.google.com/apps/testing/dev.kidsdiary.app
 3. Installiere 1s Diary über den Play-Store-Link auf derselben Seite. Nimm dasselbe Google-Konto
    wie im Play Store auf deinem Gerät.
 4. Bleib bitte mindestens 14 Tage dabei: App nicht deinstallieren und den Test nicht verlassen.
@@ -64,8 +65,9 @@ Fotos oder Videos deiner Kinder nur, wenn es für ein Problem wirklich nötig is
 
 ### Joining
 
-1. Join the group with your Google account: GROUP_LINK
-2. Open the test link and tap "Become a tester": OPT_IN_LINK
+1. Send me the Gmail address your device's Play Store uses, and wait until I have added you.
+2. Open the test link and tap "Become a tester":
+   https://play.google.com/apps/testing/dev.kidsdiary.app
 3. Install 1s Diary from the Play Store link on the same page, with the same Google account
    your device's Play Store uses.
 4. Please stay in for at least 14 days: don't uninstall the app or leave the test.

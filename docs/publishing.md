@@ -70,9 +70,9 @@ New **personal** developer accounts must run a **closed test with at least 12 te
 for 14 continuous days** before they can apply for production access. This was the rule when this
 list was written. **Re-check the current rule in the Play Console help** before you plan.
 
-- [ ] Create a closed testing track, add testers (email list or Google Group) and upload the AAB.
-  `docs/testers.md` has the invitation, joining steps and feedback paths in German and English;
-  fill in its two links first.
+- [x] Create a closed testing track with a tester email list and upload the AAB (live since
+  2027-01-01). `docs/testers.md` has the invitation, joining steps and feedback paths in German
+  and English.
 - [ ] Testers must accept the invitation (opt in) and stay opted in. Get 12 or a few more.
 - [ ] After 14 continuous days, apply for production access in the Console, answer the questions,
   and wait for Google's review.
