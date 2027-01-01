@@ -10,10 +10,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appTitle => '1s Diary';
-
-  @override
-  String get homeTitleAfterMark => 'Diary';
+  String get appTitle => 'Little Seconds';
 
   @override
   String get homeNewMonth => 'New month';
@@ -367,7 +364,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shareStepShare => 'Tap Share';
 
   @override
-  String get shareStepPickApp => 'Pick 1s Diary';
+  String get shareStepPickApp => 'Pick Little Seconds';
 
   @override
   String get openGooglePhotos => 'Open Google Photos';
@@ -569,7 +566,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get renderSaveFailed =>
-      'Couldn\'t save the video. Check that 1s Diary may access photos and videos, then try again.';
+      'Couldn\'t save the video. Check that Little Seconds may access photos and videos, then try again.';
 
   @override
   String renderSharedOn(String date) {
@@ -624,10 +621,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get busyTitle => 'Please wait';
 
   @override
-  String get busyImporting => '1s Diary is busy importing. Share again when it\'s done.';
+  String get busyImporting => 'Little Seconds is busy importing. Share again when it\'s done.';
 
   @override
-  String get busyRendering => '1s Diary is busy rendering. Share again when it\'s done.';
+  String get busyRendering => 'Little Seconds is busy rendering. Share again when it\'s done.';
 
   @override
   String get receiveTitle => 'Add to diary';
@@ -775,7 +772,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsFeedbackSubtitle => 'Ideas, problems or questions, by email';
 
   @override
-  String get feedbackEmailSubject => 'Feedback on 1s Diary';
+  String get feedbackEmailSubject => 'Feedback on Little Seconds';
 
   @override
   String feedbackEmailBody(String details) {
@@ -831,7 +828,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Nothing is collected, sent or shared, except what you share yourself.';
 
   @override
-  String get privacyNoInternet => '1s Diary has no internet access.';
+  String get privacyNoInternet => 'Little Seconds has no internet access.';
 
   @override
   String get privacyUninstall =>
@@ -849,7 +846,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get tourWelcomeTitle => 'Welcome to 1s Diary';
+  String get tourWelcomeTitle => 'Welcome to Little Seconds';
 
   @override
   String get tourWelcomeBody =>

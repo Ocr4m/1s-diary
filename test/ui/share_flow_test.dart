@@ -473,7 +473,10 @@ void main() {
 
       await receive(tester);
 
-      expect(find.text("1s Diary is busy rendering. Share again when it's done."), findsOneWidget);
+      expect(
+        find.text("Little Seconds is busy rendering. Share again when it's done."),
+        findsOneWidget,
+      );
       expect(find.byType(ShareReceiveScreen), findsNothing);
       expect(importer.imports, isEmpty);
     });

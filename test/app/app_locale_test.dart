@@ -122,7 +122,7 @@ void main() {
 
     final context = tester.element(find.byType(HomeScreen));
     expect(Localizations.localeOf(context).languageCode, 'de');
-    expect(AppLocalizations.of(context).appTitle, '1s Diary');
+    expect(AppLocalizations.of(context).appTitle, 'Little Seconds');
   });
 
   testWidgets('aBritishPhoneGetsBritishDateLabels', (tester) async {

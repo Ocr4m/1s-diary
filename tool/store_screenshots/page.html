@@ -47,6 +47,8 @@
     text-align: center; box-shadow: 0 8px 24px rgba(0, 0, 0, .35); }
   .banner { width: 1024px; height: 500px; position: relative; overflow: hidden; }
   .banner .mark { position: absolute; left: 44px; top: 60px; width: 130px; }
+  .banner b { position: absolute; left: 180px; top: 97px; font-size: 46px; font-weight: 700;
+    color: #FFF; }
   .banner h2 { position: absolute; left: 64px; top: 200px; font-size: 50px; line-height: 1.16;
     white-space: pre-line; }
   .banner p { position: absolute; left: 64px; top: 366px; font-size: 29px; font-weight: 500;
@@ -92,7 +94,7 @@
     screen = `<div class="bar"><i>&#xe16a;</i><b>${T.selected}</b><i>&#xe593;</i></div>
       <div class="grid">${cells}</div>
       <div class="sheet"><p>${T.sheet}</p><div class="apps">
-        <div class="us"><img src="SOURCE/../icon-512.png">1s Diary</div>
+        <div class="us"><img src="SOURCE/../icon-512.png">Little Seconds</div>
         ${app('&#xe3e0;', T.apps[0])}${app('&#xe22a;', T.apps[1])}${app('&#xe0e4;', T.apps[2])}
       </div></div>
       <div class="step" style="left: 290px; top: 460px">1</div>
@@ -102,7 +104,7 @@
   const clip = (name, left, top, turn) => `<img class="clip" src="SOURCE/banner/${name}.jpg"`
     + ` style="left: ${left}px; top: ${top}px; transform: rotate(${turn}deg)">`;
   document.body.innerHTML = shot === 'banner'
-    ? `<div class="banner"><img class="mark" src="SOURCE/../icon-512.png">
+    ? `<div class="banner"><img class="mark" src="SOURCE/../icon-512.png"><b>Little Seconds</b>
         <h2>${T.banner[0]}</h2><p>${T.banner[1]}</p>
         ${clip('20270203', 604, 84, -4)}${clip('20270213', 806, 76, 4)}</div>`
     : `<header><h1>${T[shot]}</h1>${chips}</header><div class="screen">${screen}</div>`;

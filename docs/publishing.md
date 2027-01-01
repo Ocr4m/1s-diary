@@ -1,15 +1,17 @@
-# Publishing 1s Diary on Google Play
+# Publishing Little Seconds on Google Play
 
 A step-by-step checklist. The repo holds the material; the account work, hosting and uploads are
 yours.
 
 ## 1. Before you start
 
-- [ ] **Name check.** "1s Diary" sits close to "One Second Diary" and to 1SE's "1 Second Everyday
-  Diary" in store search. You decided to keep it for now. If it causes trouble (confusion,
-  a complaint), the alternatives you considered are Kidlapse (recommended), Blinklings and Little
-  Seconds. The display name is cheap to change; the package ID `dev.kidsdiary.app` can never
-  change after publishing.
+- [x] **Name check.** The app was called "1s Diary" up to 1.0.3. That sat too close to other
+  rights: "1S" is an EU trademark that also covers phone apps, and the company behind 1 Second
+  Everyday has a "1S" logo registered in the US for video diaries. Since 1.0.4 it is "Little
+  Seconds". The package ID `dev.kidsdiary.app` can never change after publishing, and the
+  repository, website and email addresses keep the old name so that links go on working.
+- [ ] Look for similar trademarks: TMview, "Fuzzy" search for "Little Seconds", class 9, offices
+  EU, DE, AT, CH and US. The exact name had no entries on 2027-01-01.
 - [x] **Play Console account.** Register at https://play.google.com/console (one-time fee of
   $25). Choose "personal" or "organization" honestly; the closed-test rule below applies to new
   personal accounts.

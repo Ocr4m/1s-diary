@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="docs/store/feature-graphic-en.png" alt="1s Diary: one second a day, one film a month. No ads, no account, no internet access." width="820">
+  <img src="docs/store/feature-graphic-en.png" alt="Little Seconds: one second a day, one film a month. No ads, no account, no internet access." width="820">
 </p>
 
-<h1 align="center">1s Diary</h1>
+<h1 align="center">Little Seconds</h1>
 
 <p align="center">
   One second a day for each child, made into a video every month.
@@ -17,12 +17,12 @@
 </p>
 
 <p align="center">
-  <img src="docs/readme/demo.gif" alt="1s Diary demo: a month's calendar, picking the second of a clip in the day editor, the green tick on the checked day, and the finished video of a month" width="300">
+  <img src="docs/readme/demo.gif" alt="Little Seconds demo: a month's calendar, picking the second of a clip in the day editor, the green tick on the checked day, and the finished video of a month" width="300">
 </p>
 
 <p align="center">
   <img src="docs/store/screenshots/en/1_video.png" alt="The finished vertical video of a month" width="160">
-  <img src="docs/store/screenshots/en/2_share.png" alt="Sharing clips from a gallery to 1s Diary" width="160">
+  <img src="docs/store/screenshots/en/2_share.png" alt="Sharing clips from a gallery to Little Seconds" width="160">
   <img src="docs/store/screenshots/en/3_calendar.png" alt="The calendar of a month with its days filled" width="160">
   <img src="docs/store/screenshots/en/4_private.png" alt="No ads, no account, no internet access, no in-app purchases, no permissions" width="160">
   <img src="docs/store/screenshots/en/5_editor.png" alt="Choosing the second of a clip" width="160">
@@ -32,7 +32,7 @@
 
 ---
 
-1s Diary is an Android app that turns the small moments of your children's lives into one short
+Little Seconds is an Android app that turns the small moments of your children's lives into one short
 video every month. Share the month's photos and videos into the app, and it puts each one on the
 day it was recorded, picks a lively second from every clip and joins the seconds into a
 1080×1920 video with a date label. Everything happens on the phone.
@@ -41,7 +41,7 @@ day it was recorded, picks a lively second from every clip and joins the seconds
 
 - **One diary per child.** Each child has their own days, months and videos.
 - **Bring clips in from any app.** Google Photos, the gallery, WhatsApp: tap *Share* and choose
-  1s Diary. Motion photos count as clips.
+  Little Seconds. Motion photos count as clips.
 - **Dates found automatically.** Items land on the day they were captured. When a date can only be
   guessed (for example from a WhatsApp file name), the item is marked as uncertain.
 - **A calendar of the month.** See at a glance which days are filled, open or still to come. A
@@ -55,7 +55,7 @@ day it was recorded, picks a lively second from every clip and joins the seconds
 
 ## Privacy
 
-1s Diary needs **no Android permissions at all**, not even internet access. There is no account,
+Little Seconds needs **no Android permissions at all**, not even internet access. There is no account,
 no analytics, no ads and no tracking. Clips, months and children's names stay in the app's private
 storage on the phone; only what you share yourself leaves the app. See the
 [privacy policy](https://ocr4m.github.io/1s-diary/privacy/).
@@ -130,6 +130,6 @@ opening a pull request, and add tests for changed behaviour.
 
 ## License
 
-1s Diary is free software, licensed under the [GNU General Public License v3.0](LICENSE).
+Little Seconds is free software, licensed under the [GNU General Public License v3.0](LICENSE).
 
 Copyright © 2026 Ocr4m

@@ -1,10 +1,19 @@
 # Changelog
 
-All notable changes to 1s Diary. The format follows
+All notable changes to Little Seconds, called 1s Diary up to 1.0.3. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/). The release workflow publishes the section of the
 tagged version as the GitHub release notes; the short Play Store notes are in
 `docs/store/whatsnew/`.
+
+## [1.0.4] - 2027-01-01
+
+### Changed
+
+- The app is now called Little Seconds and has a new icon, a smiling stopwatch. Your children,
+  months and clips stay as they are.
+- Videos you save to your device go into a new album, "Little Seconds". Videos saved earlier stay
+  in the album "1s Diary".
 
 ## [1.0.3] - 2027-01-01
 

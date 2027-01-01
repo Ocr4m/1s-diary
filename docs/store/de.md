@@ -2,7 +2,7 @@
 
 ## Title
 
-1s Diary
+Little Seconds
 
 ## Short description
 
@@ -10,17 +10,17 @@ Eine Sekunde pro Tag, ein Film pro Monat. Ohne Werbung, Konto und Internet.
 
 ## Full description
 
-1s Diary macht aus den kleinen Momenten im Leben deiner Kinder jeden Monat ein kurzes Video.
+Little Seconds macht aus den kleinen Momenten im Leben deiner Kinder jeden Monat ein kurzes Video.
 
-Du wählst aus jedem Tag eine Sekunde, und 1s Diary fügt die Sekunden eines Monats zu einem Video
+Du wählst aus jedem Tag eine Sekunde, und Little Seconds fügt die Sekunden eines Monats zu einem Video
 zusammen. Behalte es als Erinnerung oder teile es mit der Familie.
 
 KEINE WERBUNG, KEINE KÄUFE, KEIN KONTO, KEINE BERECHTIGUNGEN
 - Keine Werbung und kein Tracking.
-- Keine In-App-Käufe und kein Abo. 1s Diary ist kostenlos, und nichts ist gesperrt.
+- Keine In-App-Käufe und kein Abo. Little Seconds ist kostenlos, und nichts ist gesperrt.
 - Kein Konto und keine Anmeldung.
 - Kein Internetzugriff: Die Videos deiner Kinder können nirgendwohin hochgeladen werden.
-- Keine Berechtigungen: 1s Diary sieht nur die Fotos und Videos, die du mit der App teilst.
+- Keine Berechtigungen: Little Seconds sieht nur die Fotos und Videos, die du mit der App teilst.
 - Kein Wasserzeichen auf deinen Videos.
 - Open Source: Jeder kann all das im Code nachprüfen.
 
@@ -31,7 +31,7 @@ Du kannst so viele Kinder anlegen, wie du möchtest.
 CLIPS AUS DEINER GALERIE TEILEN
 1. Öffne deine Galerie, Google Fotos oder WhatsApp und wähle Fotos und Videos aus.
 2. Tippe auf „Teilen“.
-3. Wähle 1s Diary.
+3. Wähle Little Seconds.
 Das klappt aus jeder App, die Fotos oder Videos teilen kann.
 
 GEMACHT FÜR HOCHFORMAT
@@ -39,7 +39,7 @@ Der fertige Film ist im Hochformat (9:16), genau richtig fürs Smartphone. Hochk
 Clips und Fotos passen am besten. Bei Querformat wählst du, welcher Ausschnitt zu sehen ist.
 
 DAS DATUM ERKENNT SICH VON SELBST
-1s Diary liest das Aufnahmedatum jedes Fotos und Videos und legt es auf den richtigen Tag. Wenn
+Little Seconds liest das Aufnahmedatum jedes Fotos und Videos und legt es auf den richtigen Tag. Wenn
 ein Datum nur geschätzt werden kann, zum Beispiel aus dem Dateinamen einer WhatsApp-Datei, wird
 der Eintrag als unsicher markiert. Du kannst ihn jederzeit auf den richtigen Tag verschieben.
 
@@ -50,14 +50,14 @@ EINFACH ZU BEDIENEN
 - Eine kurze Tour zeigt dir beim ersten Öffnen das Wichtigste.
 
 DEINE DATEN BLEIBEN AUF DEINEM GERÄT
-Alles wird nur auf deinem Gerät gespeichert. Es gibt kein Konto und keine Anmeldung. 1s Diary hat
+Alles wird nur auf deinem Gerät gespeichert. Es gibt kein Konto und keine Anmeldung. Little Seconds hat
 keine Internetberechtigung, funktioniert also komplett offline, und nichts wird irgendwohin
 gesendet. Wenn du die App deinstallierst, wird alles gelöscht, was sie gespeichert hat. Videos, die
 du in deiner Galerie gespeichert oder geteilt hast, bleiben dort, wo du sie abgelegt hast. Nur was
 du selbst teilst, verlässt die App.
 
 DEUTSCH UND ENGLISCH
-1s Diary folgt der Sprache deines Geräts und spricht Deutsch und Englisch. In den Einstellungen
+Little Seconds folgt der Sprache deines Geräts und spricht Deutsch und Englisch. In den Einstellungen
 kannst du die Sprache umstellen.
 
 Fang heute an. In einem Jahr hast du zwölf kurze Filme über das Jahr, in dem deine Kinder

@@ -90,14 +90,8 @@ abstract class AppLocalizations {
   /// The app's name, shown in the app bar and the task switcher.
   ///
   /// In en, this message translates to:
-  /// **'1s Diary'**
+  /// **'Little Seconds'**
   String get appTitle;
-
-  /// The home title after the app icon, which stands for "1s": together they read as the app's name, so it stays "Diary" in every language.
-  ///
-  /// In en, this message translates to:
-  /// **'Diary'**
-  String get homeTitleAfterMark;
 
   /// No description provided for @homeNewMonth.
   ///
@@ -648,7 +642,7 @@ abstract class AppLocalizations {
   /// No description provided for @shareStepPickApp.
   ///
   /// In en, this message translates to:
-  /// **'Pick 1s Diary'**
+  /// **'Pick Little Seconds'**
   String get shareStepPickApp;
 
   /// No description provided for @openGooglePhotos.
@@ -1014,7 +1008,7 @@ abstract class AppLocalizations {
   /// No description provided for @renderSaveFailed.
   ///
   /// In en, this message translates to:
-  /// **'Couldn\'t save the video. Check that 1s Diary may access photos and videos, then try again.'**
+  /// **'Couldn\'t save the video. Check that Little Seconds may access photos and videos, then try again.'**
   String get renderSaveFailed;
 
   /// No description provided for @renderSharedOn.
@@ -1104,13 +1098,13 @@ abstract class AppLocalizations {
   /// No description provided for @busyImporting.
   ///
   /// In en, this message translates to:
-  /// **'1s Diary is busy importing. Share again when it\'s done.'**
+  /// **'Little Seconds is busy importing. Share again when it\'s done.'**
   String get busyImporting;
 
   /// No description provided for @busyRendering.
   ///
   /// In en, this message translates to:
-  /// **'1s Diary is busy rendering. Share again when it\'s done.'**
+  /// **'Little Seconds is busy rendering. Share again when it\'s done.'**
   String get busyRendering;
 
   /// No description provided for @receiveTitle.
@@ -1320,7 +1314,7 @@ abstract class AppLocalizations {
   /// No description provided for @feedbackEmailSubject.
   ///
   /// In en, this message translates to:
-  /// **'Feedback on 1s Diary'**
+  /// **'Feedback on Little Seconds'**
   String get feedbackEmailSubject;
 
   /// No description provided for @feedbackEmailBody.
@@ -1410,7 +1404,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacyNoInternet.
   ///
   /// In en, this message translates to:
-  /// **'1s Diary has no internet access.'**
+  /// **'Little Seconds has no internet access.'**
   String get privacyNoInternet;
 
   /// No description provided for @privacyUninstall.
@@ -1440,7 +1434,7 @@ abstract class AppLocalizations {
   /// No description provided for @tourWelcomeTitle.
   ///
   /// In en, this message translates to:
-  /// **'Welcome to 1s Diary'**
+  /// **'Welcome to Little Seconds'**
   String get tourWelcomeTitle;
 
   /// No description provided for @tourWelcomeBody.

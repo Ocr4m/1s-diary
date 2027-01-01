@@ -25,7 +25,7 @@ step in Play Console.
 5. Tag and push the tag:
 
    ```
-   git tag -a v1.2.3 -m "1s Diary 1.2.3"
+   git tag -a v1.2.3 -m "Little Seconds 1.2.3"
    git push origin v1.2.3
    ```
 
@@ -73,7 +73,7 @@ How access is set up (since 2027-01-01), in case it has to be redone:
 
 1. Google Cloud Console: a project with the "Google Play Android Developer API" enabled, and in it
    a service account without any cloud roles and a JSON key for it.
-2. Play Console, Users and permissions: the service account's email is invited for 1s Diary only,
+2. Play Console, Users and permissions: the service account's email is invited for Little Seconds only,
    with the right to release to testing tracks. It can't release to production.
 3. The JSON is the `PLAY_SERVICE_ACCOUNT_JSON` secret in the release environment; no other copy is
    kept. To replace the key, create a new one, update the secret and delete the old key.

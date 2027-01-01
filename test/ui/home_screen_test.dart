@@ -167,15 +167,14 @@ void main() {
     return tester.widget<MonthCalendarScreen>(find.byType(MonthCalendarScreen)).monthId;
   }
 
-  testWidgets('theTitleDrawsTheAppIconInPlaceOf1s', (tester) async {
+  testWidgets('theTitleDrawsTheAppIconBesideTheName', (tester) async {
     final semantics = tester.ensureSemantics();
     await pumpHome(tester);
 
     expect(find.byType(AppMark), findsWidgets);
-    expect(find.text('Diary'), findsWidgets);
-    expect(find.text('1s Diary'), findsNothing);
-    // A screen reader still hears the app's name.
-    expect(find.bySemanticsLabel('1s Diary'), findsWidgets);
+    expect(find.text('Little Seconds'), findsWidgets);
+    // A screen reader hears the app's name.
+    expect(find.bySemanticsLabel('Little Seconds'), findsWidgets);
     semantics.dispose();
   });
 

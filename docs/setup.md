@@ -16,7 +16,7 @@ talks to Google.
 
 ## Using the app
 
-Select photos and videos in Google Photos, tap Share, choose **1s Diary** and then the child they
+Select photos and videos in Google Photos, tap Share, choose **Little Seconds** and then the child they
 are for. The app sorts the items into months by their capture date. The add button inside the app
 only shows this hint and opens Google Photos.
 

@@ -253,7 +253,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(exporter.saved, <(int, String)>[(MONTH_ID, OUTPUT_PATH)]);
-    expect(find.text("Saved to your device (album '1s Diary')"), findsOneWidget);
+    expect(find.text("Saved to your device (album 'Little Seconds')"), findsOneWidget);
   });
 
   testWidgets('exportFailureShowsMessage', (tester) async {
@@ -606,7 +606,7 @@ void main() {
       await tester.pumpAndSettle();
     });
 
-    expect(find.text("Saved to your device (album '1s Diary')"), findsOneWidget);
+    expect(find.text("Saved to your device (album 'Little Seconds')"), findsOneWidget);
     expect(logged.single, contains('disk I/O error'));
   });
 

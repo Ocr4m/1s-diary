@@ -2,7 +2,7 @@
 
 ## Title
 
-1s Diary
+Little Seconds
 
 ## Short description
 
@@ -10,17 +10,17 @@ One second a day, one film a month. No ads, no account, no internet.
 
 ## Full description
 
-1s Diary turns the small moments of your children's lives into one short video every month.
+Little Seconds turns the small moments of your children's lives into one short video every month.
 
-Pick one second from each day, and 1s Diary joins the seconds of a month into a single video. Keep
+Pick one second from each day, and Little Seconds joins the seconds of a month into a single video. Keep
 it as a memory, or share it with the family.
 
 NO ADS, NO PURCHASES, NO ACCOUNT, NO PERMISSIONS
 - No ads and no tracking.
-- No in-app purchases and no subscription. 1s Diary is free, and nothing is locked.
+- No in-app purchases and no subscription. Little Seconds is free, and nothing is locked.
 - No account and no sign-in.
 - No internet access: your children's videos can't be uploaded anywhere.
-- No permissions: 1s Diary only ever sees the photos and videos you share to it.
+- No permissions: Little Seconds only ever sees the photos and videos you share to it.
 - No watermark on your videos.
 - Open source: anyone can check all of this in the code.
 
@@ -31,7 +31,7 @@ videos. Add as many children as you like.
 SHARE CLIPS IN FROM YOUR GALLERY
 1. Open your gallery, Google Photos or WhatsApp and select photos and videos.
 2. Tap Share.
-3. Choose 1s Diary.
+3. Choose Little Seconds.
 It works from any app that can share photos or videos.
 
 MADE FOR VERTICAL VIDEO
@@ -39,7 +39,7 @@ The finished film is vertical (9:16), just right for phones. Clips and photos ta
 best. For landscape ones you choose which part to show.
 
 DATES ARE FOUND AUTOMATICALLY
-1s Diary reads the capture date of each photo or video and puts it on the right day. When a date
+Little Seconds reads the capture date of each photo or video and puts it on the right day. When a date
 can only be guessed, for example from a WhatsApp file name, the item is marked as uncertain. You
 can move it to the correct day at any time.
 
@@ -50,13 +50,13 @@ SIMPLE TO USE
 - A short tour shows you the essentials the first time you open the app.
 
 YOUR DATA STAYS ON YOUR DEVICE
-Everything is stored on your device, nothing else. There is no account and no sign-in. 1s Diary has
+Everything is stored on your device, nothing else. There is no account and no sign-in. Little Seconds has
 no internet permission, so it works fully offline and nothing is sent anywhere. Uninstalling the
 app deletes everything it stored. Videos you saved to your gallery or shared stay where you put
 them. Only what you share yourself leaves the app.
 
 ENGLISH AND GERMAN
-1s Diary follows your device's language and speaks English and German. You can switch the language
+Little Seconds follows your device's language and speaks English and German. You can switch the language
 in Settings.
 
 Start today. A year from now you will have twelve short films of the year your children grew up.
@@ -67,7 +67,7 @@ Five phone screenshots, 1440 x 2560 (9:16), each with a headline. Google recomme
 at least four in 9:16 or 16:9. Made by `tool/make_store_screenshots.sh`:
 
 1. Video: the finished vertical video of a month.
-2. Share: select in a gallery, tap Share, choose 1s Diary. A drawn, neutral gallery.
+2. Share: select in a gallery, tap Share, choose Little Seconds. A drawn, neutral gallery.
 3. Calendar: a month with its days filled.
 4. Private: no ads, no account, no internet access, no in-app purchases, no permissions.
 5. Editor: choosing the second of a clip.
@@ -76,7 +76,7 @@ at least four in 9:16 or 16:9. Made by `tool/make_store_screenshots.sh`:
 
 1024 x 500 px, PNG without transparency, made by `tool/make_store_screenshots.sh`.
 
-- Background: the app's warm orange (#D96A3F), with the "1s" mark.
+- Background: the app's warm orange (#D96A3F), with the smiling stopwatch and the name.
 - Left: "One second a day. One film a month." and "No ads, no account, no internet access".
 - Right: two clips from the demo diary.
 - No ratings, no store badges, no competitor names, and not the word "free", as Google asks.

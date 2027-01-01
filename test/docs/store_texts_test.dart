@@ -36,7 +36,7 @@ void main() {
     for (final file in files) {
       final text = File(file).readAsStringSync();
 
-      expect(section(text, 'Title'), '1s Diary', reason: file);
+      expect(section(text, 'Title'), 'Little Seconds', reason: file);
       expect(section(text, 'Title').length, lessThanOrEqualTo(TITLE_LIMIT), reason: file);
       final short = section(text, 'Short description');
       expect(short, isNotEmpty, reason: file);

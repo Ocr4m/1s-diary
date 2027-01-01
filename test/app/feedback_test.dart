@@ -24,7 +24,7 @@ void main() {
   test('feedbackCarriesTheVersionAndTheDevice', () {
     final email = feedbackEmail(en, version: '1.0.0 (10000)', device: PIXEL);
 
-    expect(email.body, contains('1s Diary 1.0.0 (10000)'));
+    expect(email.body, contains('Little Seconds 1.0.0 (10000)'));
     expect(email.body, contains('Android 17 (API 37)'));
     expect(email.body, contains('Google Pixel 10a'));
   });
@@ -42,7 +42,7 @@ void main() {
 
     expect(email.body, isNot(contains('null')));
     expect(email.body, isNot(contains('Android')));
-    expect(email.body, contains('1s Diary'));
+    expect(email.body, contains('Little Seconds'));
   });
 
   test('germanFeedbackReadsInGerman', () {

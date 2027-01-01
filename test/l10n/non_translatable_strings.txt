@@ -2,10 +2,7 @@
 # line. Blank lines and lines starting with # are ignored.
 
 # The app's name is the same in every language.
-1s Diary
-
-# The "1s" in the app's mark (logo), drawn as text.
-1s
+Little Seconds
 
 # Identifiers that look like words: hero tags, busy-work names, storage keys, route names and
 # the platform channel name. None of them reaches the screen.
@@ -45,3 +42,6 @@ https://ocr4m.github.io/1s-diary/privacy/
 
 # The feedback address (lib/app/feedback.dart); the same in every language.
 1sdiary.app@gmail.com
+
+# The smile of the app's icon, as SVG path data (lib/ui/app_mark.dart).
+M46.4,61 C48.4,66.7 59.6,66.7 61.6,61

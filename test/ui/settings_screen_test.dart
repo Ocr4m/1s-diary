@@ -64,7 +64,7 @@ void main() {
       ],
     );
     PackageInfo.setMockInitialValues(
-      appName: '1s Diary',
+      appName: 'Little Seconds',
       packageName: 'dev.kidsdiary.app',
       version: '1.2.3',
       buildNumber: '45',
@@ -176,7 +176,7 @@ void main() {
     final email = appChannel.sentEmails.single;
     expect(email.to, '1sdiary.app@gmail.com');
     expect(email.subject, en.feedbackEmailSubject);
-    expect(email.body, contains('1s Diary 1.2.3 (45)'));
+    expect(email.body, contains('Little Seconds 1.2.3 (45)'));
     expect(email.body, contains('Android 17 (API 37)'));
     expect(email.body, contains('Google Pixel 10a'));
     expect(find.byType(SnackBar), findsNothing);
@@ -214,13 +214,13 @@ void main() {
     await tapText(tester, en.settingsAbout);
 
     expect(find.byType(AboutScreen), findsOneWidget);
-    expect(find.text('1s Diary'), findsWidgets);
+    expect(find.text('Little Seconds'), findsWidgets);
     expect(find.text(en.aboutVersion('1.2.3 (45)')), findsOneWidget);
 
     await tapText(tester, en.aboutLicenses);
 
     expect(find.byType(LicensePage), findsOneWidget);
-    expect(find.text('1s Diary'), findsWidgets);
+    expect(find.text('Little Seconds'), findsWidgets);
     expect(find.text('1.2.3 (45)'), findsOneWidget);
   });
 

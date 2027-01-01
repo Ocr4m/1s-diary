@@ -602,8 +602,8 @@ class _NewMonthDialogState extends State<NewMonthDialog> {
   }
 }
 
-/// The app's name with its icon in place of "1s": the icon is the "1s", drawn at the title's
-/// own size, so it grows and shrinks with the collapsing bar and the font size.
+/// The app's icon and name. The icon is drawn at the title's own size, so it grows and shrinks
+/// with the collapsing bar and the font size.
 class _HomeTitle extends StatelessWidget {
   const _HomeTitle();
 
@@ -625,7 +625,7 @@ class _HomeTitle extends StatelessWidget {
         children: <Widget>[
           AppMark(size: markSize),
           SizedBox(width: markSize * _GAP_TO_MARK),
-          Flexible(child: Text(l10n.homeTitleAfterMark, overflow: TextOverflow.ellipsis)),
+          Flexible(child: Text(l10n.appTitle, overflow: TextOverflow.ellipsis)),
         ],
       ),
     );

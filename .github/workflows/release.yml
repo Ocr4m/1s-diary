@@ -176,4 +176,4 @@ jobs:
             echo "::error::CHANGELOG.md has no notes for $VERSION"
             exit 1
           fi
-          gh release create "$TAG" --verify-tag --title "1s Diary $VERSION" --notes-file "$notes"
+          gh release create "$TAG" --verify-tag --title "Little Seconds $VERSION" --notes-file "$notes"

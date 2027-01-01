@@ -1,12 +1,8 @@
 {
   "@@locale": "en",
-  "appTitle": "1s Diary",
+  "appTitle": "Little Seconds",
   "@appTitle": {
     "description": "The app's name, shown in the app bar and the task switcher."
-  },
-  "homeTitleAfterMark": "Diary",
-  "@homeTitleAfterMark": {
-    "description": "The home title after the app icon, which stands for \"1s\": together they read as the app's name, so it stays \"Diary\" in every language."
   },
   "homeNewMonth": "New month",
   "homeLoadError": "Couldn't load your months.",
@@ -264,7 +260,7 @@
   "shareHint": "Photos and videos come in from other apps. Open your Gallery, Google Photos or WhatsApp, then:",
   "shareStepSelect": "Select photos and videos",
   "shareStepShare": "Tap Share",
-  "shareStepPickApp": "Pick 1s Diary",
+  "shareStepPickApp": "Pick Little Seconds",
   "openGooglePhotos": "Open Google Photos",
   "googlePhotosMissing": "Google Photos isn't installed.",
   "dayEmpty": "No photo or video this day – borrow one",
@@ -374,7 +370,7 @@
   "renderNoRoom": "Couldn't make room for the video. Free some space and try again.",
   "renderUnrenderable": "This month can't be rendered: a video file is missing. Share the month's videos again.",
   "renderShareFailed": "Couldn't open the share sheet. Please try again.",
-  "renderSaveFailed": "Couldn't save the video. Check that 1s Diary may access photos and videos, then try again.",
+  "renderSaveFailed": "Couldn't save the video. Check that Little Seconds may access photos and videos, then try again.",
   "renderSharedOn": "Shared on {date}",
   "@renderSharedOn": {
     "placeholders": {
@@ -430,8 +426,8 @@
     }
   },
   "busyTitle": "Please wait",
-  "busyImporting": "1s Diary is busy importing. Share again when it's done.",
-  "busyRendering": "1s Diary is busy rendering. Share again when it's done.",
+  "busyImporting": "Little Seconds is busy importing. Share again when it's done.",
+  "busyRendering": "Little Seconds is busy rendering. Share again when it's done.",
   "receiveTitle": "Add to diary",
   "receiveWait": "Adding the items… please wait",
   "receiveChoose": "{count, plural, one{Add {count} item for} other{Add {count} items for}}",
@@ -537,7 +533,7 @@
   "settingsStorage": "Storage",
   "settingsFeedback": "Send feedback",
   "settingsFeedbackSubtitle": "Ideas, problems or questions, by email",
-  "feedbackEmailSubject": "Feedback on 1s Diary",
+  "feedbackEmailSubject": "Feedback on Little Seconds",
   "feedbackEmailBody": "\n\n\n---\nWrite above the line. These details help with problems; you can delete them:\n{details}",
   "@feedbackEmailBody": {
     "placeholders": {
@@ -590,7 +586,7 @@
   "privacyTitle": "Privacy policy",
   "privacyStaysOnPhone": "Your photos and videos stay on this device.",
   "privacyNothingCollected": "Nothing is collected, sent or shared, except what you share yourself.",
-  "privacyNoInternet": "1s Diary has no internet access.",
+  "privacyNoInternet": "Little Seconds has no internet access.",
   "privacyUninstall": "Uninstalling the app deletes everything it stored. Videos you saved to your gallery or shared stay where you put them.",
   "tourSkip": "Skip",
   "tourNext": "Next",
@@ -605,7 +601,7 @@
       }
     }
   },
-  "tourWelcomeTitle": "Welcome to 1s Diary",
+  "tourWelcomeTitle": "Welcome to Little Seconds",
   "tourWelcomeBody": "One second a day, one vertical video a month – for each of your children.",
   "tourShareTitle": "Share photos & videos in",
   "tourShareBody": "Photos and videos come in from other apps: share them from your Gallery, Google Photos or WhatsApp.\n\nVertical clips fit best. For landscape ones you choose the part to show.",

@@ -7,7 +7,7 @@ import 'package:gal/gal.dart';
 import 'package:intl/intl.dart';
 
 /// Album the gallery save puts the monthly videos into.
-const String GALLERY_ALBUM = '1s Diary';
+const String GALLERY_ALBUM = 'Little Seconds';
 
 const String _VIDEO_MIME_TYPE = 'video/mp4';
 
@@ -35,7 +35,7 @@ abstract class VideoSharer {
   Future<void> saveToGallery(File video);
 }
 
-/// Shares through Android's share sheet, opened by `MainActivity` so it can leave 1s Diary
+/// Shares through Android's share sheet, opened by `MainActivity` so it can leave Little Seconds
 /// itself out (the app accepts shared videos), and saves through `gal`.
 class PlatformVideoSharer implements VideoSharer {
   const PlatformVideoSharer();

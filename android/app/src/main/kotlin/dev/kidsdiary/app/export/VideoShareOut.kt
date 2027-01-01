@@ -13,7 +13,7 @@ import java.io.File
 import java.io.IOException
 
 /**
- * Opens Android's share sheet for a rendered month video, leaving 1s Diary out: it accepts shared
+ * Opens Android's share sheet for a rendered month video, leaving Little Seconds out: it accepts shared
  * videos, so the sheet would offer it its own video. Answers "shared" once the parent picked an
  * app and "dismissed" when the sheet closed without one.
  */
