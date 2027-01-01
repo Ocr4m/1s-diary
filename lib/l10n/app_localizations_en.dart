@@ -35,7 +35,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeFirstMonthHint =>
-      'Select photos and videos in your Gallery, Google Photos or WhatsApp and share them to 1s Diary.';
+      'Photos and videos come in from other apps. Open your Gallery, Google Photos or WhatsApp, then:';
 
   @override
   String get homeMonthOptionsTooltip => 'Month options';
@@ -353,7 +353,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get shareHint =>
-      'Select items in your Gallery, Google Photos or WhatsApp and share them to 1s Diary.';
+      'Photos and videos come in from other apps. Open your Gallery, Google Photos or WhatsApp, then:';
+
+  @override
+  String get shareStepSelect => 'Select photos and videos';
+
+  @override
+  String get shareStepShare => 'Tap Share';
+
+  @override
+  String get shareStepPickApp => 'Pick 1s Diary';
 
   @override
   String get openGooglePhotos => 'Open Google Photos';
@@ -840,7 +849,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tourShareBody =>
-      'In your Gallery, Google Photos or WhatsApp: select items → Share → 1s Diary.';
+      'Photos and videos come in from other apps: share them from your Gallery, Google Photos or WhatsApp.';
 
   @override
   String get tourChildTitle => 'Pick the child';

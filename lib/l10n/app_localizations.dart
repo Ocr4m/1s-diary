@@ -138,7 +138,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeFirstMonthHint.
   ///
   /// In en, this message translates to:
-  /// **'Select photos and videos in your Gallery, Google Photos or WhatsApp and share them to 1s Diary.'**
+  /// **'Photos and videos come in from other apps. Open your Gallery, Google Photos or WhatsApp, then:'**
   String get homeFirstMonthHint;
 
   /// No description provided for @homeMonthOptionsTooltip.
@@ -624,8 +624,26 @@ abstract class AppLocalizations {
   /// No description provided for @shareHint.
   ///
   /// In en, this message translates to:
-  /// **'Select items in your Gallery, Google Photos or WhatsApp and share them to 1s Diary.'**
+  /// **'Photos and videos come in from other apps. Open your Gallery, Google Photos or WhatsApp, then:'**
   String get shareHint;
+
+  /// No description provided for @shareStepSelect.
+  ///
+  /// In en, this message translates to:
+  /// **'Select photos and videos'**
+  String get shareStepSelect;
+
+  /// No description provided for @shareStepShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap Share'**
+  String get shareStepShare;
+
+  /// No description provided for @shareStepPickApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick 1s Diary'**
+  String get shareStepPickApp;
 
   /// No description provided for @openGooglePhotos.
   ///
@@ -1428,7 +1446,7 @@ abstract class AppLocalizations {
   /// No description provided for @tourShareBody.
   ///
   /// In en, this message translates to:
-  /// **'In your Gallery, Google Photos or WhatsApp: select items → Share → 1s Diary.'**
+  /// **'Photos and videos come in from other apps: share them from your Gallery, Google Photos or WhatsApp.'**
   String get tourShareBody;
 
   /// No description provided for @tourChildTitle.

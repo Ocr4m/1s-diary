@@ -29,15 +29,10 @@ Future<void> runReportingFailure(
 /// A friendly "nothing here yet" with one clear next [action]. Sized to its content, so callers
 /// centre it or put it into a scrolling column.
 class EmptyState extends StatelessWidget {
-  const EmptyState({
-    super.key,
-    required this.icon,
-    required this.title,
-    required this.message,
-    this.action,
-  });
+  const EmptyState({super.key, this.icon, required this.title, required this.message, this.action});
 
-  final IconData icon;
+  /// Left out where [action] brings its own pictures.
+  final IconData? icon;
   final String title;
   final String message;
   final Widget? action;
@@ -46,20 +41,23 @@ class EmptyState extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
+    final icon = this.icon;
     final action = this.action;
     return Padding(
       padding: const EdgeInsets.all(SPACE_L),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
-          DecoratedBox(
-            decoration: BoxDecoration(color: colors.primaryContainer, shape: BoxShape.circle),
-            child: Padding(
-              padding: const EdgeInsets.all(SPACE_L),
-              child: Icon(icon, size: _ILLUSTRATION_ICON_SIZE, color: colors.onPrimaryContainer),
+          if (icon != null) ...<Widget>[
+            DecoratedBox(
+              decoration: BoxDecoration(color: colors.primaryContainer, shape: BoxShape.circle),
+              child: Padding(
+                padding: const EdgeInsets.all(SPACE_L),
+                child: Icon(icon, size: _ILLUSTRATION_ICON_SIZE, color: colors.onPrimaryContainer),
+              ),
             ),
-          ),
-          const SizedBox(height: SPACE_L),
+            const SizedBox(height: SPACE_L),
+          ],
           Text(title, style: theme.textTheme.headlineSmall, textAlign: TextAlign.center),
           const SizedBox(height: SPACE_S),
           Text(

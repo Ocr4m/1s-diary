@@ -2,6 +2,7 @@ import 'package:app/app/providers.dart';
 import 'package:app/app/theme.dart';
 import 'package:app/l10n/app_localizations.dart';
 import 'package:app/ui/motion.dart';
+import 'package:app/ui/share_steps.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -11,6 +12,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 Future<void> showShareHint(BuildContext context) {
   return showModalBottomSheet<void>(
     context: context,
+    // As high as the steps need: by default a sheet stops at about half the screen.
+    isScrollControlled: true,
     sheetAnimationStyle: sheetAnimation(context),
     builder: (_) => const _ShareHintSheet(),
   );
@@ -22,7 +25,7 @@ class _ShareHintSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SafeArea(
-      child: Padding(
+      child: SingleChildScrollView(
         padding: const EdgeInsets.all(SPACE_L),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -32,6 +35,8 @@ class _ShareHintSheet extends StatelessWidget {
               AppLocalizations.of(context).shareHint,
               style: Theme.of(context).textTheme.bodyLarge,
             ),
+            const SizedBox(height: SPACE_L),
+            const ShareSteps(),
             const SizedBox(height: SPACE_L),
             OpenGooglePhotosButton(
               crossAxisAlignment: CrossAxisAlignment.stretch,

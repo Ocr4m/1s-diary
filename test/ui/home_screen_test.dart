@@ -11,6 +11,7 @@ import 'package:app/ui/month_strip.dart';
 import 'package:app/ui/month_title_hero.dart';
 import 'package:app/ui/month_calendar_screen.dart';
 import 'package:app/ui/settings_screen.dart';
+import 'package:app/ui/share_steps.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -359,6 +360,7 @@ void main() {
     expect(find.text(en.homeFirstMonthHint), findsOneWidget);
     expect(find.textContaining('Choose a month'), findsNothing);
     expect(find.byType(FloatingActionButton), findsNothing);
+    await tester.ensureVisible(find.text('New month'));
     await tester.tap(find.text('New month'));
     await tester.pumpAndSettle();
     expect(inDialog('October 2026'), findsOneWidget);
@@ -380,6 +382,7 @@ void main() {
     repository = FakeMonthRepository(children: const <Child>[FIRST_CHILD]);
     await pumpHome(tester);
 
+    expect(find.byType(ShareSteps), findsOneWidget);
     final hint = tester.widget<Text>(find.text(en.homeFirstMonthHint)).data!;
     for (final source in <String>['Gallery', 'Google Photos', 'WhatsApp']) {
       expect(hint, contains(source));

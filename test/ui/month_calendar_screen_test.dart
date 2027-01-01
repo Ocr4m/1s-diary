@@ -14,6 +14,7 @@ import 'package:app/ui/day_status_colors.dart';
 import 'package:app/ui/day_tile.dart';
 import 'package:app/ui/home_screen.dart';
 import 'package:app/ui/month_calendar_screen.dart';
+import 'package:app/ui/share_steps.dart';
 import 'package:app/ui/render_screen.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -690,6 +691,7 @@ void main() {
 
     await openMenuItem(tester, 'Add more items');
 
+    expect(find.byType(ShareSteps), findsOneWidget);
     final hint = tester.widget<Text>(find.text(en.shareHint)).data!;
     for (final source in <String>['Gallery', 'Google Photos', 'WhatsApp']) {
       expect(hint, contains(source));

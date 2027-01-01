@@ -16,6 +16,7 @@ import 'package:app/ui/month_state_pill.dart';
 import 'package:app/ui/month_title_hero.dart';
 import 'package:app/ui/month_strip.dart';
 import 'package:app/ui/share_hint_sheet.dart';
+import 'package:app/ui/share_steps.dart';
 import 'package:app/ui/states.dart';
 import 'package:app/ui/undo_snack_bar.dart';
 import 'package:material_ui/material_ui.dart';
@@ -126,12 +127,13 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     if (overviewList.isEmpty) {
       return _centered(
         EmptyState(
-          icon: Icons.video_library_outlined,
           title: l10n.homeFirstMonthTitle,
           message: l10n.homeFirstMonthHint,
           action: Column(
             mainAxisSize: MainAxisSize.min,
             children: <Widget>[
+              const ShareSteps(),
+              const SizedBox(height: SPACE_L),
               const OpenGooglePhotosButton(),
               const SizedBox(height: SPACE_S),
               TextButton.icon(

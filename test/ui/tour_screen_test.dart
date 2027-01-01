@@ -2,6 +2,7 @@ import 'package:app/app/providers.dart';
 import 'package:app/data/month_repository.dart';
 import 'package:app/ui/children_screen.dart';
 import 'package:app/ui/home_screen.dart';
+import 'package:app/ui/share_steps.dart';
 import 'package:app/ui/tour_screen.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -63,9 +64,17 @@ void main() {
     await pumpTour(tester);
     await next(tester);
 
+    expect(find.byType(ShareSteps), findsOneWidget);
     for (final source in <String>['Gallery', 'Google Photos', 'WhatsApp']) {
       expect(find.textContaining(source), findsOneWidget, reason: source);
     }
+  });
+
+  testWidgets('theShareStepsAreReadOutInTheTour', (tester) async {
+    await pumpTour(tester);
+    await next(tester);
+
+    expect(find.bySemanticsLabel(RegExp(RegExp.escape(en.shareStepPickApp))), findsOneWidget);
   });
 
   testWidgets('lastPageSaysAddMyChildrenWithoutChildren', (tester) async {

@@ -4,7 +4,7 @@ import 'package:app/app/providers.dart';
 import 'package:app/app/routes.dart';
 import 'package:app/app/theme.dart';
 import 'package:app/l10n/app_localizations.dart';
-import 'package:app/ui/app_mark.dart';
+import 'package:app/ui/share_steps.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -48,9 +48,21 @@ class _TourScreenState extends ConsumerState<TourScreen> {
     final l10n = AppLocalizations.of(context);
     final noChildren = ref.watch(childrenProvider).value?.isEmpty ?? false;
     final pages = <Widget>[
-      _TourPage(art: const _WelcomeArt(), title: l10n.tourWelcomeTitle, body: l10n.tourWelcomeBody),
-      _TourPage(art: const _ShareArt(), title: l10n.tourShareTitle, body: l10n.tourShareBody),
-      _TourPage(art: const _ChildArt(), title: l10n.tourChildTitle, body: l10n.tourChildBody),
+      _TourPage(
+        art: const ExcludeSemantics(child: _WelcomeArt()),
+        title: l10n.tourWelcomeTitle,
+        body: l10n.tourWelcomeBody,
+      ),
+      _TourPage(
+        art: const Padding(padding: EdgeInsets.all(SPACE_L), child: ShareSteps()),
+        title: l10n.tourShareTitle,
+        body: l10n.tourShareBody,
+      ),
+      _TourPage(
+        art: const ExcludeSemantics(child: _ChildArt()),
+        title: l10n.tourChildTitle,
+        body: l10n.tourChildBody,
+      ),
     ];
     final String action;
     if (!_isLastPage) {
@@ -148,13 +160,13 @@ class _TourPage extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
           Container(
-            height: _ART_HEIGHT,
+            constraints: const BoxConstraints(minHeight: _ART_HEIGHT),
             decoration: BoxDecoration(
               color: theme.colorScheme.surfaceContainerHigh,
               borderRadius: BorderRadius.circular(RADIUS_L),
             ),
             alignment: Alignment.center,
-            child: ExcludeSemantics(child: art),
+            child: art,
           ),
           const SizedBox(height: SPACE_L),
           Text(title, style: theme.textTheme.headlineSmall),
@@ -201,26 +213,6 @@ class _WelcomeArt extends StatelessWidget {
       children: <Widget>[
         Icon(Icons.girl, size: _WELCOME_ICON_SIZE, color: colors.primary),
         Icon(Icons.boy, size: _WELCOME_ICON_SIZE, color: colors.tertiary),
-      ],
-    );
-  }
-}
-
-/// Photos travel into the app's mark: sharing is how items get in.
-class _ShareArt extends StatelessWidget {
-  const _ShareArt();
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: <Widget>[
-        Icon(Icons.photo_library_outlined, size: _ART_ICON_SIZE, color: colors.primary),
-        const SizedBox(width: SPACE_M),
-        Icon(Icons.arrow_forward, size: _ART_ICON_SIZE / 2, color: colors.onSurfaceVariant),
-        const SizedBox(width: SPACE_M),
-        const AppMark(size: _ART_MARK_SIZE),
       ],
     );
   }
