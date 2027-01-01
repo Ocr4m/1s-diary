@@ -45,8 +45,8 @@ Releases are built and signed by GitHub Actions; see `docs/releasing.md`.
 - [x] Title, short and full description from `docs/store/en.md` and `docs/store/de.md`. Limits:
   title 30, short 80, full 4000 characters.
 - [x] App icon: `docs/store/icon-512.png` (512 x 512, 32-bit PNG).
-- [ ] Feature graphic (1024 x 500): `docs/store/feature-graphic-en.png` and `-de.png`.
-- [ ] Phone screenshots: `docs/store/screenshots/en/` and `docs/store/screenshots/de/`, five each
+- [x] Feature graphic (1024 x 500): `docs/store/feature-graphic-en.png` and `-de.png`.
+- [x] Phone screenshots: `docs/store/screenshots/en/` and `docs/store/screenshots/de/`, five each
   in the order of the list in `docs/store/en.md`, 1440 x 2560. The app screens were captured on an
   emulator with free-licence Pexels clips. The listing promises "no permissions", which is true
   from 1.0.2 on, so that version goes out first.
