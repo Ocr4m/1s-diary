@@ -1452,6 +1452,17 @@ class $SlotsTable extends Slots with TableInfo<$SlotsTable, SlotRow> {
     defaultConstraints: GeneratedColumn.constraintIsAlways('CHECK ("is_automatic" IN (0, 1))'),
     defaultValue: const Constant(false),
   );
+  static const VerificationMeta _isViewedMeta = const VerificationMeta('isViewed');
+  @override
+  late final GeneratedColumn<bool> isViewed = GeneratedColumn<bool>(
+    'is_viewed',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('CHECK ("is_viewed" IN (0, 1))'),
+    defaultValue: const Constant(false),
+  );
   @override
   List<GeneratedColumn> get $columns => [
     monthId,
@@ -1461,6 +1472,7 @@ class $SlotsTable extends Slots with TableInfo<$SlotsTable, SlotRow> {
     cropX,
     origin,
     isAutomatic,
+    isViewed,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -1507,6 +1519,12 @@ class $SlotsTable extends Slots with TableInfo<$SlotsTable, SlotRow> {
         isAutomatic.isAcceptableOrUnknown(data['is_automatic']!, _isAutomaticMeta),
       );
     }
+    if (data.containsKey('is_viewed')) {
+      context.handle(
+        _isViewedMeta,
+        isViewed.isAcceptableOrUnknown(data['is_viewed']!, _isViewedMeta),
+      );
+    }
     return context;
   }
 
@@ -1541,6 +1559,10 @@ class $SlotsTable extends Slots with TableInfo<$SlotsTable, SlotRow> {
         DriftSqlType.bool,
         data['${effectivePrefix}is_automatic'],
       )!,
+      isViewed: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_viewed'],
+      )!,
     );
   }
 
@@ -1562,6 +1584,9 @@ class SlotRow extends DataClass implements Insertable<SlotRow> {
   /// Enum name (SlotOrigin).
   final String origin;
   final bool isAutomatic;
+
+  /// The parent looked at this clip in the day editor.
+  final bool isViewed;
   const SlotRow({
     required this.monthId,
     required this.day,
@@ -1570,6 +1595,7 @@ class SlotRow extends DataClass implements Insertable<SlotRow> {
     required this.cropX,
     required this.origin,
     required this.isAutomatic,
+    required this.isViewed,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -1581,6 +1607,7 @@ class SlotRow extends DataClass implements Insertable<SlotRow> {
     map['crop_x'] = Variable<double>(cropX);
     map['origin'] = Variable<String>(origin);
     map['is_automatic'] = Variable<bool>(isAutomatic);
+    map['is_viewed'] = Variable<bool>(isViewed);
     return map;
   }
 
@@ -1593,6 +1620,7 @@ class SlotRow extends DataClass implements Insertable<SlotRow> {
       cropX: Value(cropX),
       origin: Value(origin),
       isAutomatic: Value(isAutomatic),
+      isViewed: Value(isViewed),
     );
   }
 
@@ -1606,6 +1634,7 @@ class SlotRow extends DataClass implements Insertable<SlotRow> {
       cropX: serializer.fromJson<double>(json['cropX']),
       origin: serializer.fromJson<String>(json['origin']),
       isAutomatic: serializer.fromJson<bool>(json['isAutomatic']),
+      isViewed: serializer.fromJson<bool>(json['isViewed']),
     );
   }
   @override
@@ -1619,6 +1648,7 @@ class SlotRow extends DataClass implements Insertable<SlotRow> {
       'cropX': serializer.toJson<double>(cropX),
       'origin': serializer.toJson<String>(origin),
       'isAutomatic': serializer.toJson<bool>(isAutomatic),
+      'isViewed': serializer.toJson<bool>(isViewed),
     };
   }
 
@@ -1630,6 +1660,7 @@ class SlotRow extends DataClass implements Insertable<SlotRow> {
     double? cropX,
     String? origin,
     bool? isAutomatic,
+    bool? isViewed,
   }) => SlotRow(
     monthId: monthId ?? this.monthId,
     day: day ?? this.day,
@@ -1638,6 +1669,7 @@ class SlotRow extends DataClass implements Insertable<SlotRow> {
     cropX: cropX ?? this.cropX,
     origin: origin ?? this.origin,
     isAutomatic: isAutomatic ?? this.isAutomatic,
+    isViewed: isViewed ?? this.isViewed,
   );
   SlotRow copyWithCompanion(SlotsCompanion data) {
     return SlotRow(
@@ -1648,6 +1680,7 @@ class SlotRow extends DataClass implements Insertable<SlotRow> {
       cropX: data.cropX.present ? data.cropX.value : this.cropX,
       origin: data.origin.present ? data.origin.value : this.origin,
       isAutomatic: data.isAutomatic.present ? data.isAutomatic.value : this.isAutomatic,
+      isViewed: data.isViewed.present ? data.isViewed.value : this.isViewed,
     );
   }
 
@@ -1660,13 +1693,15 @@ class SlotRow extends DataClass implements Insertable<SlotRow> {
           ..write('startMs: $startMs, ')
           ..write('cropX: $cropX, ')
           ..write('origin: $origin, ')
-          ..write('isAutomatic: $isAutomatic')
+          ..write('isAutomatic: $isAutomatic, ')
+          ..write('isViewed: $isViewed')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(monthId, day, itemKey, startMs, cropX, origin, isAutomatic);
+  int get hashCode =>
+      Object.hash(monthId, day, itemKey, startMs, cropX, origin, isAutomatic, isViewed);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -1677,7 +1712,8 @@ class SlotRow extends DataClass implements Insertable<SlotRow> {
           other.startMs == this.startMs &&
           other.cropX == this.cropX &&
           other.origin == this.origin &&
-          other.isAutomatic == this.isAutomatic);
+          other.isAutomatic == this.isAutomatic &&
+          other.isViewed == this.isViewed);
 }
 
 class SlotsCompanion extends UpdateCompanion<SlotRow> {
@@ -1688,6 +1724,7 @@ class SlotsCompanion extends UpdateCompanion<SlotRow> {
   final Value<double> cropX;
   final Value<String> origin;
   final Value<bool> isAutomatic;
+  final Value<bool> isViewed;
   final Value<int> rowid;
   const SlotsCompanion({
     this.monthId = const Value.absent(),
@@ -1697,6 +1734,7 @@ class SlotsCompanion extends UpdateCompanion<SlotRow> {
     this.cropX = const Value.absent(),
     this.origin = const Value.absent(),
     this.isAutomatic = const Value.absent(),
+    this.isViewed = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   SlotsCompanion.insert({
@@ -1707,6 +1745,7 @@ class SlotsCompanion extends UpdateCompanion<SlotRow> {
     required double cropX,
     required String origin,
     this.isAutomatic = const Value.absent(),
+    this.isViewed = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : monthId = Value(monthId),
        day = Value(day),
@@ -1722,6 +1761,7 @@ class SlotsCompanion extends UpdateCompanion<SlotRow> {
     Expression<double>? cropX,
     Expression<String>? origin,
     Expression<bool>? isAutomatic,
+    Expression<bool>? isViewed,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -1732,6 +1772,7 @@ class SlotsCompanion extends UpdateCompanion<SlotRow> {
       if (cropX != null) 'crop_x': cropX,
       if (origin != null) 'origin': origin,
       if (isAutomatic != null) 'is_automatic': isAutomatic,
+      if (isViewed != null) 'is_viewed': isViewed,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -1744,6 +1785,7 @@ class SlotsCompanion extends UpdateCompanion<SlotRow> {
     Value<double>? cropX,
     Value<String>? origin,
     Value<bool>? isAutomatic,
+    Value<bool>? isViewed,
     Value<int>? rowid,
   }) {
     return SlotsCompanion(
@@ -1754,6 +1796,7 @@ class SlotsCompanion extends UpdateCompanion<SlotRow> {
       cropX: cropX ?? this.cropX,
       origin: origin ?? this.origin,
       isAutomatic: isAutomatic ?? this.isAutomatic,
+      isViewed: isViewed ?? this.isViewed,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -1782,6 +1825,9 @@ class SlotsCompanion extends UpdateCompanion<SlotRow> {
     if (isAutomatic.present) {
       map['is_automatic'] = Variable<bool>(isAutomatic.value);
     }
+    if (isViewed.present) {
+      map['is_viewed'] = Variable<bool>(isViewed.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -1798,6 +1844,7 @@ class SlotsCompanion extends UpdateCompanion<SlotRow> {
           ..write('cropX: $cropX, ')
           ..write('origin: $origin, ')
           ..write('isAutomatic: $isAutomatic, ')
+          ..write('isViewed: $isViewed, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -3170,6 +3217,7 @@ typedef $$SlotsTableCreateCompanionBuilder = SlotsCompanion Function({
   required double cropX,
   required String origin,
   Value<bool> isAutomatic,
+  Value<bool> isViewed,
   Value<int> rowid,
 });
 typedef $$SlotsTableUpdateCompanionBuilder = SlotsCompanion Function({
@@ -3180,6 +3228,7 @@ typedef $$SlotsTableUpdateCompanionBuilder = SlotsCompanion Function({
   Value<double> cropX,
   Value<String> origin,
   Value<bool> isAutomatic,
+  Value<bool> isViewed,
   Value<int> rowid,
 });
 
@@ -3228,6 +3277,9 @@ class $$SlotsTableFilterComposer extends Composer<_$AppDatabase, $SlotsTable> {
   ColumnFilters<bool> get isAutomatic =>
       $composableBuilder(column: $table.isAutomatic, builder: (column) => ColumnFilters(column));
 
+  ColumnFilters<bool> get isViewed =>
+      $composableBuilder(column: $table.isViewed, builder: (column) => ColumnFilters(column));
+
   $$MonthsTableFilterComposer get monthId {
     final $$MonthsTableFilterComposer composer = $composerBuilder(
       composer: this,
@@ -3273,6 +3325,9 @@ class $$SlotsTableOrderingComposer extends Composer<_$AppDatabase, $SlotsTable> 
   ColumnOrderings<bool> get isAutomatic =>
       $composableBuilder(column: $table.isAutomatic, builder: (column) => ColumnOrderings(column));
 
+  ColumnOrderings<bool> get isViewed =>
+      $composableBuilder(column: $table.isViewed, builder: (column) => ColumnOrderings(column));
+
   $$MonthsTableOrderingComposer get monthId {
     final $$MonthsTableOrderingComposer composer = $composerBuilder(
       composer: this,
@@ -3317,6 +3372,9 @@ class $$SlotsTableAnnotationComposer extends Composer<_$AppDatabase, $SlotsTable
 
   GeneratedColumn<bool> get isAutomatic =>
       $composableBuilder(column: $table.isAutomatic, builder: (column) => column);
+
+  GeneratedColumn<bool> get isViewed =>
+      $composableBuilder(column: $table.isViewed, builder: (column) => column);
 
   $$MonthsTableAnnotationComposer get monthId {
     final $$MonthsTableAnnotationComposer composer = $composerBuilder(
@@ -3369,6 +3427,7 @@ class $$SlotsTableTableManager
                 Value<double> cropX = const Value.absent(),
                 Value<String> origin = const Value.absent(),
                 Value<bool> isAutomatic = const Value.absent(),
+                Value<bool> isViewed = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => SlotsCompanion(
                 monthId: monthId,
@@ -3378,6 +3437,7 @@ class $$SlotsTableTableManager
                 cropX: cropX,
                 origin: origin,
                 isAutomatic: isAutomatic,
+                isViewed: isViewed,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -3389,6 +3449,7 @@ class $$SlotsTableTableManager
                 required double cropX,
                 required String origin,
                 Value<bool> isAutomatic = const Value.absent(),
+                Value<bool> isViewed = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => SlotsCompanion.insert(
                 monthId: monthId,
@@ -3398,6 +3459,7 @@ class $$SlotsTableTableManager
                 cropX: cropX,
                 origin: origin,
                 isAutomatic: isAutomatic,
+                isViewed: isViewed,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0

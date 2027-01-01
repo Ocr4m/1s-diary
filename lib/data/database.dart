@@ -7,7 +7,7 @@ const String DATABASE_NAME = 'kids_diary';
 
 /// v2 added `month_items.date_uncertain`; v3 added `months.last_export_at` and
 /// `months.last_export_kind`.
-const int SCHEMA_VERSION = 3;
+const int SCHEMA_VERSION = 4;
 
 /// WhatsApp's names as they were when v2 came out, frozen here: a migration must keep meaning
 /// what it meant on the day it was written, whatever later code calls a WhatsApp name.
@@ -102,6 +102,9 @@ class Slots extends Table {
 
   BoolColumn get isAutomatic => boolean().withDefault(const Constant(false))();
 
+  /// The parent looked at this clip in the day editor.
+  BoolColumn get isViewed => boolean().withDefault(const Constant(false))();
+
   @override
   Set<Column<Object>> get primaryKey => {monthId, day};
 }
@@ -135,6 +138,9 @@ class AppDatabase extends _$AppDatabase {
       }
       if (from < 3) {
         await _addLastExport(migrator);
+      }
+      if (from < 4) {
+        await _addViewed(migrator);
       }
     },
     beforeOpen: (details) async {
@@ -175,6 +181,16 @@ class AppDatabase extends _$AppDatabase {
       }
       if (!await _hasColumn(months.actualTableName, months.lastExportKind.name)) {
         await migrator.addColumn(months, months.lastExportKind);
+      }
+    });
+  }
+
+  /// Nobody recorded which days were looked at before v4, so none is marked; days the parent
+  /// changed count as checked anyway, through is_automatic. Same restart rule as v2.
+  Future<void> _addViewed(Migrator migrator) {
+    return transaction(() async {
+      if (!await _hasColumn(slots.actualTableName, slots.isViewed.name)) {
+        await migrator.addColumn(slots, slots.isViewed);
       }
     });
   }

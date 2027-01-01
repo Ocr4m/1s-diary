@@ -195,7 +195,7 @@ void main() {
     await pumpCalendar(tester);
 
     expect(labelOf(tester, 2), '2, video, 2 spare');
-    expect(labelOf(tester, 3), '3, borrowed');
+    expect(labelOf(tester, 3), '3, borrowed, checked');
     expect(labelOf(tester, 9), '9, open');
     expect(labelOf(tester, 4), '4, photo');
     expect(find.text('+2'), findsOneWidget);
@@ -229,7 +229,7 @@ void main() {
     expect(labelOf(tester, 10), '10, to come');
   });
 
-  testWidgets('aClearedDayIsLeftEmptyAndNotCountedOpen', (tester) async {
+  testWidgets('aClearedDayIsLeftEmptyAndCountsAsMissing', (tester) async {
     repository.plans[MONTH_ID] = novemberPlan(<int>{for (var day = 6; day <= 30; day++) day})
         .clear(LocalDate(2026, 11, 4));
     await pumpCalendar(tester, now: november9);
@@ -237,7 +237,7 @@ void main() {
     final plus = find.byIcon(Icons.add);
     expect(find.descendant(of: find.byKey(const Key('day-4')), matching: plus), findsNothing);
     expect(labelOf(tester, 4), '4, left empty');
-    expect(find.text('4 days still open · 21 to come'), findsOneWidget);
+    expect(find.text('5 days still open · 21 to come'), findsOneWidget);
   });
 
   testWidgets('theCountsLineNamesTheDaysStillOpen', (tester) async {
@@ -442,7 +442,7 @@ void main() {
 
     expect(repository.monthsCalls, greaterThan(monthsCallsBefore));
     expect(find.text('28/31 filled'), findsOneWidget);
-    expect(labelOf(tester, 9), '9, borrowed');
+    expect(labelOf(tester, 9), '9, borrowed, checked');
   });
 
   testWidgets('renderOpensTheRenderScreen', (tester) async {
@@ -517,6 +517,35 @@ void main() {
     expect(find.text('Add photos & videos for B'), findsOneWidget);
     final container = ProviderScope.containerOf(tester.element(find.byType(MonthCalendarScreen)));
     expect(container.read(lastViewedChildProvider), CHILD_B);
+  });
+
+  testWidgets('aDoneMonthShowsNoTicks', (tester) async {
+    repository = FakeMonthRepository(
+      children: const <Child>[Child(id: CHILD_A, name: 'Child A')],
+      months: <int, List<MonthSummary>>{
+        CHILD_A: <MonthSummary>[summaryOf(status: MonthStatus.done)],
+      },
+      plans: <int, MonthPlan>{MONTH_ID: plan27().setCrop(d(4), 0.2)},
+    );
+    await pumpCalendar(tester);
+
+    expect(find.byKey(DAY_CHECKED_KEY), findsNothing);
+    expect(find.textContaining('checked'), findsNothing);
+  });
+
+  // Day 3 is borrowed by hand, which counts as checked too.
+  testWidgets('theCalendarCountsCheckedDaysAndTicksThem', (tester) async {
+    repository.plans[MONTH_ID] = plan27().setCrop(d(4), 0.2);
+    await pumpCalendar(tester);
+
+    expect(find.text('2 of 27 checked'), findsOneWidget);
+    expect(find.byKey(DAY_CHECKED_KEY), findsNWidgets(2));
+    for (final day in <String>['day-3', 'day-4']) {
+      expect(
+        find.descendant(of: find.byKey(Key(day)), matching: find.byKey(DAY_CHECKED_KEY)),
+        findsOneWidget,
+      );
+    }
   });
 
   testWidgets('emptyChildMonthOffersAdd', (tester) async {

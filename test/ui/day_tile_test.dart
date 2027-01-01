@@ -48,6 +48,7 @@ void main() {
     bool isToday = false,
     String? stillPath,
     double? cropX,
+    bool isChecked = false,
     ThemeData? theme,
   }) async {
     await tester.pumpWidget(
@@ -67,6 +68,7 @@ void main() {
               spares: 1,
               stillPath: stillPath,
               cropX: cropX,
+              isChecked: isChecked,
               onTap: () {},
             ),
           ),
@@ -113,6 +115,15 @@ void main() {
     expect(find.text('4'), findsOneWidget);
     expect(find.byIcon(Icons.videocam), findsOneWidget);
     expect(find.text('+1'), findsOneWidget);
+  });
+
+  testWidgets('aCheckedDayShowsATickAndSaysSo', (tester) async {
+    await pumpTile(tester, status: DayStatus.video);
+    expect(find.byKey(DAY_CHECKED_KEY), findsNothing);
+
+    await pumpTile(tester, status: DayStatus.video, isChecked: true);
+    expect(find.byKey(DAY_CHECKED_KEY), findsOneWidget);
+    expect(find.bySemanticsLabel(RegExp('checked')), findsOneWidget);
   });
 
   testWidgets('aMissingStillShowsThePlainColouredTile', (tester) async {

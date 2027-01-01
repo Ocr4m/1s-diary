@@ -33,6 +33,7 @@ class DaySlot {
     required this.cropX,
     required this.origin,
     this.isAutomatic = false,
+    this.isViewed = false,
   });
 
   final LocalDate day;
@@ -45,6 +46,12 @@ class DaySlot {
   /// edit has touched it.
   final bool isAutomatic;
 
+  /// The parent had this clip open in the day editor long enough to look at it.
+  final bool isViewed;
+
+  /// Whether the parent has looked at this day's clip or chosen it, its second or its crop.
+  bool get isChecked => isViewed || !isAutomatic;
+
   DaySlot copyWith({int? startMs, double? cropX, bool? isAutomatic}) {
     return DaySlot(
       day: day,
@@ -53,6 +60,7 @@ class DaySlot {
       cropX: cropX ?? this.cropX,
       origin: origin,
       isAutomatic: isAutomatic ?? this.isAutomatic,
+      isViewed: isViewed,
     );
   }
 }
@@ -121,6 +129,8 @@ class MonthPlan {
   List<LocalDate> get days => LocalDate.monthDays(year, month);
 
   int get filledCount => slots.length;
+
+  int get checkedCount => slots.values.where((slot) => slot.isChecked).length;
 
   Set<String> get usedKeys => <String>{for (final slot in slots.values) slot.itemKey};
 

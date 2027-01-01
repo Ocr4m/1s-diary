@@ -142,6 +142,17 @@
       }
     }
   },
+  "monthChecked": "{checked} of {filled} checked",
+  "@monthChecked": {
+    "placeholders": {
+      "checked": {
+        "type": "int"
+      },
+      "filled": {
+        "type": "int"
+      }
+    }
+  },
   "monthPreviewVideo": "Preview video",
   "monthCreateVideo": "Create video",
   "monthWatchVideo": "Watch video",
@@ -313,6 +324,14 @@
   "dateUncertain": "Date uncertain",
   "daySemanticsDateUncertain": "{label}, date uncertain",
   "@daySemanticsDateUncertain": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "daySemanticsChecked": "{label}, checked",
+  "@daySemanticsChecked": {
     "placeholders": {
       "label": {
         "type": "String"
@@ -595,7 +614,7 @@
   "tourAddMyChildren": "Add my children",
   "tourLetsGo": "Let's go",
   "tipGotIt": "Got it",
-  "tipCalendar": "Tap a day to choose its second or borrow a clip. The small icon shows video, motion photo or photo; the arrow marks a borrowed clip; +1 counts spares.",
+  "tipCalendar": "Tap a day to choose its second or borrow a clip. The small icon shows video, motion photo or photo; the arrow marks a borrowed clip; +1 counts spares. A green tick marks days you have checked.",
   "tipDayEditor": "Drag the yellow box to pick the second. Swipe to go to the next day. Orange shows how loud it is.",
   "tipReceive": "Pick the child these items are for.",
   "tipUncertainDate": "This date is a guess, e.g. from WhatsApp. Tap it to confirm or change it."

@@ -194,6 +194,13 @@ class FakeMonthRepository implements MonthRepository {
     plans[monthId] = plan;
   }
 
+  final List<(int, LocalDate, String)> viewedDays = <(int, LocalDate, String)>[];
+
+  @override
+  Future<void> markViewed(int monthId, LocalDate day, String itemKey) async {
+    viewedDays.add((monthId, day, itemKey));
+  }
+
   final List<(int, String)> confirmedDates = <(int, String)>[];
   final List<({int childId, int fromMonthId, String itemKey, LocalDate to})> moves =
       <({int childId, int fromMonthId, String itemKey, LocalDate to})>[];

@@ -228,6 +228,11 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String monthChecked(int checked, int filled) {
+    return '$checked von $filled geprüft';
+  }
+
+  @override
   String get monthPreviewVideo => 'Video ansehen (Vorschau)';
 
   @override
@@ -464,6 +469,11 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String daySemanticsDateUncertain(String label) {
     return '$label, Datum unsicher';
+  }
+
+  @override
+  String daySemanticsChecked(String label) {
+    return '$label, geprüft';
   }
 
   @override
@@ -882,7 +892,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get tipCalendar =>
-      'Tippe auf einen Tag, um seine Sekunde zu wählen oder einen Clip auszuleihen. Das kleine Symbol zeigt Video, bewegtes Foto oder Foto; der Pfeil markiert einen ausgeliehenen Clip; +1 zählt Reserven.';
+      'Tippe auf einen Tag, um seine Sekunde zu wählen oder einen Clip auszuleihen. Das kleine Symbol zeigt Video, bewegtes Foto oder Foto; der Pfeil markiert einen ausgeliehenen Clip; +1 zählt Reserven. Ein grüner Haken markiert Tage, die du geprüft hast.';
 
   @override
   String get tipDayEditor =>

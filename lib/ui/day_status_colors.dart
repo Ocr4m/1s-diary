@@ -50,6 +50,9 @@ class DayStatusColors {
   static const Color BADGE_FILL = Color(0xFF212121);
   static const Color BADGE_TEXT = Color(0xFFFFFFFF);
 
+  /// Behind the white tick of a checked day.
+  static const Color CHECKED_FILL = Color(0xFF2E7D32);
+
   /// Null for [DayStatus.empty], which has no fill.
   static DayStatusColors? of(DayStatus status, Brightness brightness) {
     final isDark = brightness == Brightness.dark;

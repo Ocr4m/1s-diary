@@ -38,7 +38,6 @@ class MonthSummary {
     this.lastExportAt,
     this.lastExportKind,
     this.filledDays = const <int>{},
-    this.leftEmptyDays = const <int>{},
   });
 
   final int id;
@@ -66,9 +65,8 @@ class MonthSummary {
   final DateTime? lastExportAt;
   final ExportKind? lastExportKind;
 
-  /// Day numbers that have a video, and day numbers the parent left empty on purpose.
+  /// Day numbers that have a clip.
   final Set<int> filledDays;
-  final Set<int> leftEmptyDays;
 }
 
 class MonthIsDoneException implements Exception {
@@ -151,6 +149,7 @@ class MonthRepository {
             cropX: row.cropX,
             origin: SlotOrigin.values.byName(row.origin),
             isAutomatic: row.isAutomatic,
+            isViewed: row.isViewed,
           ),
       },
       dismissedDays: {for (final row in dismissedRows) LocalDate(month.year, month.month, row.day)},
@@ -163,6 +162,21 @@ class MonthRepository {
   Future<void> savePlan(int monthId, MonthPlan plan) async {
     final staleRender = await _db.transaction(() => _writePlan(monthId, plan));
     await _deleteStaleRender(staleRender);
+  }
+
+  /// The parent looked at [itemKey] on [day]. The video doesn't change, so the month keeps its
+  /// status and render. Nothing happens if the day has another clip by now or the month is done.
+  Future<void> markViewed(int monthId, LocalDate day, String itemKey) {
+    return _db.transaction(() async {
+      final month = await _monthRow(monthId);
+      if (month.status == MonthStatus.done.name) {
+        return;
+      }
+      await (_db.update(_db.slots)..where(
+            (t) => t.monthId.equals(monthId) & t.day.equals(day.day) & t.itemKey.equals(itemKey),
+          ))
+          .write(const SlotsCompanion(isViewed: Value(true)));
+    });
   }
 
   /// The parent says an item's guessed date is right, so its marker goes. Nothing else changes:
@@ -411,6 +425,8 @@ class MonthRepository {
     if (month.status == MonthStatus.done.name) {
       throw MonthIsDoneException(monthId);
     }
+    // A plan loaded before a day was viewed doesn't know it; saving it must not take the tick.
+    final viewed = await _viewedSlots(monthId);
     await _deletePlanRows(monthId);
     await _db.batch((batch) {
       batch.insertAll(_db.monthItems, [
@@ -426,6 +442,7 @@ class MonthRepository {
             cropX: slot.cropX,
             origin: slot.origin.name,
             isAutomatic: Value(slot.isAutomatic),
+            isViewed: Value(slot.isViewed || viewed.contains((slot.day.day, slot.itemKey))),
           ),
       ]);
       batch.insertAll(_db.dismissedDays, [
@@ -437,6 +454,14 @@ class MonthRepository {
       MonthsCompanion(status: Value(MonthStatus.draft.name), outputPath: const Value(null)),
     );
     return month.outputPath;
+  }
+
+  /// The day of the month and item key of every slot the parent has looked at.
+  Future<Set<(int, String)>> _viewedSlots(int monthId) async {
+    final rows = await (_db.select(
+      _db.slots,
+    )..where((t) => t.monthId.equals(monthId) & t.isViewed)).get();
+    return <(int, String)>{for (final row in rows) (row.day, row.itemKey)};
   }
 
   Future<void> _deleteStaleRender(String? staleRender) async {
@@ -751,9 +776,6 @@ class MonthRepository {
   Future<MonthSummary> _summaryOf(MonthRow row) async {
     final items = await (_db.select(_db.monthItems)..where((t) => t.monthId.equals(row.id))).get();
     final filled = await (_db.select(_db.slots)..where((t) => t.monthId.equals(row.id))).get();
-    final dismissed = await (_db.select(
-      _db.dismissedDays,
-    )..where((t) => t.monthId.equals(row.id))).get();
     final lastExportAt = row.lastExportAt;
     final lastExportKind = row.lastExportKind;
     // The render is often the month's largest file, and marking done deletes it too.
@@ -778,7 +800,6 @@ class MonthRepository {
       lastExportAt: lastExportAt == null ? null : DateTime.tryParse(lastExportAt),
       lastExportKind: lastExportKind == null ? null : ExportKind.values.asNameMap()[lastExportKind],
       filledDays: <int>{for (final slot in filled) slot.day},
-      leftEmptyDays: <int>{for (final day in dismissed) day.day},
     );
   }
 

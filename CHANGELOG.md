@@ -6,6 +6,18 @@ All notable changes to 1s Diary. The format follows
 tagged version as the GitHub release notes; the short Play Store notes are in
 `docs/store/whatsnew/`.
 
+## [1.0.3] - 2027-01-01
+
+### Added
+
+- A green tick marks the days you have checked: looked at in the day editor for a second, or
+  changed. The calendar also counts them, e.g. "12 of 20 checked". Days changed earlier have their
+  tick already.
+
+### Changed
+
+- A cleared day counts as open again in the calendar and on the start screen, since it has no clip.
+
 ## [1.0.2] - 2027-01-01
 
 ### Added

@@ -7,7 +7,7 @@ import 'package:app/domain/month_plan.dart';
 enum DayPhase { filled, open, leftEmpty, toCome }
 
 /// A filled day stays filled even if borrowed from the future; a cleared day stays cleared
-/// even in the past, so the parent's decision is never reported as "open".
+/// even in the past, so its tile never asks for a clip again.
 DayPhase dayPhase({
   required LocalDate day,
   required LocalDate today,
@@ -29,38 +29,35 @@ bool isMonthOver(int year, int month, LocalDate today) {
   return lastDay.compareTo(today) < 0;
 }
 
+/// The days without a clip: [open] up to today, [toCome] after it. A cleared day has no clip
+/// either, so it counts like any other; only its tile shows that it was cleared on purpose.
 ({int open, int toCome}) dayCounts({
   required int year,
   required int month,
   required Set<int> filledDays,
-  required Set<int> leftEmptyDays,
   required LocalDate today,
 }) {
   var open = 0;
   var toCome = 0;
   for (final day in LocalDate.monthDays(year, month)) {
-    final phase = dayPhase(
-      day: day,
-      today: today,
-      filled: filledDays.contains(day.day),
-      leftEmpty: leftEmptyDays.contains(day.day),
-    );
-    if (phase == DayPhase.open) {
-      open++;
-    } else if (phase == DayPhase.toCome) {
+    if (filledDays.contains(day.day)) {
+      continue;
+    }
+    if (day.compareTo(today) > 0) {
       toCome++;
+    } else {
+      open++;
     }
   }
   return (open: open, toCome: toCome);
 }
 
-/// Days of [summary]'s month that can still get an item, as of [today].
+/// Days of [summary]'s month without an item up to [today], cleared ones included.
 int openDaysOf(MonthSummary summary, LocalDate today) {
   return dayCounts(
     year: summary.year,
     month: summary.month,
     filledDays: summary.filledDays,
-    leftEmptyDays: summary.leftEmptyDays,
     today: today,
   ).open;
 }

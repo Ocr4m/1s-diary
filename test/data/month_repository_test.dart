@@ -92,6 +92,72 @@ void main() {
           .listSync(recursive: true)
           .any((entity) => entity.path.contains(store.folderNameFor(key)));
 
+  group('markViewed', () {
+    test('checksTheDayAndKeepsTheFinishedVideo', () async {
+      final monthId = await newMonth('Mia');
+      await repository.savePlan(monthId, planOf([await storedItem('a', 3, MediaKind.video)]));
+      await repository.markRendered(monthId, '/out/month.mp4');
+      expect((await repository.loadPlan(monthId)).slots[d(3)]!.isChecked, isFalse);
+
+      await repository.markViewed(monthId, d(3), 'a');
+
+      final loaded = await repository.loadPlan(monthId);
+      expect(loaded.slots[d(3)]!.isChecked, isTrue);
+      expect(loaded.slots[d(3)]!.isAutomatic, isTrue);
+      expect(loaded.checkedCount, 1);
+      expect(await repository.renderOfOpenMonth(monthId), '/out/month.mp4');
+    });
+
+    // The editor saves the plan it loaded, which doesn't know of days viewed since.
+    test('survivesSavingAPlanLoadedBefore', () async {
+      final monthId = await newMonth('Mia');
+      await repository.savePlan(
+        monthId,
+        planOf([
+          await storedItem('a', 3, MediaKind.video),
+          await storedItem('b', 4, MediaKind.video),
+        ]),
+      );
+      final older = await repository.loadPlan(monthId);
+      await repository.markViewed(monthId, d(3), 'a');
+
+      await repository.savePlan(monthId, older.setCrop(d(4), 0.2));
+
+      final loaded = await repository.loadPlan(monthId);
+      expect(loaded.slots[d(3)]!.isChecked, isTrue);
+      expect(loaded.checkedCount, 2);
+    });
+
+    test('endsWhenTheDayGetsAnotherClipByItself', () async {
+      final monthId = await newMonth('Mia');
+      final plan = planOf([
+        await storedItem('a', 3, MediaKind.video),
+        await storedItem('b', 3, MediaKind.video),
+      ]);
+      await repository.savePlan(monthId, plan);
+      final chosen = plan.slots[d(3)]!.itemKey;
+      await repository.markViewed(monthId, d(3), chosen);
+
+      final viewed = await repository.loadPlan(monthId);
+      await repository.savePlan(monthId, viewed.removeItem(chosen, plusOneHour));
+
+      final loaded = await repository.loadPlan(monthId);
+      expect(loaded.slots[d(3)]!.itemKey, isNot(chosen));
+      expect(loaded.slots[d(3)]!.isChecked, isFalse);
+    });
+
+    test('ignoresAClipTheDayNoLongerHasAndADoneMonth', () async {
+      final monthId = await newMonth('Mia');
+      await repository.savePlan(monthId, planOf([await storedItem('a', 3, MediaKind.video)]));
+      await repository.markViewed(monthId, d(3), 'gone');
+      expect((await repository.loadPlan(monthId)).checkedCount, 0);
+
+      await repository.markDone(monthId);
+      await repository.markViewed(monthId, d(3), 'a');
+      expect((await repository.loadPlan(monthId)).checkedCount, 0);
+    });
+  });
+
   test('planRoundTrip', () async {
     final video = await storedItem('video', 3, MediaKind.video);
     final photo = await storedItem('photo', 4, MediaKind.photo);
@@ -377,7 +443,7 @@ void main() {
     expect(summary.exportCount, 1);
   });
 
-  test('summaryListsFilledAndLeftEmptyDays', () async {
+  test('summaryListsFilledDays', () async {
     final video = await storedItem('video', 3, MediaKind.video);
     final photo = await storedItem('photo', 4, MediaKind.photo);
     final monthId = await newMonth('Mia');
@@ -387,7 +453,6 @@ void main() {
     final summary = (await repository.months(childId)).single;
 
     expect(summary.filledDays, {3, 4});
-    expect(summary.leftEmptyDays, {10});
   });
 
   test('markExportedRequiresRendered', () async {

@@ -31,8 +31,9 @@ Map<String, List<Map<String, Object?>>> snapshot(InitializedSchema schema) {
   return <String, List<Map<String, Object?>>>{
     for (final table in ALL_TABLES)
       table: <Map<String, Object?>>[
+        // The v4 column has a test of its own; the older steps' tests compare without it.
         for (final row in schema.rawDatabase.select('SELECT * FROM $table ORDER BY rowid'))
-          Map<String, Object?>.of(row),
+          Map<String, Object?>.of(row)..remove('is_viewed'),
       ],
   };
 }
@@ -92,7 +93,7 @@ void main() {
     final before = snapshot(schema);
 
     final db = AppDatabase(schema.newConnection());
-    await verifier.migrateAndValidate(db, 3);
+    await verifier.migrateAndValidate(db, 4);
     await db.close();
     final after = snapshot(schema);
     schema.close();
@@ -135,7 +136,7 @@ void main() {
     );
 
     final db = AppDatabase(schema.newConnection());
-    await verifier.migrateAndValidate(db, 3);
+    await verifier.migrateAndValidate(db, 4);
     final doneItems = await (db.select(db.monthItems)..where((t) => t.monthId.equals(3))).get();
     final flagged = await (db.select(db.monthItems)..where((t) => t.dateUncertain)).get();
     await db.close();
@@ -175,7 +176,7 @@ void main() {
     );
 
     final db = AppDatabase(schema.newConnection());
-    await verifier.migrateAndValidate(db, 3);
+    await verifier.migrateAndValidate(db, 4);
     final flagged = await (db.select(db.monthItems)..where((t) => t.dateUncertain)).get();
     await db.close();
     schema.close();
@@ -189,7 +190,7 @@ void main() {
     final before = snapshot(schema);
 
     final db = AppDatabase(schema.newConnection());
-    await verifier.migrateAndValidate(db, 3);
+    await verifier.migrateAndValidate(db, 4);
     await db.close();
     final after = snapshot(schema);
     schema.close();
@@ -215,7 +216,7 @@ void main() {
     final before = snapshot(schema);
 
     final db = AppDatabase(schema.newConnection());
-    await verifier.migrateAndValidate(db, 3);
+    await verifier.migrateAndValidate(db, 4);
     await db.close();
     final after = snapshot(schema);
     schema.close();
@@ -225,6 +226,39 @@ void main() {
     for (final table in ALL_TABLES.where((table) => table != 'months')) {
       expect(after[table], before[table], reason: table);
     }
+  });
+
+  test('v3ToV4KeepsEveryRowAndMarksNoDayViewed', () async {
+    final schema = await verifier.schemaAt(3);
+    fillVersionOne(schema);
+    final before = snapshot(schema);
+
+    final db = AppDatabase(schema.newConnection());
+    await verifier.migrateAndValidate(db, 4);
+    final slots = await db.select(db.slots).get();
+    await db.close();
+    expect(snapshot(schema), before);
+    schema.close();
+
+    expect(slots, hasLength(2));
+    expect(slots.map((row) => row.isViewed), everyElement(isFalse));
+  });
+
+  // The app was killed after the column was added but before drift stored version 4.
+  test('migrationCutOffAfterAddingTheViewedColumnRunsAgain', () async {
+    final schema = await verifier.schemaAt(3);
+    fillVersionOne(schema);
+    schema.rawDatabase.execute(
+      'ALTER TABLE slots ADD COLUMN is_viewed INTEGER NOT NULL DEFAULT 0 '
+      'CHECK (is_viewed IN (0, 1))',
+    );
+    final before = snapshot(schema);
+
+    final db = AppDatabase(schema.newConnection());
+    await verifier.migrateAndValidate(db, 4);
+    await db.close();
+    expect(snapshot(schema), before);
+    schema.close();
   });
 
   test('freshDatabaseMatchesTheLatestSchema', () async {

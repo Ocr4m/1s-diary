@@ -16,6 +16,8 @@ const double _DASH_STROKE = 1.5;
 const double _BADGE_INSET = 2;
 const double _TILE_ICON_SIZE = 14;
 const double _BADGE_FONT_SIZE = 10;
+const double _CHECK_SIZE = 13;
+const double _CHECK_ICON_SIZE = 9;
 
 const double TODAY_RING_WIDTH = 2;
 const double TODAY_RING_GAP = 2;
@@ -27,6 +29,7 @@ const Key DAY_STILL_LABEL_KEY = Key('day-still-label');
 const Key DAY_TODAY_RING_KEY = Key('day-today');
 const Key DAY_STILL_FAILED_KEY = Key('day-still-failed');
 const Key DAY_DATE_UNCERTAIN_KEY = Key('day-date-uncertain');
+const Key DAY_CHECKED_KEY = Key('day-checked');
 
 /// What the "date uncertain" badge shows; no word, so it reads the same in every language.
 const String DATE_UNCERTAIN_MARK = '?';
@@ -107,7 +110,8 @@ class _FlyingStill extends StatelessWidget {
 
 /// One calendar day. A filled day is coloured by its status with a matching icon, or shows its
 /// [stillPath] under a dark chip with the day number and icon; a "+N" badge shows unused moving
-/// items and a "?" badge a chosen item whose date is a guess. The other phases differ by more
+/// items, a "?" badge a chosen item whose date is a guess and a tick a day the parent has
+/// checked. The other phases differ by more
 /// than colour: open is dashed with a "+", left empty is plain with a "–", to come is faint.
 /// Today gets a ring around it, outside the tile, so every tile keeps the same size.
 class DayTile extends StatelessWidget {
@@ -122,6 +126,7 @@ class DayTile extends StatelessWidget {
     this.stillPath,
     this.cropX,
     this.dateUncertain = false,
+    this.isChecked = false,
     required this.onTap,
   });
 
@@ -140,9 +145,12 @@ class DayTile extends StatelessWidget {
 
   /// Whether the chosen item's date is a guess the parent hasn't confirmed yet.
   final bool dateUncertain;
+
+  /// Whether the parent has looked at the day's clip or changed it.
+  final bool isChecked;
   final VoidCallback onTap;
 
-  /// Read out in the app's language: `4, borrowed, 1 spare, date uncertain, today`.
+  /// Read out in the app's language: `4, borrowed, 1 spare, date uncertain, checked, today`.
   String semanticsLabel(AppLocalizations l10n) {
     final word = switch (phase) {
       DayPhase.filled => DayStatusColors.label(l10n, status),
@@ -153,6 +161,9 @@ class DayTile extends StatelessWidget {
     var label = l10n.daySemantics(dayOfMonth, word, spares);
     if (dateUncertain) {
       label = l10n.daySemanticsDateUncertain(label);
+    }
+    if (isChecked) {
+      label = l10n.daySemanticsChecked(label);
     }
     return isToday ? l10n.daySemanticsToday(label) : label;
   }
@@ -233,6 +244,12 @@ class DayTile extends StatelessWidget {
                         top: _BADGE_INSET,
                         left: _BADGE_INSET,
                         child: DateUncertainBadge(key: DAY_DATE_UNCERTAIN_KEY),
+                      ),
+                    if (isChecked)
+                      const Positioned(
+                        right: _BADGE_INSET,
+                        bottom: _BADGE_INSET,
+                        child: _CheckedBadge(key: DAY_CHECKED_KEY),
                       ),
                     // On top, so the ripple shows over the still.
                     Material(
@@ -362,6 +379,25 @@ class _SpareBadge extends StatelessWidget {
           style: const TextStyle(color: DayStatusColors.BADGE_TEXT, fontSize: _BADGE_FONT_SIZE),
         ),
       ),
+    );
+  }
+}
+
+/// The tick on a day the parent has checked; the white rim keeps it apart from green tiles.
+class _CheckedBadge extends StatelessWidget {
+  const _CheckedBadge({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: _CHECK_SIZE,
+      height: _CHECK_SIZE,
+      decoration: BoxDecoration(
+        color: DayStatusColors.CHECKED_FILL,
+        shape: BoxShape.circle,
+        border: Border.all(color: DayStatusColors.BADGE_TEXT),
+      ),
+      child: const Icon(Icons.check, size: _CHECK_ICON_SIZE, color: DayStatusColors.BADGE_TEXT),
     );
   }
 }

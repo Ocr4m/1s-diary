@@ -61,6 +61,17 @@
   "monthAddPhotos": "Fotos & Videos hinzufügen",
   "monthAddPhotosFor": "Fotos & Videos für {name} hinzufügen",
   "monthFilled": "{filled}/{total} gefüllt",
+  "monthChecked": "{checked} von {filled} geprüft",
+  "@monthChecked": {
+    "placeholders": {
+      "checked": {
+        "type": "int"
+      },
+      "filled": {
+        "type": "int"
+      }
+    }
+  },
   "monthPreviewVideo": "Video ansehen (Vorschau)",
   "monthCreateVideo": "Video erstellen",
   "monthWatchVideo": "Video ansehen",
@@ -140,6 +151,14 @@
   "daySendDialogTitle": "An einen leeren Tag senden",
   "dateUncertain": "Datum unsicher",
   "daySemanticsDateUncertain": "{label}, Datum unsicher",
+  "daySemanticsChecked": "{label}, geprüft",
+  "@daySemanticsChecked": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
   "dayDateUncertainExplanation": "Dieses Datum ist vielleicht der Tag, an dem die Datei verschickt oder gespeichert wurde, nicht der Aufnahmetag.",
   "dayDateIsRight": "Datum stimmt",
   "dayChangeDate": "Datum ändern…",
@@ -280,7 +299,7 @@
   "tourAddMyChildren": "Meine Kinder hinzufügen",
   "tourLetsGo": "Los geht's",
   "tipGotIt": "Verstanden",
-  "tipCalendar": "Tippe auf einen Tag, um seine Sekunde zu wählen oder einen Clip auszuleihen. Das kleine Symbol zeigt Video, bewegtes Foto oder Foto; der Pfeil markiert einen ausgeliehenen Clip; +1 zählt Reserven.",
+  "tipCalendar": "Tippe auf einen Tag, um seine Sekunde zu wählen oder einen Clip auszuleihen. Das kleine Symbol zeigt Video, bewegtes Foto oder Foto; der Pfeil markiert einen ausgeliehenen Clip; +1 zählt Reserven. Ein grüner Haken markiert Tage, die du geprüft hast.",
   "tipDayEditor": "Zieh den gelben Kasten, um die Sekunde zu wählen. Wische, um zum nächsten Tag zu gehen. Orange zeigt, wie laut es ist.",
   "tipReceive": "Wähle das Kind, für das diese Dateien sind.",
   "tipUncertainDate": "Dieses Datum ist geschätzt, z. B. von WhatsApp. Tippe darauf, um es zu bestätigen oder zu ändern."

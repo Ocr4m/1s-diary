@@ -226,6 +226,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String monthChecked(int checked, int filled) {
+    return '$checked of $filled checked';
+  }
+
+  @override
   String get monthPreviewVideo => 'Preview video';
 
   @override
@@ -462,6 +467,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String daySemanticsDateUncertain(String label) {
     return '$label, date uncertain';
+  }
+
+  @override
+  String daySemanticsChecked(String label) {
+    return '$label, checked';
   }
 
   @override
@@ -870,7 +880,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tipCalendar =>
-      'Tap a day to choose its second or borrow a clip. The small icon shows video, motion photo or photo; the arrow marks a borrowed clip; +1 counts spares.';
+      'Tap a day to choose its second or borrow a clip. The small icon shows video, motion photo or photo; the arrow marks a borrowed clip; +1 counts spares. A green tick marks days you have checked.';
 
   @override
   String get tipDayEditor =>

@@ -278,7 +278,6 @@ class _MonthCalendarScreenState extends ConsumerState<MonthCalendarScreen> {
       year: plan.year,
       month: plan.month,
       filledDays: <int>{for (final day in plan.slots.keys) day.day},
-      leftEmptyDays: <int>{for (final day in plan.dismissedDays) day.day},
       today: _today,
     );
   }
@@ -344,6 +343,11 @@ class _MonthCalendarScreenState extends ConsumerState<MonthCalendarScreen> {
           l10n.monthFilled(plan.filledCount, plan.days.length),
           style: theme.textTheme.bodyLarge?.copyWith(color: theme.colorScheme.onSurfaceVariant),
         ),
+        if (!isDone && plan.filledCount > 0)
+          Text(
+            l10n.monthChecked(plan.checkedCount, plan.filledCount),
+            style: theme.textTheme.bodyLarge?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+          ),
         if (isDone)
           Chip(
             avatar: Icon(statusIcon(MonthStatus.done)),
@@ -454,6 +458,7 @@ class _MonthCalendarScreenState extends ConsumerState<MonthCalendarScreen> {
       cropX: plan.slots[day]?.cropX,
       // A done month is read-only, so its "?" could never be settled.
       dateUncertain: !isDone && (plan.items[plan.slots[day]?.itemKey]?.dateUncertain ?? false),
+      isChecked: !isDone && (plan.slots[day]?.isChecked ?? false),
       onTap: () => _openDay(day),
     );
   }

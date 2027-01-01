@@ -453,6 +453,12 @@ abstract class AppLocalizations {
   /// **'{filled}/{total} filled'**
   String monthFilled(int filled, int total);
 
+  /// No description provided for @monthChecked.
+  ///
+  /// In en, this message translates to:
+  /// **'{checked} of {filled} checked'**
+  String monthChecked(int checked, int filled);
+
   /// No description provided for @monthPreviewVideo.
   ///
   /// In en, this message translates to:
@@ -824,6 +830,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{label}, date uncertain'**
   String daySemanticsDateUncertain(String label);
+
+  /// No description provided for @daySemanticsChecked.
+  ///
+  /// In en, this message translates to:
+  /// **'{label}, checked'**
+  String daySemanticsChecked(String label);
 
   /// No description provided for @dayDateUncertainExplanation.
   ///
@@ -1482,7 +1494,7 @@ abstract class AppLocalizations {
   /// No description provided for @tipCalendar.
   ///
   /// In en, this message translates to:
-  /// **'Tap a day to choose its second or borrow a clip. The small icon shows video, motion photo or photo; the arrow marks a borrowed clip; +1 counts spares.'**
+  /// **'Tap a day to choose its second or borrow a clip. The small icon shows video, motion photo or photo; the arrow marks a borrowed clip; +1 counts spares. A green tick marks days you have checked.'**
   String get tipCalendar;
 
   /// No description provided for @tipDayEditor.

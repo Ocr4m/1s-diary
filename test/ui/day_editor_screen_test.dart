@@ -234,6 +234,36 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  testWidgets('aDayOpenForASecondCountsAsViewed', (tester) async {
+    await pumpEditor(tester, planWithVideosOnDays2And3(), 2);
+    expect(repository.viewedDays, isEmpty);
+
+    await tester.pump(VIEWED_AFTER);
+    expect(repository.viewedDays, <(int, LocalDate, String)>[(MONTH_ID, d(2), 'video-2')]);
+    expect(repository.savedPlans, isEmpty);
+
+    await tester.pump(VIEWED_AFTER);
+    expect(repository.viewedDays, hasLength(1));
+  });
+
+  testWidgets('aDaySwipedPastDoesNotCountAsViewed', (tester) async {
+    await pumpEditor(tester, planWithVideosOnDays2And3(), 2);
+    await tester.fling(find.byType(PageView), SWIPE_TO_NEXT_DAY, FLING_SPEED);
+    await tester.pumpAndSettle();
+    final seen = <LocalDate>[for (final view in repository.viewedDays) view.$2];
+    expect(seen, isNot(contains(d(3))));
+
+    await tester.pump(VIEWED_AFTER);
+    expect(repository.viewedDays.last.$2, d(3));
+  });
+
+  testWidgets('aDayOfADoneMonthIsNotMarkedViewed', (tester) async {
+    await pumpEditor(tester, planWithVideosOnDays2And3(), 2, status: MonthStatus.done);
+    await tester.pump(VIEWED_AFTER);
+
+    expect(repository.viewedDays, isEmpty);
+  });
+
   testWidgets('usedItemShowsBadgeAndCannotBeChosen', (tester) async {
     final plan = planWithBorrowOnDay5();
     expect(plan.slots[d(5)]!.itemKey, 'video-b');

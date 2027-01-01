@@ -38,11 +38,11 @@ void main() {
     expect(isMonthOver(2026, 10, today), isTrue);
   });
 
-  test('dayCountsSkipLeftEmptyAndFutureDays', () {
-    expect(
-      dayCounts(year: 2026, month: 11, filledDays: {1, 2, 6, 7}, leftEmptyDays: {4}, today: today),
-      (open: 4, toCome: 21),
-    );
+  test('dayCountsSplitDaysWithoutAClipAtToday', () {
+    expect(dayCounts(year: 2026, month: 11, filledDays: {1, 2, 6, 7}, today: today), (
+      open: 5,
+      toCome: 21,
+    ));
   });
 
   test('statePrecedenceFollowsTheSpec', () {

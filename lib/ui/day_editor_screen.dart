@@ -45,6 +45,9 @@ const double _GAP = SPACE_M;
 const double _SMALL_GAP = SPACE_S;
 const double _PROGRESS_HEIGHT = SPACE_XS;
 
+/// How long a day must be open to count as checked, so days swiped past don't.
+const Duration VIEWED_AFTER = Duration(seconds: 1);
+
 /// How long the pages take to go back to a day the parent chose to stay on.
 const Duration _PAGE_BACK_DURATION = Duration(milliseconds: 300);
 
@@ -749,7 +752,55 @@ class _DayPageState extends ConsumerState<_DayPage> {
   /// The parent framed a picture on this page, so the drag hint has done its job.
   bool _framed = false;
 
+  /// Runs while an unchecked clip is shown; when it ends, the parent has looked at the clip.
+  Timer? _viewTimer;
+
+  /// The clip [_viewTimer] runs or ran for; null while none is shown that could be checked.
+  String? _viewedKey;
+
   LocalDate get _day => widget.day;
+
+  @override
+  void initState() {
+    super.initState();
+    _watchView();
+  }
+
+  @override
+  void didUpdateWidget(_DayPage oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    _watchView();
+  }
+
+  @override
+  void dispose() {
+    _viewTimer?.cancel();
+    super.dispose();
+  }
+
+  /// Starts the time anew whenever another clip is shown, and stops it when the page goes.
+  void _watchView() {
+    final slot = widget.plan.slots[_day];
+    final canCheck = widget.isShown && widget.editable && slot != null && !slot.isChecked;
+    final key = canCheck ? slot.itemKey : null;
+    if (key == _viewedKey) {
+      return;
+    }
+    _viewTimer?.cancel();
+    _viewedKey = key;
+    if (key != null) {
+      _viewTimer = Timer(VIEWED_AFTER, () => unawaited(_markViewed(key)));
+    }
+  }
+
+  Future<void> _markViewed(String itemKey) async {
+    try {
+      await ref.read(monthRepositoryProvider).markViewed(widget.monthId, _day, itemKey);
+    } on Exception catch (error) {
+      // Broad on purpose: only the tick is missing, and the next look sets it.
+      debugPrint('Marking $_day of month ${widget.monthId} viewed failed: $error');
+    }
+  }
 
   String get _locale => Localizations.localeOf(context).toLanguageTag();
 

@@ -277,7 +277,7 @@ class MonthItems extends Table with TableInfo {
   }
 
   @override
-  List<String> get customConstraints => const ['PRIMARY KEY(month_id, "key")'];
+  List<String> get customConstraints => const ['PRIMARY KEY (month_id, "key")'];
   @override
   bool get dontWriteConstraints => true;
 }
@@ -372,7 +372,7 @@ class Slots extends Table with TableInfo {
   }
 
   @override
-  List<String> get customConstraints => const ['PRIMARY KEY(month_id, day)'];
+  List<String> get customConstraints => const ['PRIMARY KEY (month_id, day)'];
   @override
   bool get dontWriteConstraints => true;
 }
@@ -418,7 +418,7 @@ class DismissedDays extends Table with TableInfo {
   }
 
   @override
-  List<String> get customConstraints => const ['PRIMARY KEY(month_id, day)'];
+  List<String> get customConstraints => const ['PRIMARY KEY (month_id, day)'];
   @override
   bool get dontWriteConstraints => true;
 }
