@@ -10,17 +10,17 @@ yours.
   a complaint), the alternatives you considered are Kidlapse (recommended), Blinklings and Little
   Seconds. The display name is cheap to change; the package ID `dev.kidsdiary.app` can never
   change after publishing.
-- [ ] **Play Console account.** Register at https://play.google.com/console (one-time fee of
+- [x] **Play Console account.** Register at https://play.google.com/console (one-time fee of
   $25). Choose "personal" or "organization" honestly; the closed-test rule below applies to new
   personal accounts.
-- [ ] **Identity verification.** Play asks for ID and an address (and a phone number). Do it
+- [x] **Identity verification.** Play asks for ID and an address (and a phone number). Do it
   early; it can take days. The closed test's 14 days (step 6) are the long pole, so start it as
   early as possible after verification.
 
 ## 2. Privacy policy
 
 - [x] Contact address in `docs/privacy/index.html`: 1sdiary.app@gmail.com.
-- [ ] Host it with GitHub Pages from the public repo `Ocr4m/1s-diary` (repo Settings, Pages,
+- [x] Host it with GitHub Pages from the public repo `Ocr4m/1s-diary` (repo Settings, Pages,
   deploy from a branch, `main`, folder `/docs`). The page is then at
   https://ocr4m.github.io/1s-diary/privacy/. Open it and check both languages show.
 - [x] `PRIVACY_POLICY_URL` in `lib/app/privacy.dart` points at that address, so the About page
@@ -34,30 +34,30 @@ Releases are built and signed by GitHub Actions; see `docs/releasing.md`.
   ("Release signing"), and back up the keystore and passwords.
 - [x] Release workflow, version scheme (`1.0.0+10000`), `CHANGELOG.md` and Play notes in
   `docs/store/whatsnew/`.
-- [ ] Put the upload key into the GitHub "release" environment (secrets in `docs/releasing.md`)
+- [x] Put the upload key into the GitHub "release" environment (secrets in `docs/releasing.md`)
   and check it with a dry run.
 - [ ] Tag `v1.0.0` and take the bundle from the run's artifacts for the first, manual upload.
 - [ ] After that, add `PLAY_SERVICE_ACCOUNT_JSON` so later releases upload by themselves.
 
 ## 4. Store listing (Play Console, Grow, Store presence)
 
-- [ ] Default language English; add German as a translation.
-- [ ] Title, short and full description from `docs/store/en.md` and `docs/store/de.md`. Limits:
+- [x] Default language English; add German as a translation.
+- [x] Title, short and full description from `docs/store/en.md` and `docs/store/de.md`. Limits:
   title 30, short 80, full 4000 characters.
-- [ ] App icon: `docs/store/icon-512.png` (512 x 512, 32-bit PNG).
+- [x] App icon: `docs/store/icon-512.png` (512 x 512, 32-bit PNG).
 - [x] Feature graphic (1024 x 500): `docs/store/feature-graphic-en.png` and `-de.png`, made from
   the brief in `docs/store/en.md` (German line: "Eine Sekunde am Tag.").
 - [x] Phone screenshots: `docs/store/screenshots/en/` and `docs/store/screenshots/de/`, five each
   in the order of the list in `docs/store/en.md`, 1080 x 2160 (Play allows at most 2:1). Made on
   an emulator with free-licence Mixkit clips, no status or navigation bar.
-- [ ] Privacy policy URL: the one from step 2.
+- [x] Privacy policy URL: the one from step 2.
 
 ## 5. App content (Play Console, Policy)
 
-- [ ] **Content rating questionnaire.** The app has no violence, no user-to-user contact and no
+- [x] **Content rating questionnaire.** The app has no violence, no user-to-user contact and no
   purchases; answer truthfully.
-- [ ] **Data safety.** Use `docs/store/data-safety.md`.
-- [ ] Ads: none. Target audience: parents (adults), not children. Declare "not designed for
+- [x] **Data safety.** Use `docs/store/data-safety.md`.
+- [x] Ads: none. Target audience: parents (adults), not children. Declare "not designed for
   children", because the app is a tool for parents. Answer the other declarations (news app,
   government, health and so on) with "No".
 - [ ] **Foreground service declaration** (App content, Foreground service permissions). The app

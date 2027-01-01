@@ -6,7 +6,7 @@ All notable changes to 1s Diary. The format follows
 tagged version as the GitHub release notes; the short Play Store notes are in
 `docs/store/whatsnew/`.
 
-## [1.0.0] - Unreleased
+## [1.0.0] - 2027-01-01
 
 The first public release.
 
