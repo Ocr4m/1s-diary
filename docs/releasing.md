@@ -29,9 +29,8 @@ step in Play Console.
    git push origin v1.2.3
    ```
 
-6. On GitHub, Actions, "Release": approve the waiting run (the "release" environment asks for it).
-7. When the run is done, the version is on the Play closed test track, and the GitHub release
-   exists. Promote it to production in Play Console when it has been tested.
+6. The tag starts Actions, "Release", without any further approval. When the run is done, the
+   version is on the Play closed test track, and the GitHub release exists. Promote it to production in Play Console when it has been tested.
 
 The tag must match the pubspec version (`v` + `x.y.z`) and point to a commit on `main`, or the
 run stops before it builds anything.
@@ -45,7 +44,7 @@ uploading it or creating a release. The bundle and R8 mapping are kept as the ru
 ## Secrets
 
 They live in the repository's **release** environment (Settings, Environments, release), which
-only `main` and `v*` tags may use and which needs the maintainer's approval for every run.
+only `main` and `v*` tags may use. Runs don't wait for an approval: pushing a tag is the release.
 Pull requests never see them.
 
 | Secret | What it is |
