@@ -6,6 +6,22 @@ All notable changes to 1s Diary. The format follows
 tagged version as the GitHub release notes; the short Play Store notes are in
 `docs/store/whatsnew/`.
 
+## [1.0.2] - 2027-01-01
+
+### Added
+
+- Three pictured steps show how clips get in: select, tap Share, pick 1s Diary.
+- The tour says that the finished video is vertical and what happens to landscape clips.
+
+### Fixed
+
+- Day pictures in the calendar and on the start screen are sharp.
+- The start screen shows the part of a landscape clip that the video keeps.
+
+### Removed
+
+- The last two Android permissions, which came with the video library. 1s Diary now needs none.
+
 ## [1.0.1] - 2027-01-01
 
 ### Changed

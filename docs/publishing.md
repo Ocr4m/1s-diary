@@ -45,11 +45,11 @@ Releases are built and signed by GitHub Actions; see `docs/releasing.md`.
 - [x] Title, short and full description from `docs/store/en.md` and `docs/store/de.md`. Limits:
   title 30, short 80, full 4000 characters.
 - [x] App icon: `docs/store/icon-512.png` (512 x 512, 32-bit PNG).
-- [x] Feature graphic (1024 x 500): `docs/store/feature-graphic-en.png` and `-de.png`, made from
-  the brief in `docs/store/en.md` (German line: "Eine Sekunde am Tag.").
-- [x] Phone screenshots: `docs/store/screenshots/en/` and `docs/store/screenshots/de/`, five each
-  in the order of the list in `docs/store/en.md`, 1080 x 2160 (Play allows at most 2:1). Made on
-  an emulator with free-licence Mixkit clips, no status or navigation bar.
+- [ ] Feature graphic (1024 x 500): `docs/store/feature-graphic-en.png` and `-de.png`.
+- [ ] Phone screenshots: `docs/store/screenshots/en/` and `docs/store/screenshots/de/`, five each
+  in the order of the list in `docs/store/en.md`, 1440 x 2560. The app screens were captured on an
+  emulator with free-licence Pexels clips. The listing promises "no permissions", which is true
+  from 1.0.2 on, so that version goes out first.
 - [x] Privacy policy URL: the one from step 2.
 
 ## 5. App content (Play Console, Policy)
@@ -91,7 +91,12 @@ It needs `rsvg-convert` and `python3`, and writes `docs/store/icon-512.png` as a
 32-bit (RGBA) PNG, as Play wants. `rsvg-convert` alone writes RGB for an opaque image, so
 `tool/png_add_alpha.py` adds the alpha channel.
 
-The feature graphics come from `docs/store/feature-graphic-en.svg` and `-de.svg`; after editing
-one, run `tool/make_feature_graphic.sh`. It renders the text in Roboto Medium from Flutter's
-bundled fonts, so it needs `flutter` on the PATH and `rsvg-convert`. The text positions in the
-SVGs were measured for these exact lines, so re-centre them if the wording changes.
+## Regenerating the store pictures
+
+`tool/make_store_screenshots.sh` builds the screenshots and the feature graphics from
+`tool/store_screenshots/page.html` (layout and headlines) and `docs/store/source/` (app captures
+and clip frames). It needs Google Chrome, `ffmpeg` and `flutter` on the PATH, for the Roboto fonts
+bundled with Flutter. To retake the captures: emulator at 1440 x 2640 and 560 dpi with gesture
+navigation, then cut 84 px off the top and the bottom. The demo clips are from
+[Pexels](https://www.pexels.com/license/); the licence asks for no credit, and nobody may be shown
+in a bad light or as endorsing the app.

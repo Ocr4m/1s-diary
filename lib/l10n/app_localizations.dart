@@ -1434,7 +1434,7 @@ abstract class AppLocalizations {
   /// No description provided for @tourWelcomeBody.
   ///
   /// In en, this message translates to:
-  /// **'One second a day, one video a month – for each of your children.'**
+  /// **'One second a day, one vertical video a month – for each of your children.'**
   String get tourWelcomeBody;
 
   /// No description provided for @tourShareTitle.
@@ -1446,7 +1446,7 @@ abstract class AppLocalizations {
   /// No description provided for @tourShareBody.
   ///
   /// In en, this message translates to:
-  /// **'Photos and videos come in from other apps: share them from your Gallery, Google Photos or WhatsApp.'**
+  /// **'Photos and videos come in from other apps: share them from your Gallery, Google Photos or WhatsApp.\n\nVertical clips fit best. For landscape ones you choose the part to show.'**
   String get tourShareBody;
 
   /// No description provided for @tourChildTitle.

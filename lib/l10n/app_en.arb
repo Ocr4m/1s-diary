@@ -587,9 +587,9 @@
     }
   },
   "tourWelcomeTitle": "Welcome to 1s Diary",
-  "tourWelcomeBody": "One second a day, one video a month – for each of your children.",
+  "tourWelcomeBody": "One second a day, one vertical video a month – for each of your children.",
   "tourShareTitle": "Share photos & videos in",
-  "tourShareBody": "Photos and videos come in from other apps: share them from your Gallery, Google Photos or WhatsApp.",
+  "tourShareBody": "Photos and videos come in from other apps: share them from your Gallery, Google Photos or WhatsApp.\n\nVertical clips fit best. For landscape ones you choose the part to show.",
   "tourChildTitle": "Pick the child",
   "tourChildBody": "Every item goes on the day it was taken. You can fix a day in the calendar any time.",
   "tourAddMyChildren": "Add my children",

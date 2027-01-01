@@ -6,7 +6,7 @@
 
 ## Short description
 
-One second a day for each child, made into a video every month.
+One second a day, one film a month. No ads, no account, no internet.
 
 ## Full description
 
@@ -15,18 +15,28 @@ One second a day for each child, made into a video every month.
 Pick one second from each day, and 1s Diary joins the seconds of a month into a single video. Keep
 it as a memory, or share it with the family.
 
-FREE, NO ADS, NO WATERMARK
-1s Diary is free. There are no ads, no watermark on your videos, and no payment for extra
-children.
+NO ADS, NO PURCHASES, NO ACCOUNT, NO PERMISSIONS
+- No ads and no tracking.
+- No in-app purchases and no subscription. 1s Diary is free, and nothing is locked.
+- No account and no sign-in.
+- No internet access: your children's videos can't be uploaded anywhere.
+- No permissions: 1s Diary only ever sees the photos and videos you share to it.
+- No watermark on your videos.
+- Open source: anyone can check all of this in the code.
 
 SEVERAL CHILDREN
 Keep a separate diary for each child. Each child has their own days, their own months and their own
 videos. Add as many children as you like.
 
-BRING IN CLIPS FROM ANY APP
-Your photos and videos are wherever they are: in the gallery, in Google Photos, in WhatsApp chats
-with the grandparents or the daycare group. Open them there, tap Share and choose 1s Diary. It
-works from any app that can share photos or videos.
+SHARE CLIPS IN FROM YOUR GALLERY
+1. Open your gallery, Google Photos or WhatsApp and select photos and videos.
+2. Tap Share.
+3. Choose 1s Diary.
+It works from any app that can share photos or videos.
+
+MADE FOR VERTICAL VIDEO
+The finished film is vertical (9:16), just right for phones. Clips and photos taken upright fit
+best. For landscape ones you choose which part to show.
 
 DATES ARE FOUND AUTOMATICALLY
 1s Diary reads the capture date of each photo or video and puts it on the right day. When a date
@@ -53,20 +63,20 @@ Start today. A year from now you will have twelve short films of the year your c
 
 ## Screenshots
 
-Phone screenshots, at least 2 and at most 8, in this order:
+Five phone screenshots, 1440 x 2560 (9:16), each with a headline. Google recommends apps only with
+at least four in 9:16 or 16:9. Made by `tool/make_store_screenshots.sh`:
 
-1. Home: the list of months.
-2. Calendar: a month with several days filled, one with a "date uncertain" marker.
-3. Day editor: choosing the second of a clip.
-4. Receive screen: items arriving from "Share".
-5. Render: the finished video of a month, ready to watch and share.
+1. Video: the finished vertical video of a month.
+2. Share: select in a gallery, tap Share, choose 1s Diary. A drawn, neutral gallery.
+3. Calendar: a month with its days filled.
+4. Private: no ads, no account, no internet access, no in-app purchases, no permissions.
+5. Editor: choosing the second of a clip.
 
 ## Feature graphic brief
 
-1024 x 500 px, PNG or JPEG, no transparency.
+1024 x 500 px, PNG without transparency, made by `tool/make_store_screenshots.sh`.
 
-- Background: the app's warm orange (#D96A3F).
-- Left: the "1s" mark from the launcher icon, large, in white.
-- Right: the line "One second a day." in a clean sans-serif, white.
-- Keep text and mark in the central area; Play may crop the edges.
-- No ratings, no store badges, no competitor names.
+- Background: the app's warm orange (#D96A3F), with the "1s" mark.
+- Left: "One second a day. One film a month." and "No ads, no account, no internet access".
+- Right: two clips from the demo diary.
+- No ratings, no store badges, no competitor names, and not the word "free", as Google asks.

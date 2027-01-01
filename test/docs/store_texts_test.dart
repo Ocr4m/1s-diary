@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 
@@ -20,6 +21,12 @@ String section(String markdown, String heading) {
     body.add(line);
   }
   return body.join('\n').trim();
+}
+
+/// Width and height from a PNG's header: two big-endian numbers from byte 16 on.
+(int, int) pngSize(File file) {
+  final header = ByteData.sublistView(file.readAsBytesSync(), 16, 24);
+  return (header.getUint32(0), header.getUint32(4));
 }
 
 void main() {
@@ -94,13 +101,41 @@ void main() {
     }
   });
 
-  test('theReceiveScreenshotDoesNotPromiseADateMarker', () {
-    for (final file in files) {
-      final screenshots = section(File(file).readAsStringSync(), 'Screenshots');
-      final receive = RegExp(r'^4\. .*$', multiLine: true).firstMatch(screenshots)!.group(0)!;
+  test('theListingPromisesNoAdsPurchasesAccountInternetOrPermissions', () {
+    const promises = <String, List<String>>{
+      'docs/store/en.md': <String>[
+        'No ads',
+        'No in-app purchases',
+        'No account',
+        'No internet access',
+        'No permissions',
+      ],
+      'docs/store/de.md': <String>[
+        'Keine Werbung',
+        'Keine In-App-Käufe',
+        'Kein Konto',
+        'Kein Internetzugriff',
+        'Keine Berechtigungen',
+      ],
+    };
+    for (final entry in promises.entries) {
+      final full = section(File(entry.key).readAsStringSync(), 'Full description');
 
-      expect(receive, isNot(contains('unsicher')), reason: file);
-      expect(receive, isNot(contains('uncertain')), reason: file);
+      for (final promise in entry.value) {
+        expect(full, contains('- $promise'), reason: entry.key);
+      }
+    }
+  });
+
+  test('theStorePicturesHaveTheSizesGoogleRecommends', () {
+    for (final language in <String>['en', 'de']) {
+      final pictures = Directory('docs/store/screenshots/$language').listSync().whereType<File>();
+
+      expect(pictures, hasLength(5), reason: language);
+      for (final picture in pictures) {
+        expect(pngSize(picture), (1440, 2560), reason: picture.path);
+      }
+      expect(pngSize(File('docs/store/feature-graphic-$language.png')), (1024, 500));
     }
   });
 }

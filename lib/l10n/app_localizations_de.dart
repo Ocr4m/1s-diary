@@ -855,14 +855,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get tourWelcomeBody =>
-      'Eine Sekunde pro Tag, ein Video pro Monat – für jedes deiner Kinder.';
+      'Eine Sekunde pro Tag, ein Hochformat-Video pro Monat – für jedes deiner Kinder.';
 
   @override
   String get tourShareTitle => 'Fotos & Videos teilen';
 
   @override
   String get tourShareBody =>
-      'Fotos und Videos kommen aus anderen Apps: Teile sie aus deiner Galerie, Google Fotos oder WhatsApp.';
+      'Fotos und Videos kommen aus anderen Apps: Teile sie aus deiner Galerie, Google Fotos oder WhatsApp.\n\nAm besten passen Aufnahmen im Hochformat. Bei Querformat wählst du den Ausschnitt.';
 
   @override
   String get tourChildTitle => 'Wähle das Kind';

@@ -6,7 +6,7 @@
 
 ## Short description
 
-Eine Sekunde pro Tag für jedes Kind, jeden Monat als Video.
+Eine Sekunde pro Tag, ein Film pro Monat. Ohne Werbung, Konto und Internet.
 
 ## Full description
 
@@ -15,18 +15,28 @@ Eine Sekunde pro Tag für jedes Kind, jeden Monat als Video.
 Du wählst aus jedem Tag eine Sekunde, und 1s Diary fügt die Sekunden eines Monats zu einem Video
 zusammen. Behalte es als Erinnerung oder teile es mit der Familie.
 
-KOSTENLOS, OHNE WERBUNG, OHNE WASSERZEICHEN
-1s Diary ist kostenlos. Es gibt keine Werbung, kein Wasserzeichen auf deinen Videos und keine
-Zahlung für weitere Kinder.
+KEINE WERBUNG, KEINE KÄUFE, KEIN KONTO, KEINE BERECHTIGUNGEN
+- Keine Werbung und kein Tracking.
+- Keine In-App-Käufe und kein Abo. 1s Diary ist kostenlos, und nichts ist gesperrt.
+- Kein Konto und keine Anmeldung.
+- Kein Internetzugriff: Die Videos deiner Kinder können nirgendwohin hochgeladen werden.
+- Keine Berechtigungen: 1s Diary sieht nur die Fotos und Videos, die du mit der App teilst.
+- Kein Wasserzeichen auf deinen Videos.
+- Open Source: Jeder kann all das im Code nachprüfen.
 
 MEHRERE KINDER
 Führe für jedes Kind ein eigenes Tagebuch. Jedes Kind hat seine eigenen Tage, Monate und Videos.
 Du kannst so viele Kinder anlegen, wie du möchtest.
 
-CLIPS AUS JEDER APP HINEINBRINGEN
-Deine Fotos und Videos liegen, wo sie eben liegen: in der Galerie, in Google Fotos, in
-WhatsApp-Chats mit den Großeltern oder der Kita-Gruppe. Öffne sie dort, tippe auf Teilen und wähle
-1s Diary. Das klappt aus jeder App, die Fotos oder Videos teilen kann.
+CLIPS AUS DEINER GALERIE TEILEN
+1. Öffne deine Galerie, Google Fotos oder WhatsApp und wähle Fotos und Videos aus.
+2. Tippe auf „Teilen“.
+3. Wähle 1s Diary.
+Das klappt aus jeder App, die Fotos oder Videos teilen kann.
+
+GEMACHT FÜR HOCHFORMAT
+Der fertige Film ist im Hochformat (9:16), genau richtig fürs Smartphone. Hochkant aufgenommene
+Clips und Fotos passen am besten. Bei Querformat wählst du, welcher Ausschnitt zu sehen ist.
 
 DAS DATUM ERKENNT SICH VON SELBST
 1s Diary liest das Aufnahmedatum jedes Fotos und Videos und legt es auf den richtigen Tag. Wenn
@@ -55,15 +65,8 @@ gewachsen sind.
 
 ## Screenshots
 
-Smartphone-Screenshots, mindestens 2 und höchstens 8, in dieser Reihenfolge (App auf Deutsch):
-
-1. Start: die Liste der Monate.
-2. Kalender: ein Monat mit mehreren gefüllten Tagen, einer mit der Markierung „Datum unsicher“.
-3. Tageseditor: die Sekunde eines Clips wählen.
-4. Empfangsbildschirm: per „Teilen“ ankommende Einträge.
-5. Render: das fertige Video eines Monats, bereit zum Ansehen und Teilen.
+Dieselben fünf Bilder wie in `en.md`, mit deutschen Überschriften und der App auf Deutsch.
 
 ## Feature-Grafik
 
-Siehe die englische Vorgabe in `en.md`. 1024 x 500 px; als Text die Zeile „Eine Sekunde pro Tag.“
-statt der englischen.
+Siehe `en.md`, mit deutschem Text.

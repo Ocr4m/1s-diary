@@ -70,6 +70,14 @@ void main() {
     }
   });
 
+  testWidgets('theTourSaysThatTheVideoIsVertical', (tester) async {
+    await pumpTour(tester);
+    expect(find.textContaining('vertical video'), findsOneWidget);
+
+    await next(tester);
+    expect(find.textContaining('landscape'), findsOneWidget);
+  });
+
   testWidgets('theShareStepsAreReadOutInTheTour', (tester) async {
     await pumpTour(tester);
     await next(tester);
