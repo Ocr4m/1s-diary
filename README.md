@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/store/icon-512.png" alt="1s Diary app icon" width="112">
+  <img src="docs/store/feature-graphic-en.png" alt="1s Diary: one second a day, one film a month. No ads, no account, no internet access." width="820">
 </p>
 
 <h1 align="center">1s Diary</h1>
@@ -13,13 +13,21 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-blue" alt="License: GPL-3.0"></a>
   <img src="https://img.shields.io/badge/Flutter-3.50-02569B?logo=flutter&logoColor=white" alt="Flutter 3.50">
   <img src="https://img.shields.io/badge/Android-11%2B-3DDC84?logo=android&logoColor=white" alt="Android 11+">
-  <img src="https://img.shields.io/badge/internet%20permission-none-success" alt="No internet permission">
+  <img src="https://img.shields.io/badge/Android%20permissions-none-success" alt="No Android permissions">
 </p>
 
 <p align="center">
-  <img src="docs/readme/demo.gif" alt="1s Diary demo: the home screen with two months, a month's calendar, picking the second of a clip in the day editor, and rendering and playing the month's video" width="300">
+  <img src="docs/readme/demo.gif" alt="1s Diary demo: a month's calendar, picking the second of a clip in the day editor, the green tick on the checked day, and the finished video of a month" width="300">
+</p>
+
+<p align="center">
+  <img src="docs/store/screenshots/en/1_video.png" alt="The finished vertical video of a month" width="160">
+  <img src="docs/store/screenshots/en/2_share.png" alt="Sharing clips from a gallery to 1s Diary" width="160">
+  <img src="docs/store/screenshots/en/3_calendar.png" alt="The calendar of a month with its days filled" width="160">
+  <img src="docs/store/screenshots/en/4_private.png" alt="No ads, no account, no internet access, no in-app purchases, no permissions" width="160">
+  <img src="docs/store/screenshots/en/5_editor.png" alt="Choosing the second of a clip" width="160">
   <br>
-  <sub>Demo clips from <a href="https://mixkit.co/">Mixkit</a> (Mixkit Free License).</sub>
+  <sub>Demo clips from <a href="https://www.pexels.com/">Pexels</a> (<a href="https://www.pexels.com/license/">Pexels License</a>).</sub>
 </p>
 
 ---
@@ -36,7 +44,8 @@ day it was recorded, picks a lively second from every clip and joins the seconds
   1s Diary. Motion photos count as clips.
 - **Dates found automatically.** Items land on the day they were captured. When a date can only be
   guessed (for example from a WhatsApp file name), the item is marked as uncertain.
-- **A calendar of the month.** See at a glance which days are filled, open or still to come.
+- **A calendar of the month.** See at a glance which days are filled, open or still to come. A
+  green tick marks the days you have already checked.
 - **Day editor.** Scrub to the second you want, frame portrait shots, change a clip's date, or
   borrow a spare clip from a nearby day by hand.
 - **Rendered on the device.** The month's video is built with Media3 Transformer (HEVC), with
@@ -46,9 +55,9 @@ day it was recorded, picks a lively second from every clip and joins the seconds
 
 ## Privacy
 
-1s Diary has **no internet permission**. There is no account, no analytics, no ads and no
-tracking. Clips, months and children's names stay in the app's private storage on the phone;
-only what you share yourself leaves the app. See the
+1s Diary needs **no Android permissions at all**, not even internet access. There is no account,
+no analytics, no ads and no tracking. Clips, months and children's names stay in the app's private
+storage on the phone; only what you share yourself leaves the app. See the
 [privacy policy](https://ocr4m.github.io/1s-diary/privacy/).
 
 ## How it works
