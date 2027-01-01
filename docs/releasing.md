@@ -69,18 +69,18 @@ the bundle from the run's artifacts and upload it in Play Console by hand. This 
 **very first** bundle goes in, because Play only accepts API uploads for an app that exists and
 has had a release.
 
-Setting up access once the developer account is verified:
+How access is set up (since 2027-01-01), in case it has to be redone:
 
-1. Google Cloud Console: create a project (or use one), enable the "Google Play Android Developer
-   API", create a service account and a JSON key for it.
-2. Play Console, Users and permissions: invite the service account's email and give it release
-   rights for 1s Diary (release to testing tracks; production too, if wanted).
-3. Store the JSON as the `PLAY_SERVICE_ACCOUNT_JSON` secret in the release environment.
+1. Google Cloud Console: a project with the "Google Play Android Developer API" enabled, and in it
+   a service account without any cloud roles and a JSON key for it.
+2. Play Console, Users and permissions: the service account's email is invited for 1s Diary only,
+   with the right to release to testing tracks. It can't release to production.
+3. The JSON is the `PLAY_SERVICE_ACCOUNT_JSON` secret in the release environment; no other copy is
+   kept. To replace the key, create a new one, update the secret and delete the old key.
 
-Until the first release has been published by hand, Play only accepts uploads with status
-`draft`; set `PLAY_RELEASE_STATUS: draft` in the workflow for that time if needed. The workflow
-uploads to the closed testing track (`PLAY_TRACK: alpha`); change it to `production` once Play
-grants production access, or keep testing first and promote in Play Console.
+The workflow uploads to the closed testing track (`PLAY_TRACK: alpha`) and rolls the version out
+to its testers once Google has reviewed it. Promote to production in Play Console; to let the
+workflow do that later, change `PLAY_TRACK` and give the service account the production right.
 
 ## Crash reports
 

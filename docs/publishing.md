@@ -36,8 +36,8 @@ Releases are built and signed by GitHub Actions; see `docs/releasing.md`.
   `docs/store/whatsnew/`.
 - [x] Put the upload key into the GitHub "release" environment (secrets in `docs/releasing.md`)
   and check it with a dry run.
-- [ ] Tag `v1.0.0` and take the bundle from the run's artifacts for the first, manual upload.
-- [ ] After that, add `PLAY_SERVICE_ACCOUNT_JSON` so later releases upload by themselves.
+- [x] Tag `v1.0.0` and take the bundle from the run's artifacts for the first, manual upload.
+- [x] After that, add `PLAY_SERVICE_ACCOUNT_JSON` so later releases upload by themselves.
 
 ## 4. Store listing (Play Console, Grow, Store presence)
 
