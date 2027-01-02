@@ -111,6 +111,9 @@ class ShareImporter {
       } on _ItemFailure catch (error) {
         _logFailure(index, error.detail);
         failed.add(ImportFailure(filename: filename, reason: error.reason));
+      } on ShareStorageFullException catch (error) {
+        _logFailure(index, error.message);
+        failed.add(ImportFailure(filename: filename, reason: ImportFailureReason.unsavable));
       } on ShareCopyException catch (error) {
         _logFailure(index, error.message);
         failed.add(ImportFailure(filename: filename, reason: ImportFailureReason.unreadable));

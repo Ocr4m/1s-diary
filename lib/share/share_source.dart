@@ -4,6 +4,9 @@ import 'package:flutter/services.dart';
 
 const String SHARE_METHOD_CHANNEL = 'kidsdiary/share';
 
+/// The native side's error code for a device that ran out of space.
+const String _STORAGE_FULL_CODE = 'STORAGE_FULL';
+
 /// What the sharing app told us about one item.
 class SharedItemInfo {
   const SharedItemInfo({
@@ -51,6 +54,11 @@ class ShareCopyException implements Exception {
   String toString() => 'ShareCopyException: $message';
 }
 
+/// The device ran out of space during the copy, so the sharing app is not to blame.
+class ShareStorageFullException extends ShareCopyException {
+  const ShareStorageFullException(super.message);
+}
+
 /// Reads shares through the native side registered in `MainActivity`.
 class MethodChannelShareSource implements ShareSource {
   MethodChannelShareSource({
@@ -60,6 +68,10 @@ class MethodChannelShareSource implements ShareSource {
   }
 
   final MethodChannel _channel;
+
+  /// Each URI as Android wrote it. [Uri] lower-cases the authority, but Android finds a provider,
+  /// and the read permission for it, only by the exact name.
+  final Map<Uri, String> _originals = <Uri, String>{};
   final StreamController<void> _arrivals = StreamController<void>.broadcast();
 
   @override
@@ -69,15 +81,15 @@ class MethodChannelShareSource implements ShareSource {
   Future<List<Uri>> takePending() async {
     final reply = await _invoke('takePending', null);
     return _parse('takePending', () {
-      return List<Uri>.unmodifiable(
-        (reply as List<Object?>).map((uri) => Uri.parse(uri as String)),
-      );
+      return List<Uri>.unmodifiable(<Uri>[
+        for (final original in (reply as List<Object?>).cast<String>()) _remember(original),
+      ]);
     });
   }
 
   @override
   Future<SharedItemInfo> describe(Uri uri) async {
-    final reply = await _invoke('describe', <String, Object?>{'uri': uri.toString()});
+    final reply = await _invoke('describe', <String, Object?>{'uri': _originalOf(uri)});
     return _parse('describe', () {
       final map = reply as Map<Object?, Object?>;
       return SharedItemInfo(
@@ -93,11 +105,19 @@ class MethodChannelShareSource implements ShareSource {
   @override
   Future<int> copy(Uri uri, String destPath) async {
     final reply = await _invoke('copy', <String, Object?>{
-      'uri': uri.toString(),
+      'uri': _originalOf(uri),
       'destPath': destPath,
     });
     return _parse('copy', () => reply as int);
   }
+
+  Uri _remember(String original) {
+    final uri = Uri.parse(original);
+    _originals[uri] = original;
+    return uri;
+  }
+
+  String _originalOf(Uri uri) => _originals[uri] ?? uri.toString();
 
   Future<void> _onCall(MethodCall call) async {
     if (call.method == 'shareArrived') {
@@ -111,7 +131,10 @@ class MethodChannelShareSource implements ShareSource {
     try {
       reply = await _channel.invokeMethod<Object?>(method, arguments);
     } on PlatformException catch (error) {
-      throw ShareCopyException(error.message ?? error.code);
+      final message = error.message ?? error.code;
+      throw error.code == _STORAGE_FULL_CODE
+          ? ShareStorageFullException(message)
+          : ShareCopyException(message);
     } on MissingPluginException catch (error) {
       throw ShareCopyException('No native share support for $method: ${error.message}');
     }

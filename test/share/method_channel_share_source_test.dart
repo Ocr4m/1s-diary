@@ -72,6 +72,37 @@ void main() {
     );
   });
 
+  test('anAuthorityWithCapitalsGoesBackToAndroidUnchanged', () async {
+    // Uri.parse lower-cases it, but Android finds providers by their exact name.
+    const original = 'content://com.example.files.FileProvider/DCIM/a.mp4';
+    final asked = <Object?>[];
+    messenger.setMockMethodCallHandler(channel, (call) async {
+      if (call.method == 'takePending') {
+        return <Object?>[original];
+      }
+      asked.add((call.arguments as Map<Object?, Object?>)['uri']);
+      return call.method == 'copy' ? 1 : <Object?, Object?>{'displayName': 'a.mp4'};
+    });
+    final source = MethodChannelShareSource();
+
+    final uri = (await source.takePending()).single;
+    await source.describe(uri);
+    await source.copy(uri, '/files/a.mp4');
+
+    expect(asked, <String>[original, original]);
+  });
+
+  test('aFullDeviceThrowsShareStorageFullException', () async {
+    messenger.setMockMethodCallHandler(channel, (call) async {
+      throw PlatformException(code: 'STORAGE_FULL', message: 'copy failed: ENOSPC');
+    });
+
+    await expectLater(
+      MethodChannelShareSource().copy(Uri.parse('content://photos/1'), '/files/1.jpg'),
+      throwsA(isA<ShareStorageFullException>()),
+    );
+  });
+
   test('shareArrivedEmitsOnArrivals', () async {
     final source = MethodChannelShareSource();
     final arrivals = <void>[];

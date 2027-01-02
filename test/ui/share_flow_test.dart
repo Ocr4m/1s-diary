@@ -678,6 +678,22 @@ void main() {
       expect(importer.imports, isEmpty);
     });
 
+    testWidgets('aShareDuringTheSpaceQuestionReplacesItAndStays', (tester) async {
+      await shareTooBigFor(tester, free: 1000 * BYTES);
+      expect(find.text(en.lowStorageMessage), findsOneWidget);
+      final context = tester.element(find.byType(ShareReceiveScreen, skipOffstage: false));
+      final container = ProviderScope.containerOf(context);
+      source
+        ..pending = <Uri>[uriA]
+        ..infos.clear();
+
+      unawaited(handlePendingShare(container));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(ShareReceiveScreen, skipOffstage: false), findsOneWidget);
+      expect(find.text('Add 1 item for'), findsOneWidget);
+    });
+
     testWidgets('tooLittleSpaceContinueAnywayGoesOnToImport', (tester) async {
       final importer = await shareTooBigFor(tester, free: 1000 * BYTES);
 

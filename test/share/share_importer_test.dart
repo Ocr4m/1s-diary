@@ -59,6 +59,7 @@ class FakeSource implements ShareSource {
   final Map<Uri, SharedItemInfo> infos = <Uri, SharedItemInfo>{};
   final Map<Uri, Uint8List> bytes = <Uri, Uint8List>{};
   final Set<Uri> failingCopies = <Uri>{};
+  final Set<Uri> copiesWithoutRoom = <Uri>{};
   final Set<Uri> failingDescribes = <Uri>{};
   final List<Uri> copied = <Uri>[];
 
@@ -93,6 +94,9 @@ class FakeSource implements ShareSource {
     copied.add(uri);
     if (failingCopies.contains(uri)) {
       throw const ShareCopyException('copy broke');
+    }
+    if (copiesWithoutRoom.contains(uri)) {
+      throw const ShareStorageFullException('ENOSPC');
     }
     File(destPath).writeAsBytesSync(bytes[uri]!);
     return bytes[uri]!.length;
@@ -347,6 +351,16 @@ void main() {
     expect(result.failed.single.reason, ImportFailureReason.unreadable);
     expect(result.imported.single.filename, PHOTO_NAME);
     expect(await leftoverFolders(), hasLength(1));
+  });
+
+  test('aCopyThatFillsTheDeviceIsNotBlamedOnTheSharingApp', () async {
+    final tooBig = source.add('big.mp4', mime: 'video/mp4', content: videoBytes);
+    source.copiesWithoutRoom.add(tooBig);
+
+    final result = await run(<Uri>[tooBig]);
+
+    expect(result.failed.single.reason, ImportFailureReason.unsavable);
+    expect(await leftoverFolders(), isEmpty);
   });
 
   test('describeFailureIsThatItemsFailure', () async {

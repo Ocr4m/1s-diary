@@ -4,6 +4,7 @@ import io.flutter.plugin.common.BinaryMessenger
 import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
 import java.io.FileNotFoundException
+import java.io.IOException
 import java.nio.ByteBuffer
 import java.util.concurrent.Executor
 import org.junit.Assert.assertEquals
@@ -73,6 +74,15 @@ class ShareChannelTest {
 
     assertEquals(listOf("error:SHARE_COPY_FAILED"), result.replies)
     assertTrue(result.message!!.contains("no space left"))
+  }
+
+  @Test
+  fun aFullDeviceRepliesItsOwnError() {
+    source.failure = IOException("write failed: ENOSPC (No space left on device)")
+
+    call("copy", mapOf("uri" to PHOTO, "destPath" to DEST))
+
+    assertEquals(listOf("error:STORAGE_FULL"), result.replies)
   }
 
   @Test

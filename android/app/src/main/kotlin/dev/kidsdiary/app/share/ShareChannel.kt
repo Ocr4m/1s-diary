@@ -69,7 +69,10 @@ class ShareChannel(
       val value = task()
       ({ it.success(value) })
     } catch (e: IOException) {
-      failure("$method failed: ${e.message}")
+      // Android names the errno in the message: "write failed: ENOSPC (No space left on device)".
+      val isFull = e.message?.contains(NO_SPACE_ERRNO) == true
+      val code = if (isFull) ERROR_STORAGE_FULL else ERROR_SHARE_COPY_FAILED
+      failure("$method failed: ${e.message}", code)
     } catch (e: RuntimeException) {
       // Boundary: a provider may throw SecurityException or the like; Dart still needs
       // exactly one answer instead of waiting forever.
@@ -78,8 +81,11 @@ class ShareChannel(
     mainThread.execute { reply(result) }
   }
 
-  private fun failure(message: String): (MethodChannel.Result) -> Unit = {
-    it.error(ERROR_SHARE_COPY_FAILED, message, null)
+  private fun failure(
+    message: String,
+    code: String = ERROR_SHARE_COPY_FAILED,
+  ): (MethodChannel.Result) -> Unit = {
+    it.error(code, message, null)
   }
 
   /** Parses the arguments up front so bad requests fail fast without touching the worker. */
@@ -113,5 +119,7 @@ class ShareChannel(
     const val SHARE_ARRIVED_METHOD = "shareArrived"
     const val ERROR_INVALID_REQUEST = "INVALID_REQUEST"
     const val ERROR_SHARE_COPY_FAILED = "SHARE_COPY_FAILED"
+    const val ERROR_STORAGE_FULL = "STORAGE_FULL"
+    const val NO_SPACE_ERRNO = "ENOSPC"
   }
 }

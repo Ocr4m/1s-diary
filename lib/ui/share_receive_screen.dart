@@ -488,8 +488,10 @@ class _ShareReceiveScreenState extends ConsumerState<ShareReceiveScreen> {
     }
   }
 
+  /// A newer share may have replaced this screen while it waited for an answer; popping then
+  /// would close the newer one.
   void _done() {
-    if (mounted) {
+    if (mounted && (ModalRoute.of(context)?.isCurrent ?? false)) {
       Navigator.of(context).pop();
     }
   }
