@@ -6,7 +6,7 @@ All notable changes to Little Seconds, called 1s Diary up to 1.0.3. The format f
 tagged version as the GitHub release notes; the short Play Store notes are in
 `docs/store/whatsnew/`.
 
-## [Unreleased]
+## [1.0.5] - 2027-01-02
 
 ### Fixed
 
