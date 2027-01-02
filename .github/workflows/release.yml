@@ -123,6 +123,9 @@ jobs:
             exit 1
           fi
 
+      - name: Check the bundle runs on Android 11
+        run: tool/check_android11_casts.sh "$BUNDLE"
+
       - name: Keep the bundle and the R8 mapping
         uses: actions/upload-artifact@v7
         with:
