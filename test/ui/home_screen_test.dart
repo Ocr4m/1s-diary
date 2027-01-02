@@ -664,6 +664,19 @@ void main() {
     await pumpHome(tester);
 
     expect(inCard(10, en.homeFreesTotal('1.4 GB')), findsOneWidget);
+
+    // With very large text the month's name keeps its line (the test font is extra wide).
+    final title = inCard(10, 'October 2026');
+    tester.view.physicalSize = const Size(700, 1200);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpAndSettle();
+    final oneLine = tester.getSize(title).height;
+    tester.platformDispatcher.textScaleFactorTestValue = 1.5;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    await tester.pumpAndSettle();
+
+    expect(tester.getSize(title).height, lessThan(oneLine * 2));
   });
 
   testWidgets('doneRowHasNoStrip', (tester) async {

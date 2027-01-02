@@ -335,24 +335,31 @@ class _MonthCard extends ConsumerWidget {
               Row(
                 children: <Widget>[
                   Expanded(
-                    child: MonthTitleHero(
-                      tag: monthHeroTag(overview.year, overview.month),
-                      child: Text(
-                        formatMonth(overview.year, overview.month, locale: locale),
-                        style: theme.textTheme.titleLarge,
-                      ),
+                    // Very large text puts the space on its own line instead of splitting the month.
+                    child: Wrap(
+                      alignment: WrapAlignment.spaceBetween,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: <Widget>[
+                        MonthTitleHero(
+                          tag: monthHeroTag(overview.year, overview.month),
+                          child: Text(
+                            formatMonth(overview.year, overview.month, locale: locale),
+                            style: theme.textTheme.titleLarge,
+                          ),
+                        ),
+                        if (allShared)
+                          Padding(
+                            padding: const EdgeInsets.only(right: SPACE_S),
+                            child: Text(
+                              l10n.homeFreesTotal(formatStorage(freed, locale: locale)),
+                              style: theme.textTheme.bodyMedium?.copyWith(
+                                color: theme.colorScheme.onSurfaceVariant,
+                              ),
+                            ),
+                          ),
+                      ],
                     ),
                   ),
-                  if (allShared)
-                    Padding(
-                      padding: const EdgeInsets.only(right: SPACE_S),
-                      child: Text(
-                        l10n.homeFreesTotal(formatStorage(freed, locale: locale)),
-                        style: theme.textTheme.bodyMedium?.copyWith(
-                          color: theme.colorScheme.onSurfaceVariant,
-                        ),
-                      ),
-                    ),
                   if (onRemove case final remove?)
                     PopupMenuButton<_MonthCardAction>(
                       tooltip: l10n.homeMonthOptionsTooltip,

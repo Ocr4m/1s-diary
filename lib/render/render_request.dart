@@ -111,7 +111,9 @@ RenderRequest buildRenderRequest(
     final item = plan.items[slot.itemKey]!;
     final crop = portraitCrop(width: item.width, height: item.height, cropX: slot.cropX);
     final label = dateLabel(day, locale);
-    if (item.isMoving) {
+    final remainingMs = item.durationMs - slot.startMs;
+    // A broken clip can report no length. Its still keeps one bad file from blocking the month.
+    if (item.isMoving && remainingMs > 0) {
       final videoPath = item.videoPath;
       if (videoPath == null) {
         throw RenderPlanException('Moving item ${item.key} has no videoPath');
@@ -121,7 +123,7 @@ RenderRequest buildRenderRequest(
           path: videoPath,
           isImage: false,
           startMs: slot.startMs,
-          durationMs: math.min(CLIP_MS, item.durationMs - slot.startMs),
+          durationMs: math.min(CLIP_MS, remainingMs),
           crop: crop,
           label: label,
         ),

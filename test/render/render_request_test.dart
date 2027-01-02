@@ -53,6 +53,17 @@ void main() {
     expect(segment.path, '/media/short.mp4');
   });
 
+  test('aClipWithoutLengthShowsItsStillSoTheMonthCanBeMade', () {
+    final plan = build(<MediaItem>[item('empty', at(1), MediaKind.video, durationMs: 0)]);
+
+    final segment = requestFor(plan).segments.single;
+
+    expect(segment.isImage, isTrue);
+    expect(segment.path, '/media/empty.jpg');
+    expect(segment.startMs, 0);
+    expect(segment.durationMs, 1000);
+  });
+
   test('landscapeCropApplied', () {
     final plan = build(<MediaItem>[
       item('wide', at(1), MediaKind.video, width: 1920, height: 1080),

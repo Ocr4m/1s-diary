@@ -6,6 +6,18 @@ All notable changes to Little Seconds, called 1s Diary up to 1.0.3. The format f
 tagged version as the GitHub release notes; the short Play Store notes are in
 `docs/store/whatsnew/`.
 
+## [Unreleased]
+
+### Fixed
+
+- On Android 11 the app no longer crashes when it makes a video.
+- Photos and videos shared from file managers whose internal name has capital letters can be
+  added; before, each one failed.
+- A second share no longer disappears when the question about low storage is still open.
+- One broken clip without a length no longer blocks the whole month's video; its picture is shown.
+- When the device is full, a failed item says so instead of blaming the sharing app.
+- With very large text, the month's name on the home screen no longer breaks inside a word.
+
 ## [1.0.4] - 2027-01-01
 
 ### Changed
